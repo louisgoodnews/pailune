@@ -2,9 +2,9 @@
 
 # Board
 
-97 work items. Closed items stay in the Closed column so their resolution is visible.
+103 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (21)
+## Backlog (27)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
@@ -15,6 +15,7 @@
 - [EPIC-017](issues/epics/EPIC-017-general-public-release.md) General public release · epic · medium
 - [EPIC-020](issues/epics/EPIC-020-phase-21-mcp-parity-and-mod-metadata.md) Phase 21: MCP parity and mod metadata · epic · medium
 - [EPIC-021](issues/epics/EPIC-021-phase-22-nexus-write-actions-and-update-sources.md) Phase 22: Nexus write actions and update sources · epic · medium
+- [EPIC-023](issues/epics/EPIC-023-crate-architecture-pailune-core-workspace.md) Crate architecture: pailune-core workspace · epic · medium
 - [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) Insert records into data tables · gap · medium
 - [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) Nexus collection archive support · gap · medium
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
@@ -22,6 +23,11 @@
 - [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) Pre-Apply change preview for all mods · story · medium · blocked by STORY-025
 - [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) Non-Nexus update sources (URL feed) · story · medium · blocked by STORY-029
 - [STORY-033](issues/stories/STORY-033-nexus-endorse-and-track-write-actions.md) Nexus endorse and track (write actions) · story · medium · blocked by BUG-021
+- [STORY-038](issues/stories/STORY-038-add-the-pailune-core-workspace-skeleton.md) Add the pailune-core workspace skeleton · story · medium
+- [STORY-039](issues/stories/STORY-039-move-error-into-pailune-core.md) Move error into pailune-core · story · medium · blocked by STORY-038
+- [STORY-040](issues/stories/STORY-040-break-the-tables-and-patch-cycle.md) Break the tables and patch cycle · story · medium · blocked by STORY-038
+- [STORY-041](issues/stories/STORY-041-move-paz-into-pailune-core.md) Move paz into pailune-core · story · medium · blocked by STORY-039
+- [STORY-042](issues/stories/STORY-042-move-tables-patch-and-visual-into-pailune-core.md) Move tables, patch and visual into pailune-core · story · medium · blocked by STORY-040, STORY-041
 - [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) Phase 23: collection archive and more creator tables · epic · low
 - [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) First public release is not tagged or distributed · gap · low
 - [STORY-034](issues/stories/STORY-034-collection-archive-support.md) Collection archive support · story · low · blocked by GAP-002, BUG-021, STORY-029
