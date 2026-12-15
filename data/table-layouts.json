@@ -195,7 +195,7 @@
   "charactergroupinfo": {
    "class": "CharacterGroupInfo",
    "key_size": 2,
-   "records": 503,
+   "records": 518,
    "fields": [
     {
      "name": "_isBlocked",
@@ -206,10 +206,17 @@
     },
     {
      "name": "_groupName",
-     "shape": "str",
+     "shape": "fixed:4",
      "meaning": "raw",
-     "offset": "proven",
-     "name_certain": true
+     "offset": "inferred",
+     "name_certain": false
+    },
+    {
+     "name": "_stopAnimConstraintDead",
+     "shape": "fixed:1",
+     "meaning": "int",
+     "offset": "inferred",
+     "name_certain": false
     },
     {
      "name": "_characterInfoList",
@@ -248,10 +255,10 @@
     },
     {
      "name": "_groupGenderList",
-     "shape": "list:str",
+     "shape": "list:4",
      "meaning": "raw",
      "offset": "proven",
-     "name_certain": true
+     "name_certain": false
     },
     {
      "name": "_groupTribeList",
@@ -280,13 +287,6 @@
      "meaning": "raw",
      "offset": "proven",
      "name_certain": false
-    },
-    {
-     "name": "_stopAnimConstraintDead",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "proven",
-     "name_certain": false
     }
    ]
   },
@@ -303,23 +303,23 @@
      "name_certain": true
     },
     {
-     "name": "_craftToolInfoList",
-     "shape": "list:2",
-     "meaning": "raw",
-     "offset": "proven",
-     "name_certain": false
-    },
-    {
      "name": "_craftToolType",
      "shape": "fixed:1",
      "meaning": "int",
-     "offset": "proven",
+     "offset": "inferred",
      "name_certain": false
     },
     {
      "name": "_ignoreReduceMaterialCountBuff",
      "shape": "fixed:1",
      "meaning": "bool",
+     "offset": "inferred",
+     "name_certain": false
+    },
+    {
+     "name": "_craftToolInfoList",
+     "shape": "list:2",
+     "meaning": "raw",
      "offset": "proven",
      "name_certain": false
     },
@@ -380,11 +380,18 @@
      "name_certain": true
     },
     {
-     "name": "_dyeColorDataList",
-     "shape": "list:8",
-     "meaning": "raw",
+     "name": "_iconPath",
+     "shape": "fixed:4",
+     "meaning": "hash",
      "offset": "proven",
      "name_certain": true
+    },
+    {
+     "name": "_dyeColorDataList",
+     "shape": "list:22",
+     "meaning": "raw",
+     "offset": "proven",
+     "name_certain": false
     },
     {
      "name": "_dyeColorGroupName",
@@ -392,108 +399,6 @@
      "meaning": "raw",
      "offset": "proven",
      "name_certain": true
-    },
-    {
-     "name": "_iconPath",
-     "shape": "fixed:4",
-     "meaning": "hash",
-     "offset": "proven",
-     "name_certain": true
-    }
-   ]
-  },
-  "dropsetinfo": {
-   "class": "DropSetInfo",
-   "key_size": 4,
-   "records": 128,
-   "partial": true,
-   "evidence": "In-game test batch 1 confirmed: +26 drop rate (1,000,000 = 100%), +42 min drop amount, +50 max drop amount on DropInfoData (64 bytes); header starts with _isBlocked and 13 bytes prefix before drop list",
-   "fields": [
-    {
-     "name": "_isBlocked",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "proven",
-     "name_certain": true
-    },
-    {
-     "name": "_headerPadding",
-     "shape": "fixed:13",
-     "meaning": "raw",
-     "offset": "proven",
-     "name_certain": false
-    },
-    {
-     "name": "_dropInfoList",
-     "shape": "list:struct",
-     "meaning": "list",
-     "offset": "proven",
-     "name_certain": true,
-     "subfields": [
-      {
-       "name": "_entryType",
-       "shape": "fixed:1",
-       "meaning": "int",
-       "offset": "proven",
-       "name_certain": false
-      },
-      {
-       "name": "_itemKey",
-       "shape": "fixed:4",
-       "meaning": "ref",
-       "offset": "proven",
-       "name_certain": true
-      },
-      {
-       "name": "_pad1",
-       "shape": "fixed:21",
-       "meaning": "raw",
-       "offset": "proven",
-       "name_certain": false
-      },
-      {
-       "name": "_dropRate",
-       "shape": "fixed:4",
-       "meaning": "int",
-       "offset": "proven",
-       "name_certain": true
-      },
-      {
-       "name": "_pad2",
-       "shape": "fixed:12",
-       "meaning": "raw",
-       "offset": "proven",
-       "name_certain": false
-      },
-      {
-       "name": "_minDropCount",
-       "shape": "fixed:8",
-       "meaning": "int",
-       "offset": "proven",
-       "name_certain": true
-      },
-      {
-       "name": "_maxDropCount",
-       "shape": "fixed:8",
-       "meaning": "int",
-       "offset": "proven",
-       "name_certain": true
-      },
-      {
-       "name": "_pad3",
-       "shape": "fixed:2",
-       "meaning": "raw",
-       "offset": "proven",
-       "name_certain": false
-      },
-      {
-       "name": "_itemKeyRef",
-       "shape": "fixed:4",
-       "meaning": "ref",
-       "offset": "proven",
-       "name_certain": false
-      }
-     ]
     }
    ]
   },
@@ -528,7 +433,7 @@
   "gimmickeventtableinfo": {
    "class": "GimmickEventTableInfo",
    "key_size": 4,
-   "records": 1110,
+   "records": 1175,
    "fields": [
     {
      "name": "_isBlocked",
@@ -541,27 +446,27 @@
      "name": "_usingTypeFlag",
      "shape": "fixed:4",
      "meaning": "int",
-     "offset": "proven",
-     "name_certain": true
-    },
-    {
-     "name": "_descriptionText",
-     "shape": "str",
-     "meaning": "raw",
-     "offset": "proven",
-     "name_certain": true
+     "offset": "inferred",
+     "name_certain": false
     },
     {
      "name": "_gimmickIndexMatchingType",
      "shape": "fixed:1",
      "meaning": "int",
-     "offset": "proven",
+     "offset": "inferred",
      "name_certain": false
     },
     {
      "name": "_spawnLevelGroupGimmickOnStage",
      "shape": "fixed:1",
-     "meaning": "int",
+     "meaning": "bool",
+     "offset": "inferred",
+     "name_certain": false
+    },
+    {
+     "name": "_descriptionText",
+     "shape": "str",
+     "meaning": "raw",
      "offset": "proven",
      "name_certain": false
     }
@@ -607,7 +512,7 @@
    "key_size": 4,
    "records": 6816,
    "partial": true,
-   "evidence": "leading fields solved on 6753 of 6816 records (phase 2 engine); _maxStackCount confirmed on 2391 records by the published Fat Stacks mod (new = multiple of the u64 at +1)",
+   "evidence": "leading fields solved on 6753 of 6816 records (phase 2 engine); _maxStackCount is a u64 at payload byte 3 on the installed build (7,051 of 7,068 values in 1..1000; 15 at 9e18; bytes 1-2 are ff ff in 6,946 records)",
    "fields": [
     {
      "name": "_isBlocked",
@@ -615,6 +520,13 @@
      "meaning": "bool",
      "offset": "proven",
      "name_certain": true
+    },
+    {
+     "name": "_unnamed_bytes_1_2",
+     "shape": "fixed:2",
+     "meaning": "raw",
+     "offset": "inferred",
+     "name_certain": false
     },
     {
      "name": "_maxStackCount",
@@ -625,10 +537,10 @@
     }
    ]
   },
-  "levelgimmicksceneobjectinfo": {
-   "class": "LevelGimmickSceneObjectInfo",
+  "localstringinfo": {
+   "class": "LocalStringInfo",
    "key_size": 4,
-   "records": 175,
+   "records": 51779,
    "fields": [
     {
      "name": "_isBlocked",
@@ -638,203 +550,7 @@
      "name_certain": true
     },
     {
-     "name": "_levelName",
-     "shape": "str",
-     "meaning": "raw",
-     "offset": "proven",
-     "name_certain": false
-    },
-    {
-     "name": "_levelGimmickSceneObjectDataList",
-     "shape": "fixed:32",
-     "meaning": "raw",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_mapIconTextureInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_discoverType",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_ignoreSameGimmickDiscoverDistance",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_discoverGimmickStateHash",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_isEmptyInfo",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_useTeleport",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_useGuideEffect",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_isSubInnerGimmick",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_checkGameLevelLoadState",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_overAbyssFogMapIconTextureInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_overAbyssFogDistance",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_discoverDistance",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_showIconConditionType",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_overAbyssCompletedDiscoverMapIconTextureInfo",
-     "shape": "fixed:4",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_guideEffectSocketName",
-     "shape": "str",
-     "meaning": "raw",
-     "offset": "proven",
-     "name_certain": false
-    },
-    {
-     "name": "_oreVeinIndex",
-     "shape": "fixed:4",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_contentsPhaseInfoForMovePoint",
-     "shape": "fixed:4",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_useGimmickKnowledgeForUI",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_checkBlockCondition",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_isRestoreStockTargetItem",
-     "shape": "fixed:1",
-     "meaning": "bool",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_completedDiscoverMapIconTextureInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_discoverNearFog",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_fogMapIconTextureInfo",
-     "shape": "fixed:4",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_fogDistance",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_overAbyssIconTextureInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    }
-   ]
-  },
-  "localstringinfo": {
-   "class": "LocalStringInfo",
-   "key_size": 4,
-   "records": 46714,
-   "fields": [
-    {
-     "name": "_isBlocked",
+     "name": "_isVisible",
      "shape": "fixed:1",
      "meaning": "bool",
      "offset": "proven",
@@ -844,13 +560,6 @@
      "name": "_gameString",
      "shape": "loc",
      "meaning": "raw",
-     "offset": "proven",
-     "name_certain": true
-    },
-    {
-     "name": "_isVisible",
-     "shape": "fixed:1",
-     "meaning": "bool",
      "offset": "proven",
      "name_certain": false
     }
@@ -929,7 +638,7 @@
   "npcactivitygroupinfo": {
    "class": "NPCActivityGroupInfo",
    "key_size": 4,
-   "records": 42,
+   "records": 55,
    "fields": [
     {
      "name": "_isBlocked",
@@ -939,30 +648,30 @@
      "name_certain": true
     },
     {
-     "name": "_selfConditionInfo",
-     "shape": "fixed:4",
-     "meaning": "int",
-     "offset": "proven",
-     "name_certain": false
-    },
-    {
      "name": "_useContentsOnly",
      "shape": "fixed:1",
      "meaning": "bool",
      "offset": "proven",
+     "name_certain": true
+    },
+    {
+     "name": "_selfConditionInfo",
+     "shape": "fixed:4",
+     "meaning": "int",
+     "offset": "inferred",
+     "name_certain": false
+    },
+    {
+     "name": "_totalRate",
+     "shape": "fixed:4",
+     "meaning": "float",
+     "offset": "inferred",
      "name_certain": false
     },
     {
      "name": "_npcActivityInfoList",
      "shape": "list:4",
      "meaning": "raw",
-     "offset": "proven",
-     "name_certain": true
-    },
-    {
-     "name": "_totalRate",
-     "shape": "fixed:4",
-     "meaning": "float",
      "offset": "proven",
      "name_certain": false
     }
@@ -1009,11 +718,18 @@
      "name_certain": true
     },
     {
+     "name": "_headerBlock",
+     "shape": "fixed:12",
+     "meaning": "raw",
+     "offset": "inferred",
+     "name_certain": false
+    },
+    {
      "name": "_skillTreeInfoList",
      "shape": "list:4",
      "meaning": "raw",
      "offset": "proven",
-     "name_certain": true
+     "name_certain": false
     },
     {
      "name": "_skillGroupName",
@@ -1026,119 +742,7 @@
      "name": "_skillGroupDesc",
      "shape": "loc",
      "meaning": "raw",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_uiTextureIconPath",
-     "shape": "fixed:2",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_characterInfo",
-     "shape": "fixed:2",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_factionNodeInfo",
-     "shape": "fixed:8",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    }
-   ]
-  },
-  "uitalktreeinfo": {
-   "class": "UITalkTreeInfo",
-   "key_size": 2,
-   "records": 175,
-   "fields": [
-    {
-     "name": "_isBlocked",
-     "shape": "fixed:1",
-     "meaning": "bool",
      "offset": "proven",
-     "name_certain": true
-    },
-    {
-     "name": "_rootTalkTreeInfo",
-     "shape": "fixed:2",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_parentTalkTreeInfo",
-     "shape": "fixed:2",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_childTalkTreeInfoList",
-     "shape": "list:2",
-     "meaning": "raw",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_resultDataList",
-     "shape": "fixed:48",
-     "meaning": "raw",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_npcActivityInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_interactionInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_questDialogInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_conditionInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_targetConditionInfo",
-     "shape": "fixed:1",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_buttonText",
-     "shape": "fixed:2",
-     "meaning": "int",
-     "offset": "inferred",
-     "name_certain": false
-    },
-    {
-     "name": "_effectInfo",
-     "shape": "fixed:4",
-     "meaning": "int",
-     "offset": "inferred",
      "name_certain": false
     }
    ]

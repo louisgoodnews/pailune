@@ -81,7 +81,7 @@ pub(crate) fn change(
 
     let mut changes = Vec::with_capacity(targets.len());
     for t in targets {
-        if !t.field.editable() {
+        if !t.field.editable(table.has_unique_shape(t.field)) {
             return Err(format!(
                 "{}: the layout of this field is not proven yet, so it is not changed",
                 t.field.name

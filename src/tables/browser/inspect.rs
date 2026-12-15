@@ -42,7 +42,7 @@ pub fn inspect_record(stem: &str, record: &Record, body: &[u8]) -> InspectedReco
                 meaning: field.meaning.clone(),
                 value: field_text(field, field_bytes),
                 raw_hex: crate::patch::document::hex(field_bytes),
-                editable: field.editable(),
+                editable: field.editable(table.has_unique_shape(field)),
             });
         }
     }
