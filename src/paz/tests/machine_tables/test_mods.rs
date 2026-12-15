@@ -50,7 +50,8 @@ fn test_mods_apply_to_the_real_tables() {
                 // Format-3 intents become byte changes first, as on Apply.
                 let (p, unresolved) =
                     crate::tables::format3::with_fields(p, &path, Some(&head), &body);
-                let report = crate::patch::apply::apply(&mut body, &p, Some(&head), true, false);
+                let report =
+                    crate::patch::apply::tests::apply(&mut body, &p, Some(&head), true, false);
                 println!(
                     "{}: {} applied, failed {:?} {:?}",
                     e.path().display(),

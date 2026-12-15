@@ -11,10 +11,6 @@ const UNKNOWN: i64 = -1;
 /// Calls kept in reserve for the user's own actions.
 const RESERVE: i64 = 5;
 
-/// Serialises tests that touch the process-wide budget.
-#[cfg(test)]
-pub static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-
 /// Remaining hourly API calls, or [`UNKNOWN`].
 static HOURLY: AtomicI64 = AtomicI64::new(UNKNOWN);
 /// Remaining daily API calls, or [`UNKNOWN`].

@@ -4,7 +4,7 @@ use crate::backup::{MetaBackup, reset, snapshot};
 use crate::mod_engine::tests::fixture;
 use crate::steam::locate;
 use crate::symlink::Manifest;
-use crate::symlink::journal::NullJournal;
+use crate::symlink::tests::NullJournal;
 use std::fs;
 
 /// A restore is refused while the metadata backup is older than the game.

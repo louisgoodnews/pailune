@@ -136,3 +136,12 @@ fn real_saves_edit_in_memory() {
         assert_eq!(diff, [value.at]);
     });
 }
+
+/// Re-encrypts an unchanged compressed payload (same nonce): the exact
+/// original file, if the format is understood.
+fn reencrypt(header: &Header, compressed: &[u8]) -> Result<Vec<u8>> {
+    let key = crypto::key(header.version).ok_or_else(|| invalid("unknown save version"))?;
+    let mut data = compressed.to_vec();
+    crypto::apply(&key, &header.nonce, &mut data);
+    Ok(header.raw.iter().copied().chain(data).collect())
+}

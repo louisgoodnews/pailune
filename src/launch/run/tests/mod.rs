@@ -1,5 +1,7 @@
 //! Unit tests for the `run` module.
 
+use crate::launch::run::routes::{launch_url, run_url};
+
 use super::*;
 
 /// Matches proton cmdlines.

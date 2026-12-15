@@ -30,6 +30,4 @@ pub use model::Step;
 pub use selection::PREFIX;
 pub use selection::Selection;
 
-#[cfg(test)]
-pub use parse::parse;
 pub use resolve::resolve;

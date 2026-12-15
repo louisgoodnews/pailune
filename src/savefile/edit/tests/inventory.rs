@@ -1,6 +1,7 @@
 //! The inventory fixture save body, with its list of items.
 
-use super::super::*;
+use crate::savefile::encode;
+
 use crate::savefile::{HEADER, Header};
 
 /// A save with `ItemSaveData` and an `InventorySaveData` holding a dynamic list of items.

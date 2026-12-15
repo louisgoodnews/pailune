@@ -1,5 +1,9 @@
 //! Tests of the partial-DDS codec.
 
+use super::header::HEADER;
+use super::layout::chunk_count;
+pub(crate) use super::layout::{mip_size, raw_chunk_sizes};
+
 use super::*;
 
 /// A 16×8 DXT5 texture with 3 mips.

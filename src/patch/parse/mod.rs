@@ -9,8 +9,6 @@ pub use value::hex_bytes;
 use value::invalid;
 pub use value::offset;
 
-#[cfg(test)]
-use super::{Anchor, Edit};
 use super::{FilePatch, JsonMod};
 use crate::error::Result;
 use serde_json::Value;

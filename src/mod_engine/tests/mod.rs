@@ -3,6 +3,7 @@
 //! End-to-end tests against a throw-away fake game directory.
 
 use crate::config::Config;
+use crate::error::Result;
 use crate::mod_engine::model::Registry;
 use crate::mod_engine::registry;
 use std::fs;
@@ -54,12 +55,15 @@ pub(crate) fn fixture() -> Fixture {
 }
 
 pub(crate) fn enabled_registry(fx: &Fixture) -> Registry {
-    registry::with_all(
-        &registry::sync(&Registry::default(), &fx.staging, 0).unwrap(),
-        true,
-    )
+    registry::with_all(&sync(&Registry::default(), &fx.staging, 0).unwrap(), true)
 }
 
 mod staging;
 
 mod deployment;
+
+/// [`scan`] followed by [`merge`] (tests; production code scans before
+/// opening the write transaction).
+pub(crate) fn sync(registry: &Registry, staging: &Path, now: i64) -> Result<Registry> {
+    Ok(registry::merge(registry, &registry::scan(staging)?, now))
+}

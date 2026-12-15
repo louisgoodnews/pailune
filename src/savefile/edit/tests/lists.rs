@@ -1,6 +1,8 @@
 //! Tests for the list item operations: delete, duplicate and add.
 
-use super::super::*;
+use crate::savefile::edit::list::{add_list_item, delete_list_item, duplicate_list_item};
+use crate::savefile::{body, decode};
+
 use super::inventory_save;
 use crate::savefile::slots;
 

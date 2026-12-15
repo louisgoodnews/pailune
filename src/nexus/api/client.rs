@@ -42,12 +42,6 @@ impl std::fmt::Debug for Client {
 }
 
 impl Client {
-    /// Creates a client for `domain` (e.g. `crimsondesert`) on the public API.
-    #[cfg(test)]
-    pub fn new(key: &str, domain: &str) -> Self {
-        Self::with_api(key, domain, DEFAULT_API)
-    }
-
     /// A client for a different API root (`[nexus] api_url`, tests).
     pub fn with_api(key: &str, domain: &str, api: &str) -> Self {
         Self {

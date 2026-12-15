@@ -1,6 +1,6 @@
 //! Read-only checks of the table reader against the installed game.
 
-use super::table;
+use crate::patch::table;
 use crate::paz::{extract, pamt};
 use std::fs;
 

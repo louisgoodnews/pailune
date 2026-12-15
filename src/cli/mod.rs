@@ -13,11 +13,7 @@ pub use args::Cli;
 use args::Command;
 use args::ProfileCommand;
 pub use args::parse;
-#[cfg(test)]
-use dispatch::op;
 pub use dispatch::run;
-#[cfg(test)]
-use ops::Op;
 
 #[cfg(test)]
 pub(crate) mod tests;

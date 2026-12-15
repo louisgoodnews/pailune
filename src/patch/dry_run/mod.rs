@@ -22,8 +22,6 @@ pub use types::ModDryRun;
 pub use types::PatchDryRun;
 pub use types::RebaseSuggestion;
 
-#[cfg(test)]
-use super::FilePatch;
 use super::JsonMod;
 use std::path::Path;
 

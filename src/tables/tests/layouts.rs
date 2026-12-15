@@ -1,6 +1,6 @@
 //! Tests of the shipped layouts, refused intents, raw replaces and ambiguous names.
 
-use super::{set, wanted};
+use super::{layouts, set, wanted};
 use crate::tables::format3::{Intent, resolve};
 use crate::tables::*;
 
@@ -31,7 +31,8 @@ fn shipped_layouts_load_and_wanted_info_resolves() {
         changes,
         fields: Vec::new(),
     };
-    let report = crate::patch::apply::apply(&mut patched, &patch, Some(&header), true, false);
+    let report =
+        crate::patch::apply::tests::apply(&mut patched, &patch, Some(&header), true, false);
     assert!(report.failed.is_empty(), "{:?}", report.failed);
     let second = records(&header, &patched).unwrap()[1].clone();
     assert_eq!(

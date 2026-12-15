@@ -1,3 +1,6 @@
+/// Serialises tests that touch the process-wide budget.
+pub(crate) static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 use super::*;
 
 #[test]

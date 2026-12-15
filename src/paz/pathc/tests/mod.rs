@@ -1,5 +1,9 @@
 //! Tests of the texture table: sorted upserts, lookups and the byte round trip.
 
+use super::edit::DIRECT;
+use super::key::key;
+use super::types::MapEntry;
+
 use super::*;
 
 #[test]

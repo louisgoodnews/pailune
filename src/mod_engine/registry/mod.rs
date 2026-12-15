@@ -11,8 +11,6 @@ pub use arrange::arranged;
 use arrange::map_named;
 pub use arrange::moved;
 pub use merge::merge;
-#[cfg(test)]
-pub use merge::sync;
 pub(crate) use scan::discovered;
 pub use scan::scan;
 pub use toggle::with_all;

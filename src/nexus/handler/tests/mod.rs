@@ -1,5 +1,9 @@
 //! Unit tests for the `handler` module.
 
+use super::desktop::pick_executable;
+use std::fs;
+use std::path::PathBuf;
+
 use super::*;
 
 /// Appimages register their own file.

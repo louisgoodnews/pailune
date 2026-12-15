@@ -22,27 +22,3 @@ pub trait Journal {
     /// All created directories were cleaned up.
     fn dirs_cleared(&mut self) -> Result<()>;
 }
-
-/// A journal that persists nothing (tests).
-#[cfg(test)]
-#[derive(Debug, Default, Clone, Copy)]
-pub struct NullJournal;
-
-#[cfg(test)]
-impl Journal for NullJournal {
-    fn link_planned(&mut self, _: &LinkRecord) -> Result<()> {
-        Ok(())
-    }
-    fn link_stamped(&mut self, _: &Path, _: &super::FileStamp) -> Result<()> {
-        Ok(())
-    }
-    fn link_reverted(&mut self, _: &Path) -> Result<()> {
-        Ok(())
-    }
-    fn dir_planned(&mut self, _: &Path) -> Result<()> {
-        Ok(())
-    }
-    fn dirs_cleared(&mut self) -> Result<()> {
-        Ok(())
-    }
-}

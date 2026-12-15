@@ -3,8 +3,8 @@
 //! cannot overflow, later mods override earlier ones.
 
 mod safety {
-    use super::super::apply::*;
     use crate::patch::Edit;
+    use crate::patch::apply::tests::apply;
     use crate::patch::{Anchor, Change, FilePatch};
 
     fn patch(changes: Vec<Change>) -> FilePatch {
@@ -48,8 +48,8 @@ mod safety {
 }
 
 mod basics {
-    use super::super::apply::*;
     use crate::patch::Edit;
+    use crate::patch::apply::tests::apply;
     use crate::patch::{Anchor, Change, FilePatch};
 
     fn replace(at: u64, original: &[u8], patched: &[u8]) -> Change {
@@ -105,7 +105,8 @@ mod basics {
 }
 
 mod later_wins {
-    use super::super::apply::*;
+    use crate::patch::apply::apply_over;
+    use crate::patch::apply::tests::apply;
     use crate::patch::{Anchor, Change, Edit, FilePatch};
 
     #[test]

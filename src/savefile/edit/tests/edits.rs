@@ -1,5 +1,7 @@
 //! Tests for in-place value edits, typed input and length-changing edits.
 
+use crate::savefile::{body, decode};
+
 use super::super::*;
 use super::pouch_save;
 use super::two_object_save;

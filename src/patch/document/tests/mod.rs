@@ -1,5 +1,7 @@
 //! Unit tests for the `document` module.
 
+use serde_json::Value;
+
 use super::*;
 
 /// The mod.

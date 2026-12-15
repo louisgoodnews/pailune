@@ -11,11 +11,5 @@ mod serial;
 pub(crate) mod tests;
 mod types;
 
-#[cfg(test)]
-use edit::DIRECT;
-#[cfg(test)]
-pub use key::key;
 pub use serial::{parse, serialize};
-#[cfg(test)]
-pub use types::MapEntry;
 pub use types::Pathc;

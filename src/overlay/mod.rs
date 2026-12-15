@@ -16,9 +16,6 @@ mod table_paths;
 pub mod textures;
 pub mod value_conflicts;
 
-#[cfg(test)]
-mod machine;
-
 use crate::mod_engine::plan::LinkOp;
 use std::collections::BTreeMap;
 use std::path::PathBuf;

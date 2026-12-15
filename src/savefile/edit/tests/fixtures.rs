@@ -1,6 +1,7 @@
 //! Fixture save bodies for the edit tests: two objects and a pouch.
 
-use super::super::*;
+use crate::savefile::encode;
+
 use crate::savefile::{HEADER, Header};
 
 /// A save with two `Pouch` objects in the TOC to verify multi-object offset shifts.

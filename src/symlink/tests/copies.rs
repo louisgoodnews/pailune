@@ -4,7 +4,7 @@
 
 use crate::mod_engine::plan::{LinkOp, LinkPlan};
 use crate::platform::LinkKind;
-use crate::symlink::journal::NullJournal;
+use crate::symlink::tests::NullJournal;
 use crate::symlink::{Manifest, deploy, undeploy};
 use std::fs;
 use std::path::Path;

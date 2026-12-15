@@ -10,8 +10,6 @@ pub use format::hex;
 pub use format::number;
 pub use format::number_bytes;
 pub use format::pretty;
-#[cfg(test)]
-use serde_json::Value;
 pub use set::rebase_offset;
 pub use set::set;
 use slot::PATCHED_KEYS;

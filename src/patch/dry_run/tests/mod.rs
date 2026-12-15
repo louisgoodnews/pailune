@@ -1,5 +1,7 @@
 //! Unit tests for the `dry_run` module.
 
+use crate::patch::FilePatch;
+
 use super::*;
 use crate::patch::{Anchor, Change, Edit};
 

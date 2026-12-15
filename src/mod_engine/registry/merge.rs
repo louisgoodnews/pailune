@@ -2,12 +2,6 @@
 
 use super::super::model::{ModEntry, Registry, Scan};
 use super::discovered;
-#[cfg(test)]
-use super::scan;
-#[cfg(test)]
-use crate::error::Result;
-#[cfg(test)]
-use std::path::Path;
 
 /// Reconciles `registry` with a staging [`Scan`] (pure).
 ///
@@ -35,11 +29,4 @@ pub fn merge(registry: &Registry, scan: &Scan, now: i64) -> Registry {
     Registry {
         mods: known.chain(fresh).collect(),
     }
-}
-
-/// [`scan`] followed by [`merge`] (tests; production code scans before
-/// opening the write transaction).
-#[cfg(test)]
-pub fn sync(registry: &Registry, staging: &Path, now: i64) -> Result<Registry> {
-    Ok(merge(registry, &scan(staging)?, now))
 }
