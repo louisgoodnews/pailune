@@ -16,6 +16,8 @@ cargo test --workspace --all-features
 "$PYTHON" -m unittest discover -s scripts/planning -p 'test_*.py'
 
 "$PYTHON" scripts/source/check_source.py
+"$PYTHON" scripts/source/check_nesting.py
+"$PYTHON" scripts/source/check_mut_self.py
 "$PYTHON" -m unittest discover -s scripts/source -p 'test_*.py'
 
 "$PYTHON" scripts/agents/forum.py lint
