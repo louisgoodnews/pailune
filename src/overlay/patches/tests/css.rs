@@ -21,6 +21,7 @@ fn css_patches_merge_in_load_order() {
     let vanilla = "#Copyright { color: #acacac; font-size: 15px; }\r\n.keep { x: 1 }\r\n";
     let crc = write_group(&game.join("0012"), &[(css, vanilla, 0x32)]);
     let table = Papgt {
+        format: Default::default(),
         unknown0: 1,
         unknown1: 2,
         groups: vec![GroupEntry {

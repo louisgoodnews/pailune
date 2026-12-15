@@ -22,6 +22,7 @@ fn json_mods_changing_the_same_value_conflict_and_the_later_wins() {
         ],
     );
     let table = Papgt {
+        format: Default::default(),
         unknown0: 1,
         unknown1: 2,
         groups: vec![GroupEntry {

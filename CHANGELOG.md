@@ -25,6 +25,7 @@
   downloads are size-checked.
 
 ### Safety and reliability
+- The game's current `0.papgt` and `0.pamt` name tries are read (the 2.3.2 layout still is). Pailune never writes the current layout and refuses to rewrite it.
 - Write-ahead link journal, single-instance lock, FIFO lane for game-folder jobs, guarded
   window close, game-update recovery banner, case-insensitive game paths.
 - `pailune doctor` (read-only health check): finds orphan links, stale `.bak` files and a

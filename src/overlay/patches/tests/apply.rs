@@ -27,6 +27,7 @@ fn json_patches_apply_in_load_order_and_revert() {
         ],
     );
     let table = Papgt {
+        format: Default::default(),
         unknown0: 1,
         unknown1: 2,
         groups: vec![GroupEntry {

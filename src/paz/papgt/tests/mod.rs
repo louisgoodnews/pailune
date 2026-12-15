@@ -3,6 +3,7 @@ use super::*;
 #[test]
 fn round_trips_and_detects_corruption() {
     let table = Papgt {
+        format: Default::default(),
         unknown0: 0x12FA,
         unknown1: 2,
         groups: vec![
@@ -31,3 +32,5 @@ fn round_trips_and_detects_corruption() {
     *broken.last_mut().unwrap() ^= 1;
     assert!(parse(&broken).is_err());
 }
+
+mod layouts;

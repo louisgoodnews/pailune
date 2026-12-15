@@ -1,4 +1,7 @@
-//! `meta/0.papgt`: the pack group table (`docs/paz-format.md` §4).
+//! `meta/0.papgt`: the pack group table (`docs/paz-format.md` §4). Reads the
+//! legacy and the current layout; only the legacy layout is written.
+
+mod current;
 
 use super::hash::pa_hash;
 use super::reader::Reader;
@@ -15,12 +18,23 @@ pub struct GroupEntry {
     pub pamt_crc: u32,
 }
 
+/// Which on-disk layout a table was read from.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub enum PapgtFormat {
+    /// 12-byte header with a checksum. Games up to 2.3.2; the only layout written.
+    #[default]
+    Legacy,
+    /// No checksum and no stored count. Written by current game builds; never written by Pailune.
+    Current,
+}
+
 /// The whole table. Unknown header fields are preserved verbatim.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Papgt {
     pub unknown0: u32,
     pub unknown1: u16,
     pub groups: Vec<GroupEntry>,
+    pub format: PapgtFormat,
 }
 
 /// NUL-terminated string at `offset` in the string table.
@@ -33,8 +47,20 @@ fn name_at(table: &[u8], offset: u32) -> Result<String> {
     Ok(String::from_utf8_lossy(&rest[..end]).into_owned())
 }
 
-/// Parses and verifies the file checksum.
+/// Parses either layout. The legacy layout is used when its checksum holds;
+/// otherwise the current layout, when the file has exactly that shape. If
+/// neither fits, the legacy errors are returned.
 pub fn parse(data: &[u8]) -> Result<Papgt> {
+    let legacy_checksum_holds =
+        data.len() >= 12 && current::u32_at(data, 4).is_some_and(|crc| pa_hash(&data[12..]) == crc);
+    match legacy_checksum_holds {
+        true => parse_legacy(data),
+        false => current::parse(data).map_or_else(|| parse_legacy(data), Ok),
+    }
+}
+
+/// Parses the legacy layout and verifies its checksum.
+fn parse_legacy(data: &[u8]) -> Result<Papgt> {
     let mut r = Reader::new(data);
     let unknown0 = r.u32()?;
     let crc = r.u32()?;
@@ -69,11 +95,19 @@ pub fn parse(data: &[u8]) -> Result<Papgt> {
         unknown0,
         unknown1,
         groups,
+        format: PapgtFormat::Legacy,
     })
 }
 
-/// Serialises the table, rebuilding the string table and checksum.
+/// Serialises the table in the legacy layout, rebuilding the string table and
+/// checksum. A table read from the current layout is refused: its trailer is
+/// not understood, so the file would not match what the game writes.
 pub fn serialize(papgt: &Papgt) -> Result<Vec<u8>> {
+    if papgt.format == PapgtFormat::Current {
+        return Err(PailuneError::Archive(
+            "0.papgt uses the current game layout, which Pailune does not write; refusing to rebuild it".into(),
+        ));
+    }
     let count = u8::try_from(papgt.groups.len())
         .map_err(|_| PailuneError::Archive("more than 255 pack groups".into()))?;
     let (entries, table) =

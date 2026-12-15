@@ -26,6 +26,7 @@ fn xml_patches_and_merges_apply_in_load_order() {
         &[(xml, vanilla, 0x32), (html, page, 0x32)],
     );
     let table = Papgt {
+        format: Default::default(),
         unknown0: 1,
         unknown1: 2,
         groups: vec![GroupEntry {

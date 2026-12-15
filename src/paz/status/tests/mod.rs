@@ -6,6 +6,7 @@ fn reports_inactive_overlay_folders() {
     let tmp = tempfile::tempdir().unwrap();
     let game = tmp.path();
     let table = Papgt {
+        format: Default::default(),
         unknown0: 1,
         unknown1: 2,
         groups: vec![GroupEntry {

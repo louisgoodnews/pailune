@@ -1,5 +1,9 @@
 //! Tests of the index parser against the worked example in `docs/paz-format.md`.
 
+mod layouts;
+pub(crate) mod trie;
+mod varint;
+
 use super::types::PazInfo;
 
 use super::*;

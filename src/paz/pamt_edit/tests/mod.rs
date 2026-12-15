@@ -58,3 +58,5 @@ fn redirected_records_point_into_the_added_archive() {
     let missing = BTreeMap::from([("nope/x".to_string(), entry)]);
     assert!(redirect(&vanilla.pamt, added, &missing).is_err());
 }
+
+mod refusal;

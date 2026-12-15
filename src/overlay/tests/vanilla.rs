@@ -17,6 +17,7 @@ pub(super) fn vanilla_game(game: &Path) -> (Vec<u8>, Vec<u8>, Vec<u8>) {
         ],
     );
     let table = Papgt {
+        format: Default::default(),
         unknown0: 0x12FA,
         unknown1: 2,
         groups: vec![

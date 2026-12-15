@@ -2,7 +2,7 @@
 
 # Board
 
-95 work items. Closed items stay in the Closed column so their resolution is visible.
+96 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (20)
 
@@ -45,7 +45,7 @@
 
 _None._
 
-## Closed (67)
+## Closed (68)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -62,6 +62,7 @@ _None._
 - [BUG-014](issues/bugs/BUG-014-setup-game-path-is-hardcoded.md) Setup: Game path is hardcoded · bug · high
 - [BUG-015](issues/bugs/BUG-015-updates-game-updates-only-show-a-badge.md) Updates: Game updates only show a badge · bug · high
 - [BUG-016](issues/bugs/BUG-016-nexus-update-check-compares-mod-page-versions-instead-of-the.md) Nexus: Update check compares mod-page versions instead of the file file_updates chain · bug · high
+- [BUG-034](issues/bugs/BUG-034-game-index-format-changed-papgt-and-name-tries-do-not-parse.md) Game index format changed: PAPGT and name tries do not parse · bug · high
 - [EPIC-002](issues/epics/EPIC-002-safe-deployment-and-game-state-integrity.md) Safe deployment and game-state integrity · epic · high
 - [EPIC-005](issues/epics/EPIC-005-game-setup-and-launch.md) Game setup and launch · epic · high
 - [EPIC-007](issues/epics/EPIC-007-quality-packaging-and-feature-gaps.md) Quality, packaging and feature gaps · epic · high

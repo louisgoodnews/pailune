@@ -18,6 +18,7 @@ fn group(name: &str, is_optional: bool, crc: u32) -> GroupEntry {
 #[test]
 fn papgt_agrees_when_every_index_matches() {
     let table = Papgt {
+        format: Default::default(),
         unknown0: 0,
         unknown1: 0,
         groups: vec![group("0000", false, 7)],
@@ -28,6 +29,7 @@ fn papgt_agrees_when_every_index_matches() {
 #[test]
 fn papgt_disagrees_with_a_differing_index() {
     let table = Papgt {
+        format: Default::default(),
         unknown0: 0,
         unknown1: 0,
         groups: vec![group("0000", false, 7)],
@@ -40,6 +42,7 @@ fn papgt_disagrees_with_a_differing_index() {
 #[test]
 fn papgt_requires_present_groups_but_not_optional_ones() {
     let table = Papgt {
+        format: Default::default(),
         unknown0: 0,
         unknown1: 0,
         groups: vec![group("0000", false, 7), group("0001", true, 9)],

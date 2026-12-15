@@ -2,7 +2,7 @@
 //! redirects can rewrite them.
 
 use crate::error::{PailuneError, Result};
-use crate::paz::pamt::full_name;
+use crate::paz::pamt::{TrieFormat, detect_folder_format, detect_name_format, resolve_name};
 use crate::paz::reader::Reader;
 use std::collections::BTreeMap;
 
@@ -24,10 +24,25 @@ pub(super) fn layout(pamt: &[u8]) -> Result<(u32, usize, BTreeMap<String, usize>
     let dirs = r.bytes(dir_size)?;
     let name_size = r.u32()? as usize;
     let names = r.bytes(name_size)?;
-    let folders = (0..r.u32()?)
-        .map(|_| {
-            let (_hash, name, first, count) = (r.u32()?, r.u32()?, r.u32()?, r.u32()?);
-            Ok((full_name(dirs, name, 0)?, first as usize, count as usize))
+    let raw_folders = (0..r.u32()?)
+        .map(|_| Ok((r.u32()?, r.u32()?, r.u32()?, r.u32()?)))
+        .collect::<Result<Vec<_>>>()?;
+    let hashes: Vec<(u32, u32)> = raw_folders.iter().map(|f| (f.0, f.1)).collect();
+    let dir_format = detect_folder_format(dirs, &hashes);
+    let name_format = detect_name_format(names);
+    if dir_format != TrieFormat::Legacy || name_format != TrieFormat::Legacy {
+        return Err(bad(
+            "0.pamt uses the current name-trie layout, which Pailune does not rewrite".into(),
+        ));
+    }
+    let folders = raw_folders
+        .iter()
+        .map(|(_, name, first, count)| {
+            Ok((
+                resolve_name(dirs, dir_format, *name)?,
+                *first as usize,
+                *count as usize,
+            ))
         })
         .collect::<Result<Vec<_>>>()?;
     let count = r.u32()? as usize;
@@ -45,7 +60,7 @@ pub(super) fn layout(pamt: &[u8]) -> Result<(u32, usize, BTreeMap<String, usize>
                     .try_into()
                     .expect("4 bytes"),
             );
-            let base = full_name(names, name_offset, 0)?;
+            let base = resolve_name(names, name_format, name_offset)?;
             let path = match folder.is_empty() {
                 true => base,
                 false => format!("{folder}/{base}"),

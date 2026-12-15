@@ -43,6 +43,7 @@ fn inplace_build_packs_archives_redirects_index_and_reverts_to_vanilla() {
     std::fs::write(meta.join("0.paver"), b"v2.3").unwrap();
 
     let papgt = Papgt {
+        format: Default::default(),
         unknown0: 1,
         unknown1: 0,
         groups: vec![GroupEntry {

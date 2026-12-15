@@ -56,6 +56,7 @@ pub(super) fn write_group(game_dir: &Path, name: &str) -> u32 {
 /// The bytes of a `0.papgt` registering `groups` as (name, checksum) pairs.
 pub(super) fn papgt_bytes(groups: &[(&str, u32)]) -> Vec<u8> {
     let table = Papgt {
+        format: Default::default(),
         unknown0: 0,
         unknown1: 0,
         groups: groups

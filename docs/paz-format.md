@@ -168,6 +168,9 @@ for the July build (1.15.0).
 
 ### 4.1 Layout
 
+Two layouts are read. The one below is the legacy layout (2.3.2 and earlier).
+The current layout is in §4.1.1. Pailune writes only the legacy layout.
+
 ```
 Header (12 bytes)
   0x00 u32  unknown0       build-specific, preserve verbatim (current 0x000012FA; 1.15.0 had 0x00000D5F)
@@ -199,6 +202,34 @@ tools' default for new entries is still 0x3FFF, which leaves out bit 14.
 Pailune should copy the mask of a vanilla all-language entry such as `0000`.
 UNVERIFIED: whether the game drops a group whose mask misses the user's
 language bit (that is the likely meaning).
+
+#### 4.1.1 Current layout, VERIFIED
+
+Found in the installed game (Steam app 3321460), `meta/0.papgt`, 735 bytes.
+Evidence: the file has 39 entries, every name offset lands on a NUL-terminated
+name in the table, and the `pamt_crc` of all 34 present groups equals the first
+u32 of that group's `0.pamt` (= `pa_hash(pamt[12..])`).
+
+```
+0x00 u32  unknown0       preserved verbatim (installed 0x02271B46). Not a CRC: no CRC of the file matches it.
+0x04 N × 12 bytes        entries, same field layout as the legacy entries (+0 optional, +1 lang, +3 zero, +4 name offset, +8 pamt_crc)
+     u32  S              string table size (installed 195 = 5 × 39)
+     S bytes             NUL-terminated names
+     64 bytes            trailer, opaque (installed). Preserved; no checksum found.
+EOF = 4 + 12·N + 4 + S + 64      (installed: 4 + 468 + 4 + 195 + 64 = 735)
+```
+
+N is not stored. Pailune takes the one N in 0..=255 for which the file length
+equals `4 + 12·N + 4 + S + 64`, where S is the u32 read at `4 + 12·N`, and every
+name offset lands on a NUL-terminated name inside the table. Zero or several
+fitting counts mean the file is not this layout.
+
+Detection: the legacy layout is used when `pa_hash(file[12..])` equals the u32
+at 0x04. Otherwise the current layout is used if the rule above holds. If
+neither holds, the legacy errors are returned (`0.papgt checksum mismatch`,
+`truncated data`). Pailune never writes this layout: `serialize` refuses a
+table read from it. The meaning of the trailer and of unknown0 is not known,
+so a rebuilt table could not be checked against the game.
 
 ### 4.2 Current vanilla content (2.3.2), VERIFIED
 
@@ -320,7 +351,10 @@ files are about 0.9 GB each.
 
 ### 5.2 Name tries (both blocks)
 
-Each node is `u32 parent_offset` (0xFFFFFFFF = none), `u8 len`, then `len`
+Two encodings are read. The legacy encoding (2.3.2 and earlier) is described
+first, then the current one, which is VERIFIED on the installed game.
+
+Legacy: each node is `u32 parent_offset` (0xFFFFFFFF = none), `u8 len`, then `len`
 bytes of UTF-8. The full string of a node is the concatenation of all
 ancestors' fragments plus its own, root first:
 
@@ -339,6 +373,26 @@ Readers must only concatenate. Writers may use any decomposition. The
 simplest valid choice is the one JMM and CDUMM use: one node per folder path
 segment (`"ui"`, `"/texture"`, …) and one flat node per file name
 (parent 0xFFFFFFFF). The game accepts it (SOURCE).
+
+Current encoding, VERIFIED (installed game, `0000` with 1387 folders, `0003`
+with 4, `0008` with 21; each block parses exactly to its end and every folder
+hash matches `pa_hash(full folder path)`):
+
+```
+node = LEB128 delta   unsigned, 7 bits per byte, low bits first
+       u8 len         length of the fragment
+       len bytes      UTF-8 fragment
+parent = node_start - delta     (delta 0 = no parent)
+```
+
+Nodes are packed back to back from offset 0 to the block end. A record's name
+offset is the node's start, as in the legacy encoding.
+
+Detection is per block. The current encoding is used when the block parses
+exactly to its end, every parent lies before its child, and every fragment is
+UTF-8. For the folder block, every folder hash must also match. Otherwise the
+legacy encoding is used. Writers never produce the current encoding:
+`pamt_edit` refuses to rewrite an index that uses it.
 
 ### 5.3 Ordering and invariants observed in vanilla, VERIFIED
 

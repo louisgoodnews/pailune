@@ -1,7 +1,8 @@
 //! Parses a group index into its `.paz` list and its file records, after
 //! checking the index checksum.
 
-use super::names::full_name;
+use super::detect::{detect_folder_format, detect_name_format};
+use super::names::resolve_name;
 use super::types::{FileRecord, Pamt, PazInfo};
 use crate::error::{PailuneError, Result};
 use crate::paz::hash::pa_hash;
@@ -29,10 +30,20 @@ pub fn parse(data: &[u8]) -> Result<Pamt> {
     let dirs = r.bytes(dir_size)?;
     let name_size = r.u32()? as usize;
     let names = r.bytes(name_size)?;
-    let folders = (0..r.u32()?)
-        .map(|_| {
-            let (_hash, name, first, count) = (r.u32()?, r.u32()?, r.u32()?, r.u32()?);
-            Ok((full_name(dirs, name, 0)?, first as usize, count as usize))
+    let raw_folders = (0..r.u32()?)
+        .map(|_| Ok((r.u32()?, r.u32()?, r.u32()?, r.u32()?)))
+        .collect::<Result<Vec<_>>>()?;
+    let hashes: Vec<(u32, u32)> = raw_folders.iter().map(|f| (f.0, f.1)).collect();
+    let dir_format = detect_folder_format(dirs, &hashes);
+    let name_format = detect_name_format(names);
+    let folders = raw_folders
+        .iter()
+        .map(|(_, name, first, count)| {
+            Ok((
+                resolve_name(dirs, dir_format, *name)?,
+                *first as usize,
+                *count as usize,
+            ))
         })
         .collect::<Result<Vec<_>>>()?;
     let records = (0..r.u32()?)
@@ -59,7 +70,7 @@ pub fn parse(data: &[u8]) -> Result<Pamt> {
             let (name, record) = records
                 .get(i)
                 .ok_or_else(|| PailuneError::Archive("pamt file range out of bounds".into()))?;
-            let base = full_name(names, *name, 0)?;
+            let base = resolve_name(names, name_format, *name)?;
             let path = match folder.is_empty() {
                 true => base,
                 false => format!("{folder}/{base}"),

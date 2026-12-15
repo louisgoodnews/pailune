@@ -5,7 +5,7 @@
 //! overlay with it before deploying.
 
 use super::hash::pa_hash;
-use super::pamt::full_name;
+use super::pamt::{detect_folder_format, detect_name_format, resolve_name};
 use super::reader::Reader;
 use crate::error::Result;
 use std::path::Path;
@@ -42,6 +42,9 @@ pub fn problems(data: &[u8], dir: &Path) -> Result<Vec<String>> {
     let folders = (0..r.u32()?)
         .map(|_| Ok((r.u32()?, r.u32()?, r.u32()? as usize, r.u32()? as usize)))
         .collect::<Result<Vec<_>>>()?;
+    let hashes: Vec<(u32, u32)> = folders.iter().map(|f| (f.0, f.1)).collect();
+    let dir_format = detect_folder_format(&dirs, &hashes);
+    let name_format = detect_name_format(&names);
     let files = (0..r.u32()?)
         .map(|_| {
             let name = r.u32()?;
@@ -56,7 +59,7 @@ pub fn problems(data: &[u8], dir: &Path) -> Result<Vec<String>> {
     let mut next = 0;
     let mut last_folder: Option<String> = None;
     for (hash, name, first, count) in &folders {
-        let folder = full_name(&dirs, *name, 0)?;
+        let folder = resolve_name(&dirs, dir_format, *name)?;
         if pa_hash(folder.as_bytes()) != *hash {
             found.push(format!("folder hash of \"{folder}\""));
         }
@@ -71,7 +74,7 @@ pub fn problems(data: &[u8], dir: &Path) -> Result<Vec<String>> {
         next = first + count;
         let mut last_name: Option<String> = None;
         for (name, offset, stored, paz) in files.iter().skip(*first).take(*count) {
-            let file = full_name(&names, *name, 0)?;
+            let file = resolve_name(&names, name_format, *name)?;
             if last_name.as_ref().is_some_and(|l| *l >= file) {
                 found.push(format!("{folder}/{file} out of order"));
             }
