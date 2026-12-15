@@ -3,7 +3,10 @@
 /// Visual mod creator intents.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum CreatorAction {
+    /// Stage the graph, run the dry run and ask for confirmation with every check result.
     ApplyGraph,
+    /// Deploy the staged graph after the user confirmed the checks.
+    ApplyGraphConfirmed,
     ExportZip,
     /// Save the graph to its project folder under `projects`.
     SaveProject,

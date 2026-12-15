@@ -42,6 +42,8 @@ pub enum Confirm {
     EditSave(usize),
     /// Replace the Creator graph with the project in this folder, discarding unsaved changes.
     OpenProject(PathBuf),
+    /// Deploy the Creator mod; the text lists every change and its check result.
+    ApplyCreator(String),
 }
 
 /// Every user intent the views can emit.

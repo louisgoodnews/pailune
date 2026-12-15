@@ -89,10 +89,19 @@ fn visual_creator_apply_graph_action() {
     let fx = fixture();
     let mut app = app(&fx);
 
-    // Apply graph
+    // Apply graph: the checks are shown first and nothing is registered yet
     app.dispatch(Action::Creator(crate::ui::CreatorAction::ApplyGraph));
+    assert!(matches!(
+        app.confirm,
+        Some(crate::ui::Confirm::ApplyCreator(ref checks)) if checks.contains("Mega")
+            || !checks.is_empty()
+    ));
+    assert!(app.registry.mods.iter().all(|m| m.name != "Mega Stacks"));
 
-    // Staging folder created
+    // Confirmed: staging folder created
+    app.dispatch(Action::Creator(
+        crate::ui::CreatorAction::ApplyGraphConfirmed,
+    ));
     let mod_dir = app.paths.staging.join("Mega Stacks");
     assert!(mod_dir.is_dir());
     assert!(mod_dir.join("modinfo.json").is_file());

@@ -2,8 +2,8 @@
 id: STORY-025
 type: story
 title: "Dry run before Creator Apply"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: EPIC-019
 milestone: MS-006
@@ -27,13 +27,15 @@ Creator Apply deploys without a check against the installed game, unlike JSON mo
 
 ## Acceptance criteria
 
-- [ ] Apply shows every change and its check result before it deploys.
-- [ ] A change the game would refuse blocks Apply with a reason.
-- [ ] The dry run only reads files.
+- [x] Apply shows every change and its check result before it deploys.
+- [x] A change the game would refuse blocks Apply with a reason.
+- [x] The dry run only reads files.
 
 ## Resolution
 
-Not started.
+Creator Apply now runs the existing JSON dry run (`check_mod` in `src/patch/dry_run/`) on the staged `.field.json` files before anything is registered or deployed. The check lives in `src/ui/actions/creator/check.rs` and is read only: it reads the staged files and the game archives or game files, and never writes. A refused change (`refusal`) blocks Apply, and the status line names the file and the reason. A clean check opens the existing confirmation dialog (`Confirm::ApplyCreator`), which lists every change with its result (`ok`, `refused`, or `not checked`). Only the confirmation deploys, through `CreatorAction::ApplyGraphConfirmed`, which runs the check again first. Tests are in `src/ui/actions/creator/check/tests.rs` (refused blocks with a reason, clean passes, no writes) and `src/ui/tests/creator.rs` (Apply asks first, then deploys).
+
+Left open: staging is written before the confirmation, so a cancelled Apply leaves the staged folder rewritten (the game is not changed). The Test (Launch) button now stops at the confirmation and no longer launches, so the user launches after deploying. A Creator field change needs its table in the game archives, so a game without the table refuses it. The tests use temp folders only; no run against a real installed game was made.
 
 ## Notes
 

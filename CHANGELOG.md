@@ -6,6 +6,9 @@
 - Visual Creator: Save Project writes the graph to a `projects` folder in Pailune's data folder,
   and Open Project reopens a saved folder after a restart. Open asks before it replaces unsaved
   changes, and refuses folders inside the staging folder.
+- Visual Creator: Apply & Deploy runs the JSON mod dry run against the installed game first. It
+  lists every change with its check result and asks before deploying; a refused change blocks Apply
+  with its reason, and the check only reads files.
 
 ### Mods in the game's archives
 - Pailune builds its own archive group and a rebuilt `meta/0.papgt` (listed first, verified in

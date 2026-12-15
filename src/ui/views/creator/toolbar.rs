@@ -1,7 +1,7 @@
 //! Top toolbar of the Visual Creator: title, menus, deploy buttons and view controls.
 
 use super::{add_menu, templates};
-use crate::ui::intent::{CreatorAction, DeployAction};
+use crate::ui::intent::CreatorAction;
 use crate::ui::theme::{self, accent, muted};
 use crate::ui::{Action, PailuneApp};
 use eframe::egui::{self, RichText};
@@ -27,10 +27,9 @@ pub(super) fn render(ui: &mut egui::Ui, app: &mut PailuneApp, actions: &mut Vec<
             actions.push(Action::Creator(CreatorAction::ApplyGraph));
         }
 
-        // Test button
+        // Test button: reviews and applies like Apply; launch after the confirmation
         if ui.button("▶ Test (Launch)").clicked() {
             actions.push(Action::Creator(CreatorAction::ApplyGraph));
-            actions.push(Action::Deploy(DeployAction::Launch));
         }
 
         // Export ZIP button

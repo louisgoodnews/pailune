@@ -15,6 +15,7 @@ fn describe(confirm: &Confirm) -> (String, String, Action, &'static str) {
         Confirm::RestoreBackup(_) | Confirm::RestoreSaves(_) => "Restore",
         Confirm::EditSave(_) => "Write to save",
         Confirm::OpenProject(_) => "Open",
+        Confirm::ApplyCreator(_) => "Apply & Deploy",
     };
     (title, body, action, verb)
 }
@@ -79,6 +80,14 @@ fn details(confirm: &Confirm) -> (String, String, Action) {
                 path.display()
             ),
             Action::Creator(crate::ui::CreatorAction::LoadProject(path.clone())),
+        ),
+        Confirm::ApplyCreator(checks) => (
+            "Deploy this mod to the game?".into(),
+            format!(
+                "Each change and its check against the installed game. Nothing is deployed \
+                 while a change is refused.\n\n{checks}"
+            ),
+            Action::Creator(crate::ui::CreatorAction::ApplyGraphConfirmed),
         ),
         Confirm::DeleteProfile(name) => (
             format!("Delete profile '{name}'?"),

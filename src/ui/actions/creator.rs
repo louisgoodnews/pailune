@@ -4,9 +4,12 @@ use crate::error::{IoContext, Result};
 use crate::mod_engine::package::{PackageMetadata, package_mod};
 use crate::mod_engine::registry;
 use crate::ui::intent::{CreatorAction, DeployAction};
-use crate::ui::{Level, PailuneApp, StatusLine};
+use crate::ui::{Confirm, Level, PailuneApp, StatusLine};
 use crate::visual::{compiler, templates};
+use apply::blocked;
 
+mod apply;
+pub(crate) mod check;
 mod project;
 
 impl PailuneApp {
@@ -14,11 +17,23 @@ impl PailuneApp {
     pub fn creator_action(&mut self, action: CreatorAction) -> Result<Option<StatusLine>> {
         match action {
             CreatorAction::ApplyGraph => {
-                let compiled = compiler::compile(&self.creator.graph)?;
-                let _mod_dir = compiled.save_to_staging(&self.paths.staging)?;
+                let staged = self.stage_and_check()?;
+                if let Some(msg) = blocked(&staged) {
+                    return Ok(Some(StatusLine::new(Level::Error, msg)));
+                }
+                self.confirm = Some(Confirm::ApplyCreator(staged.check.lines.join("\n")));
+                let msg = format!("Review the checks for '{}', then confirm", staged.title);
+                Ok(Some(StatusLine::new(Level::Info, msg)))
+            }
+            CreatorAction::ApplyGraphConfirmed => {
+                self.confirm = None;
+                let staged = self.stage_and_check()?;
+                if let Some(msg) = blocked(&staged) {
+                    return Ok(Some(StatusLine::new(Level::Error, msg)));
+                }
                 let now = crate::db::now();
                 let scan = registry::scan(&self.paths.staging)?;
-                let mod_name = compiled.mod_name.clone();
+                let mod_name = staged.mod_name.clone();
                 self.update_registry(|r| {
                     let mut reg = registry::merge(r, &scan, now);
                     if let Some(entry) = reg.mods.iter_mut().find(|m| m.name == mod_name) {
@@ -26,11 +41,10 @@ impl PailuneApp {
                     }
                     Ok(reg)
                 })?;
-
                 self.deploy_action(DeployAction::Apply)?;
                 let msg = format!(
                     "Applied visual mod '{}' ({}) to game",
-                    compiled.title, compiled.mod_name
+                    staged.title, staged.mod_name
                 );
                 self.creator.status_feedback = Some((msg.clone(), Level::Success));
                 Ok(Some(StatusLine::new(Level::Success, msg)))
