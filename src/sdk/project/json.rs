@@ -2,6 +2,7 @@
 
 use super::json_dev_doc;
 use super::json_readme;
+use crate::error::IoContext;
 use crate::error::Result;
 use std::fs;
 use std::path::Path;
@@ -56,13 +57,13 @@ pub(super) fn scaffold_json(
     files_created.push(format!("{clean_name}.field.json"));
 
     // 3. README.md
-    let readme = json_readme(&clean_name, version_str, author_str, desc_str);
+    let readme = json_readme(clean_name, version_str, author_str, desc_str);
     let p = project_dir.join("README.md");
     fs::write(&p, readme).at(&p)?;
     files_created.push("README.md".into());
 
     // 4. DEVELOPMENT.md
-    let dev_doc = json_dev_doc(&clean_name);
+    let dev_doc = json_dev_doc(clean_name);
     let p = project_dir.join("DEVELOPMENT.md");
     fs::write(&p, dev_doc).at(&p)?;
     files_created.push("DEVELOPMENT.md".into());

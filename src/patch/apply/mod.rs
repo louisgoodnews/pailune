@@ -10,6 +10,7 @@ use frame::describe;
 pub use over::apply_over;
 pub use spans::spans;
 
+#[cfg(test)]
 use super::{ApplyReport, FilePatch};
 
 /// Applies `patch` to `data`. `header` is the table index for entry

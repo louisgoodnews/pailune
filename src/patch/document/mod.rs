@@ -16,6 +16,7 @@ use slot::PATCHED_KEYS;
 pub use slot::Slot;
 pub use slot::check;
 
+#[cfg(test)]
 use serde_json::Value;
 
 #[cfg(test)]

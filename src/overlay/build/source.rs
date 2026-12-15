@@ -1,7 +1,7 @@
 //! The overlay's source: a snapshot of the live files, and the vanilla PAPGT.
 
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
-use crate::paz::vanilla;
 use crate::steam::SteamInfo;
 use crate::symlink::bak_path;
 use std::fs;

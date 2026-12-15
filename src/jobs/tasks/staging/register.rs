@@ -1,6 +1,5 @@
 //! Registers a staged mod and imports mod files into the staging folder.
 
-use super::super::deploy::redeploy;
 use crate::db;
 use crate::error::Result;
 use crate::jobs::JobOutput;
@@ -11,7 +10,7 @@ use crate::mod_engine::{info, install, registry};
 use std::path::Path;
 
 /// Registers a freshly staged mod and writes its install log.
-pub(super) fn register(
+pub(crate) fn register(
     ctx: &JobContext,
     name: &str,
     source: &str,

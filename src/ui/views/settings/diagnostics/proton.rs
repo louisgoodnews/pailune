@@ -3,8 +3,8 @@
 use super::archives::archive_section;
 use crate::launch::proton;
 use crate::steam::locate::launch_options;
-use crate::ui::theme::{muted, warning};
 use crate::ui::PailuneApp;
+use crate::ui::theme::{muted, warning};
 use eframe::egui::{self, RichText};
 
 /// Archives, Proton prefix and the launch options ASI mods need.

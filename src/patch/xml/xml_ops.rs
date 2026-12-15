@@ -1,8 +1,9 @@
 //! Turns XML patch operations into the edits they make.
 
 use super::Op;
+use super::dom;
+use super::edit::Action;
 use super::xml_target;
-use edit::Action;
 
 /// Operations of an `<xml-patch>` file.
 pub(super) fn xml_ops(text: &str) -> Result<Vec<Op>, String> {

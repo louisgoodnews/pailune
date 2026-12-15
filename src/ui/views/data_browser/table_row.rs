@@ -1,9 +1,9 @@
 //! One row in the Data Browser's table list: a layout badge and a selectable table name.
 
 use crate::tables::browser::TableSummary;
+use crate::ui::Action;
 use crate::ui::intent::DataBrowserAction;
 use crate::ui::theme::{self, accent, muted, success};
-use crate::ui::Action;
 use eframe::egui::{self, RichText};
 
 /// Renders one table row and queues a select action when it is clicked.

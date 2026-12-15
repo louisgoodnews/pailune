@@ -17,6 +17,7 @@ use desktop::applications_dir;
 use desktop::desktop_dirs;
 use desktop::desktop_entry;
 pub use desktop::own_executable;
+#[cfg(test)]
 use desktop::pick_executable;
 pub use exec::escape_exec_arg;
 use exec::expand_exec;
@@ -25,7 +26,9 @@ pub use forward::forward;
 pub use registry::is_registered;
 pub use registry::register;
 
+#[cfg(test)]
 use std::fs;
+#[cfg(test)]
 use std::path::PathBuf;
 
 #[cfg(test)]

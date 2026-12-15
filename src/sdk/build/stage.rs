@@ -3,6 +3,7 @@
 use super::project_name_from_dir;
 use super::read_cargo_pkg_name;
 use super::read_modinfo_name;
+use crate::error::IoContext;
 use crate::error::Result;
 use std::fs;
 use std::path::{Path, PathBuf};

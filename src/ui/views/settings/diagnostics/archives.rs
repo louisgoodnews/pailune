@@ -1,7 +1,7 @@
 //! Game archives section of the diagnostics page: game version, registered pack groups and inactive archive folders.
 
-use crate::ui::theme::{danger, warning};
 use crate::ui::PailuneApp;
+use crate::ui::theme::{danger, warning};
 use eframe::egui::{self, RichText};
 
 /// Game version, registered pack groups and inactive archive folders.

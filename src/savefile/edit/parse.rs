@@ -1,8 +1,7 @@
 //! Parses the value of an edit, and the helpers that check its input.
 
-use super::super::body;
 use crate::error::{PailuneError, Result};
-use sha2::Sha256;
+use sha2::{Digest, Sha256};
 
 /// The error for an edit value that is not valid for its field.
 pub(super) fn invalid(what: String) -> PailuneError {

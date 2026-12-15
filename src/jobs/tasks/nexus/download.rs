@@ -39,9 +39,10 @@ fn staging_name(ctx: &JobContext, job: &DownloadJob, mod_name: &str) -> (String,
 /// updates), recording its origin and collection membership.
 pub fn download(ctx: &JobContext, job: &DownloadJob) -> Result<JobOutput> {
     let client = client(ctx)?;
-    let fetched = download::fetch(&client, job, &ctx.paths.downloads, &|done, total| {
-        ctx.progress(done, total)
-    })?;
+    let fetched =
+        crate::nexus::download::fetch(&client, job, &ctx.paths.downloads, &|done, total| {
+            ctx.progress(done, total)
+        })?;
     let (name, replace) = staging_name(ctx, job, &fetched.info.name);
     let staged = match replace {
         true => {

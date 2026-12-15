@@ -16,6 +16,7 @@ mod json;
 pub mod merge;
 mod run;
 pub mod select;
+#[cfg(test)]
 mod tests;
 mod types;
 mod xml_ops;
@@ -23,11 +24,6 @@ mod xml_ops;
 use json::json_ops;
 use json::xml_target;
 pub use run::apply;
-pub use run::apply_ops;
-pub use run::parse_patch;
 pub use types::Op;
 pub use types::Outcome;
 use xml_ops::xml_ops;
-
-use edit::edit;
-use select::select;

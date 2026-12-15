@@ -1,5 +1,6 @@
 //! Copies an ASI project's built binary, or a notice, and its config into the bundle.
 
+use crate::error::IoContext;
 use crate::error::Result;
 use std::fs;
 use std::path::{Path, PathBuf};

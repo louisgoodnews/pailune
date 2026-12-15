@@ -7,9 +7,9 @@
 
 mod layout;
 mod redirect;
-mod types;
 #[cfg(test)]
 mod tests;
+mod types;
 
 pub use redirect::redirect;
 pub use types::{AddedPaz, Entry};

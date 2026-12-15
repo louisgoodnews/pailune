@@ -1,6 +1,5 @@
 //! Converts mod kinds to and from their stored text, and rows to entries.
 
-use crate::error::Result;
 use crate::mod_engine::model::{ModEntry, ModKind, NexusRef};
 use rusqlite::Row;
 

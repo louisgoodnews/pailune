@@ -2,8 +2,10 @@
 
 use super::super::table_paths::{header_of, name_of, variants};
 use super::ModPatch;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use crate::paz::extract;
+use crate::paz::vanilla::{Vanilla, Wanted};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -16,7 +18,7 @@ pub fn read_all(files: &[(String, PathBuf)]) -> Vec<ModPatch> {
             file: file.clone(),
             parsed: fs::read_to_string(file)
                 .at(file)
-                .and_then(|t| patch::parse::parse(&t)),
+                .and_then(|t| crate::patch::parse::parse(&t)),
         })
         .collect()
 }
@@ -40,7 +42,7 @@ pub fn wanted(mods: &[ModPatch]) -> Wanted {
 
 /// Resolves a mod's `game_file` to a vanilla virtual path: exact path (or
 /// alias) first, then a unique file name.
-pub(super) fn resolve(base: &Vanilla, game_file: &str) -> Result<String> {
+pub(in crate::overlay) fn resolve(base: &Vanilla, game_file: &str) -> Result<String> {
     let names = variants(game_file);
     names
         .iter()
@@ -59,7 +61,11 @@ pub(super) fn resolve(base: &Vanilla, game_file: &str) -> Result<String> {
 }
 
 /// Vanilla plaintext of a located file.
-pub(super) fn vanilla_bytes(game_dir: &Path, base: &Vanilla, vpath: &str) -> Result<Vec<u8>> {
+pub(in crate::overlay) fn vanilla_bytes(
+    game_dir: &Path,
+    base: &Vanilla,
+    vpath: &str,
+) -> Result<Vec<u8>> {
     let (group, record) = base
         .locate(vpath)
         .ok_or_else(|| PailuneError::Invalid(format!("{vpath} not in the game")))?;

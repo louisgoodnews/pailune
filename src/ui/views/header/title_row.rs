@@ -30,7 +30,9 @@ fn main_buttons(ui: &mut egui::Ui, app: &PailuneApp, actions: &mut Vec<Action>) 
             theme::filled_button(ui, "▶  PLAY", success())
         })
         .inner
-        .on_hover_text("Launch with the active profile's options (applies pending changes first if enabled)");
+        .on_hover_text(
+            "Launch with the active profile's options (applies pending changes first if enabled)",
+        );
     let guide = ui
         .button("❓ Guide")
         .on_hover_text("Getting started and how-to topics (F1)");

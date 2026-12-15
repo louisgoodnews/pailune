@@ -1,5 +1,6 @@
 //! The HTML patch operations: the op and action types, and the comment and directive ops.
 
+use crate::patch::xml::dom;
 use crate::patch::xml::edit::Action;
 
 /// One operation: a selector and what to do there.

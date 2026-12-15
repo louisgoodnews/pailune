@@ -1,4 +1,5 @@
 use super::*;
+use crate::mod_engine::model::{MoveTo, Registry};
 
 fn reg(names: &[&str]) -> Registry {
     Registry {

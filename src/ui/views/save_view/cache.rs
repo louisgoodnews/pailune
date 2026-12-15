@@ -1,6 +1,6 @@
 //! Cache of search results for the save tree, kept in egui's memory per save slot.
 
-use super::hits::{hits, Hits};
+use super::hits::{Hits, hits};
 use crate::savefile::view::Node;
 use eframe::egui;
 use std::sync::Arc;
@@ -10,7 +10,12 @@ type CacheKey = (usize, String);
 
 /// The search result for `needle`, cached in egui's memory by slot, tree
 /// (a reopened slot is a new tree) and text.
-pub(super) fn cached_hits(ui: &egui::Ui, slot: &str, tree: &[Node], needle: &str) -> Arc<Vec<Hits>> {
+pub(super) fn cached_hits(
+    ui: &egui::Ui,
+    slot: &str,
+    tree: &[Node],
+    needle: &str,
+) -> Arc<Vec<Hits>> {
     let id = egui::Id::unique(("pailune_save_hits", slot));
     let key = (tree.as_ptr() as usize, needle.to_string());
     let cached: Option<(CacheKey, Arc<Vec<Hits>>)> = ui.data(|d| d.get_temp(id));

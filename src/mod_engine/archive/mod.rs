@@ -14,7 +14,9 @@ pub use kind::is_safe_entry;
 pub use kind::kind_of;
 pub use permissions::sanitize_permissions;
 
+#[cfg(test)]
 use std::fs;
+#[cfg(test)]
 use std::path::Path;
 
 #[cfg(test)]

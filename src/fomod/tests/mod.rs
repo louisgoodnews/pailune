@@ -7,5 +7,3 @@ mod resolve;
 pub use fixtures::XML;
 use fixtures::dests;
 pub use fixtures::write_mod;
-
-use super::*;

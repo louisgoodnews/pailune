@@ -1,9 +1,9 @@
 //! One row in the Data Browser's record list: a selectable label with the record key and name.
 
 use crate::tables::Record;
+use crate::ui::Action;
 use crate::ui::intent::DataBrowserAction;
 use crate::ui::theme::accent;
-use crate::ui::Action;
 use eframe::egui::{self, RichText};
 
 /// Renders one record row and queues a select action when it is clicked.

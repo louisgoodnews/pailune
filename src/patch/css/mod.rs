@@ -7,6 +7,7 @@
 
 mod ops;
 mod split;
+#[cfg(test)]
 mod tests;
 mod types;
 

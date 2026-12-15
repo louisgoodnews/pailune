@@ -63,7 +63,6 @@ pub(super) fn draw_all(
 /// Uses the node's position before any drag applied in this frame.
 fn card_rect(origin: Pos2, node: &Node) -> Rect {
     let node_min = origin + Vec2::new(node.pos[0], node.pos[1]);
-    let estimated_height =
-        80.0 + (node.inputs.len().max(node.outputs.len()) as f32) * 26.0 + 30.0;
+    let estimated_height = 80.0 + (node.inputs.len().max(node.outputs.len()) as f32) * 26.0 + 30.0;
     Rect::from_min_size(node_min, egui::vec2(NODE_WIDTH, estimated_height))
 }

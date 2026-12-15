@@ -1,7 +1,7 @@
 //! Summary lines above a JSON file's table: what it changes, the dry-run outcome, or why Apply would fail.
 
-use crate::patch::dry_run::ModDryRun;
 use crate::patch::JsonMod;
+use crate::patch::dry_run::ModDryRun;
 use crate::ui::theme::{danger, muted, success};
 use eframe::egui::{self, RichText};
 
@@ -59,8 +59,6 @@ fn dry_run_line(ui: &mut egui::Ui, dr: &ModDryRun) {
             .color(success()),
         );
     } else if dr.total > 0 && dr.passed == 0 && dr.failed == 0 {
-        ui.label(
-            RichText::new("— Dry run: game files not found in installation").color(muted()),
-        );
+        ui.label(RichText::new("— Dry run: game files not found in installation").color(muted()));
     }
 }

@@ -1,6 +1,7 @@
 //! Groups the candidate files by vanilla group, packs their archives and verifies the redirects.
 
 use super::super::classify::is_inplace_candidate;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use crate::paz::pamt;
 use crate::paz::pamt_edit::Entry;

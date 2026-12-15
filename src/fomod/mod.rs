@@ -14,10 +14,9 @@ mod model;
 mod parse;
 pub mod resolve;
 mod selection;
+#[cfg(test)]
 pub mod tests;
 
-pub use load::config_path;
-pub use load::decode_text;
 pub use load::load;
 pub use model::Condition;
 pub use model::ConditionalInstall;
@@ -31,5 +30,6 @@ pub use model::Step;
 pub use selection::PREFIX;
 pub use selection::Selection;
 
+#[cfg(test)]
 pub use parse::parse;
 pub use resolve::resolve;

@@ -44,14 +44,13 @@ pub(super) fn custom_gear_table() -> Table {
         subfields: Vec::new(),
     };
 
-    let table = Table {
+    Table {
         class: "CustomGearInfo".into(),
         key_size: 4,
         records: 2,
         partial: false,
         fields: vec![blocked_field, prefabs_field],
-    };
-    table
+    }
 }
 
 /// The `DropSet` records: two sets of drop entries, as the shipped layout

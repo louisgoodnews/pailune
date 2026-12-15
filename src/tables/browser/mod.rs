@@ -4,9 +4,9 @@
 mod inspect;
 mod listing;
 mod read;
-mod types;
 #[cfg(test)]
 mod tests;
+mod types;
 
 pub use inspect::inspect_record;
 pub use listing::list_tables;

@@ -1,7 +1,6 @@
 //! Read-only history views: the event log and the list of backups.
 
 use super::super::ops::Report;
-use super::list;
 use crate::config::paths::DataPaths;
 use crate::db;
 use crate::error::Result;

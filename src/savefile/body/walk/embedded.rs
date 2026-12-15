@@ -5,7 +5,6 @@ use super::MAX_DEPTH;
 use super::Object;
 use super::bad;
 use super::fields;
-use super::object;
 use crate::error::Result;
 
 /// An embedded object (field of kind 4/5, or list element).

@@ -7,9 +7,11 @@ use super::DownloadJob;
 use super::Fetched;
 use super::Progress;
 use super::verify;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use crate::mod_engine::install;
 use std::fs;
+use std::io;
 use std::path::Path;
 
 /// Attempts per mirror; later attempts resume where the last one stopped.

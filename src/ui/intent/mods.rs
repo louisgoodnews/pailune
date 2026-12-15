@@ -51,7 +51,7 @@ pub enum ModAction {
     /// Close the spawn project dialog.
     CloseSpawnProject,
     /// Scaffold a new mod project via the SDK.
-    SpawnProject(super::state::SpawnProjectDraft),
+    SpawnProject(crate::ui::state::SpawnProjectDraft),
     Rescan,
 }
 

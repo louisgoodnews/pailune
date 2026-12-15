@@ -1,7 +1,7 @@
 //! Placeholder states of the Data Browser: no game installation, or tables still loading.
 
-use crate::ui::theme::muted;
 use crate::ui::Action;
+use crate::ui::theme::muted;
 use eframe::egui::{self, RichText};
 
 /// Renders the notice shown when no game installation is found, with a button to open Settings.

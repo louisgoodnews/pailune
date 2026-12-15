@@ -1,8 +1,5 @@
 //! The plugin source template of an ASI project.
 
-use crate::error::Result;
-use std::fs;
-
 /// The `lib_rs` file of the asi project template.
 pub(super) fn asi_lib_rs(clean_name: &str) -> String {
     format!(

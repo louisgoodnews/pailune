@@ -1,6 +1,5 @@
 //! Maps a tool call to the operation it runs and returns the result.
 
-use super::list;
 use crate::cli::ops::Op;
 use serde_json::Value;
 use std::path::PathBuf;

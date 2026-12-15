@@ -3,7 +3,7 @@
 use crate::tables::browser::{DecodedField, InspectedRecord};
 use crate::ui::intent::DataBrowserAction;
 use crate::ui::theme::{accent, muted};
-use crate::ui::{ActiveFieldEdit, Action};
+use crate::ui::{Action, ActiveFieldEdit};
 use eframe::egui::{self, RichText};
 use egui_extras::{Column, TableBody, TableBuilder, TableRow};
 

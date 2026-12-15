@@ -5,7 +5,7 @@ use crate::db;
 use crate::error::{PailuneError, Result};
 use crate::jobs::JobOutput;
 use crate::jobs::context::JobContext;
-use crate::logging::{Event, EventKind, Severity, journal};
+use crate::logging::{Event, EventKind, Severity};
 use crate::mod_engine::{registry, trash};
 
 /// Deletes a staged mod, redeploying first if links point into it.

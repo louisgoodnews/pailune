@@ -7,7 +7,12 @@ use crate::ui::{Action, Confirm, ProfileAction};
 use eframe::egui::{self, RichText};
 
 /// One profile card.
-pub(super) fn card(ui: &mut egui::Ui, profile: &Profile, active: bool, draft: &mut String) -> Vec<Action> {
+pub(super) fn card(
+    ui: &mut egui::Ui,
+    profile: &Profile,
+    active: bool,
+    draft: &mut String,
+) -> Vec<Action> {
     theme::card_frame(ui.visuals())
         .show(ui, |ui| {
             let mut actions = title_row(ui, profile, active);
@@ -34,8 +39,7 @@ fn title_row(ui: &mut egui::Ui, profile: &Profile, active: bool) -> Vec<Action> 
         );
         let enabled = profile.slots.iter().filter(|s| s.enabled).count();
         ui.label(
-            RichText::new(format!("{enabled}/{} enabled", profile.slots.len()))
-                .color(muted()),
+            RichText::new(format!("{enabled}/{} enabled", profile.slots.len())).color(muted()),
         );
         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
             card_buttons(ui, &profile.name)

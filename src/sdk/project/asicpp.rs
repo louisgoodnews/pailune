@@ -5,6 +5,7 @@ use super::asicpp_cpp_code;
 use super::asicpp_dev_doc;
 use super::asicpp_makefile;
 use super::asicpp_readme;
+use crate::error::IoContext;
 use crate::error::Result;
 use std::fs;
 use std::path::Path;
@@ -19,7 +20,7 @@ pub(super) fn scaffold_asicpp(
     files_created: &mut Vec<String>,
 ) -> Result<()> {
     // 1. Makefile
-    let makefile = asicpp_makefile(&clean_name);
+    let makefile = asicpp_makefile(clean_name);
     let p = project_dir.join("Makefile");
     fs::write(&p, makefile).at(&p)?;
     files_created.push("Makefile".into());
@@ -27,13 +28,13 @@ pub(super) fn scaffold_asicpp(
     // 2. src/main.cpp
     let src_dir = project_dir.join("src");
     fs::create_dir_all(&src_dir).at(&src_dir)?;
-    let cpp_code = asicpp_cpp_code(&clean_name);
+    let cpp_code = asicpp_cpp_code(clean_name);
     let p = src_dir.join("main.cpp");
     fs::write(&p, cpp_code).at(&p)?;
     files_created.push("src/main.cpp".into());
 
     // 3. config.ini
-    let config_ini = asicpp_config_ini(&clean_name);
+    let config_ini = asicpp_config_ini(clean_name);
     let p = project_dir.join("config.ini");
     fs::write(&p, config_ini).at(&p)?;
     files_created.push("config.ini".into());
@@ -51,13 +52,13 @@ pub(super) fn scaffold_asicpp(
     files_created.push("modinfo.json".into());
 
     // 5. README.md
-    let readme = asicpp_readme(&clean_name, version_str, author_str, desc_str);
+    let readme = asicpp_readme(clean_name, version_str, author_str, desc_str);
     let p = project_dir.join("README.md");
     fs::write(&p, readme).at(&p)?;
     files_created.push("README.md".into());
 
     // 6. DEVELOPMENT.md
-    let dev_doc = asicpp_dev_doc(&clean_name);
+    let dev_doc = asicpp_dev_doc(clean_name);
     let p = project_dir.join("DEVELOPMENT.md");
     fs::write(&p, dev_doc).at(&p)?;
     files_created.push("DEVELOPMENT.md".into());

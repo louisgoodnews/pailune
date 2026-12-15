@@ -1,8 +1,9 @@
 //! Finds, loads and decodes a FOMOD installer from the mod's folder.
 
 use super::Config;
+use super::parse::parse;
+use crate::error::IoContext;
 use crate::error::Result;
-pub use parse::parse;
 use std::path::{Path, PathBuf};
 
 /// `fomod/ModuleConfig.xml` in any letter case.

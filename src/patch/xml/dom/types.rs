@@ -1,7 +1,5 @@
 //! The DOM types of the XML patch engine: attributes and elements, with the element helpers.
 
-use super::close;
-
 /// An attribute with its positions in the text.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Attr {

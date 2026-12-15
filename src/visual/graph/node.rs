@@ -4,7 +4,6 @@ use super::NodeCategory;
 use super::NodeType;
 use super::Socket;
 use super::SocketType;
-use crate::error::Result;
 use serde::{Deserialize, Serialize};
 
 /// A node placed on the visual canvas.

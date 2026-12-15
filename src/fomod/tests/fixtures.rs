@@ -1,6 +1,5 @@
 //! Fixture installer XML and the helpers that write a test mod.
 
-use super::super::*;
 use std::fs;
 
 /// A typical installer: a required core, a texture choice (recommended

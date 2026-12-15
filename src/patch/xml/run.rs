@@ -2,10 +2,12 @@
 
 use super::Op;
 use super::Outcome;
+use super::dom;
+use super::edit::{edit, splice};
 use super::json_ops;
+use super::merge;
+use super::select::select;
 use super::xml_ops;
-use edit::{edit, splice};
-use select::select;
 
 /// Reads a patch file in either form.
 pub fn parse_patch(patch: &str) -> Result<Vec<Op>, String> {

@@ -14,7 +14,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 6 | [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) | Nexus collections | epic | high | - | ready | - |
 | 7 | [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) | Code restructuring to comply with the coding rules | epic | high | - | backlog | - |
 | 8 | [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) | Phase 20: data safety and usability | epic | high | - | backlog | - |
-| 9 | [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) | Split .rs files over 150 lines | story | high | - | backlog | - |
+| 9 | [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) | Split .rs files over 150 lines | story | high | - | in-progress | - |
 | 10 | [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) | Document every top-level item and file header | story | high | - | backlog | STORY-019 |
 | 11 | [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) | Move tests into each module's tests/ directory | story | high | - | backlog | STORY-019 |
 | 12 | [STORY-024](issues/stories/STORY-024-reopen-and-save-creator-projects.md) | Reopen and save creator projects | story | high | - | backlog | - |

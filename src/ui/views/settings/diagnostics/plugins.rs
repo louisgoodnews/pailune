@@ -1,8 +1,8 @@
 //! ASI plugins section of the diagnostics page: each plugin in the game folder and who installed it.
 
 use crate::mod_engine::plugins::Plugin;
-use crate::ui::theme::{muted, warning};
 use crate::ui::PailuneApp;
+use crate::ui::theme::{muted, warning};
 use eframe::egui::{self, RichText};
 
 /// ASI plugins in the game folder and who installed them (D-12).
@@ -29,9 +29,7 @@ fn plugin_row(ui: &mut egui::Ui, p: &Plugin) {
     ui.label(&p.name);
     match &p.owner {
         Some(owner) => drop(ui.label(format!("from {owner}"))),
-        None => {
-            drop(ui.label(RichText::new("not installed by Pailune").color(warning())))
-        }
+        None => drop(ui.label(RichText::new("not installed by Pailune").color(warning()))),
     }
     ui.label(
         RichText::new(if p.ini.is_some() {

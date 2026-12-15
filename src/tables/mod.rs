@@ -17,12 +17,14 @@ mod records;
 mod registry;
 mod schema;
 mod spans;
-mod verify;
 #[cfg(test)]
 mod tests;
+mod verify;
 
 pub use records::{Record, records};
-pub use registry::{layouts, table};
-pub use schema::{Field, Layouts, Table};
+#[cfg(test)]
+pub use registry::layouts;
+pub use registry::table;
+pub use schema::{Field, Table};
 pub use spans::{skip, skip_field, spans, u32_at};
 pub use verify::verify;

@@ -3,7 +3,7 @@
 use super::edit_actions;
 use crate::tables::browser::InspectedRecord;
 use crate::ui::theme::{self, accent, muted};
-use crate::ui::{ActiveFieldEdit, Action, PailuneApp};
+use crate::ui::{Action, ActiveFieldEdit, PailuneApp};
 use eframe::egui::{self, RichText};
 
 /// Editable text copies of an active edit, changed in place by the card's inputs.

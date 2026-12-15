@@ -7,12 +7,15 @@ mod edit;
 mod key;
 mod lookup;
 mod serial;
-mod types;
 #[cfg(test)]
 mod tests;
+mod types;
 
 #[cfg(test)]
 use edit::DIRECT;
+#[cfg(test)]
 pub use key::key;
 pub use serial::{parse, serialize};
-pub use types::{Collision, MapEntry, Pathc};
+#[cfg(test)]
+pub use types::MapEntry;
+pub use types::Pathc;

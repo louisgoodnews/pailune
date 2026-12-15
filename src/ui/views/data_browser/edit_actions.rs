@@ -4,7 +4,7 @@ use super::edit_panel::EditDraft;
 use crate::tables::browser::InspectedRecord;
 use crate::ui::intent::DataBrowserAction;
 use crate::ui::theme::accent;
-use crate::ui::{ActiveFieldEdit, Action, PailuneApp};
+use crate::ui::{Action, ActiveFieldEdit, PailuneApp};
 use eframe::egui::{self, RichText};
 
 /// Renders the add, cancel and open-in-editor buttons, and queues the actions they trigger.
@@ -79,11 +79,8 @@ fn add_change(
 /// Returns 0 when the text does not parse.
 fn parse_offset(text: &str) -> usize {
     if text.starts_with("0x") || text.starts_with("0X") {
-        usize::from_str_radix(
-            text.trim_start_matches("0x").trim_start_matches("0X"),
-            16,
-        )
-        .unwrap_or(0)
+        usize::from_str_radix(text.trim_start_matches("0x").trim_start_matches("0X"), 16)
+            .unwrap_or(0)
     } else {
         text.parse().unwrap_or(0)
     }

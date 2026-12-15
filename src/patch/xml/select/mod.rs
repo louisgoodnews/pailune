@@ -9,7 +9,6 @@ use filter::all;
 use filter::apply;
 use steps::Step;
 use steps::steps;
-pub use target::IDENTITY;
 pub use target::Target;
 pub use target::identity;
 

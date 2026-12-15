@@ -1,8 +1,8 @@
 //! Add Node menu in the Visual Creator toolbar, grouping node entries under section labels.
 
 use super::{menu_actions, menu_sources};
-use crate::ui::theme::muted;
 use crate::ui::PailuneApp;
+use crate::ui::theme::muted;
 use crate::visual::graph::Node;
 use eframe::egui::{self, RichText};
 

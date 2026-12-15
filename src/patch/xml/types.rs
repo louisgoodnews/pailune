@@ -1,7 +1,7 @@
 //! The operation and outcome types of an XML patch.
 
-use edit::Action;
-use select::Target;
+use super::edit::Action;
+use super::select::Target;
 
 /// One operation of a patch file.
 #[derive(Debug, Clone, PartialEq, Eq)]

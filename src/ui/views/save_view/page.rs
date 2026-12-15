@@ -2,7 +2,7 @@
 
 use super::cache::cached_hits;
 use super::edit_bar::edit_bar;
-use super::tree::{level, Walk};
+use super::tree::{Walk, level};
 use crate::ui::theme::muted;
 use crate::ui::{Action, BackupAction, PailuneApp};
 use eframe::egui::{self, RichText};

@@ -9,6 +9,5 @@ mod worker;
 
 pub use state::JobPool;
 use state::Queued;
-pub use state::Runner;
 use state::Shared;
 use worker::work;

@@ -12,11 +12,12 @@ use crate::jobs::JobOutput;
 use crate::jobs::context::JobContext;
 use crate::logging::{Event, EventKind, Severity};
 use crate::mod_engine::{model::ModEntry, plan};
+use crate::overlay;
 use crate::symlink::{deploy, undeploy};
 use rusqlite::Connection;
 
 /// Unlinks everything and links every enabled mod; shared by apply and remove.
-pub(super) fn redeploy(ctx: &JobContext, conn: &mut Connection) -> Result<String> {
+pub(crate) fn redeploy(ctx: &JobContext, conn: &mut Connection) -> Result<String> {
     let info = ctx.steam();
     require_game(&info)?;
     if snapshot::meta_backup_state(&info) == MetaBackup::Outdated {

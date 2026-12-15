@@ -20,6 +20,7 @@ use header::HEADER;
 use layout::chunk_count;
 
 pub use codec::{decode, encode_raw};
-pub use header::{info, DdsInfo};
+pub use header::info;
+#[cfg(test)]
 pub use layout::{mip_size, raw_chunk_sizes};
 pub use template::{default_class, template};

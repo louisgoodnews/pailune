@@ -1,7 +1,6 @@
 //! A reader that counts the bytes read through it.
 
 use super::Progress;
-use crate::error::Result;
 use std::io::{self, Read};
 
 /// A reader that reports how many bytes passed through it.

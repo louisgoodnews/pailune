@@ -1,6 +1,6 @@
 //! Installing, updating and deleting staged mods.
 
-mod register;
+pub(super) mod register;
 mod remove;
 
 pub use register::import;

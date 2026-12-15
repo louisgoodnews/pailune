@@ -1,6 +1,7 @@
 //! Copies files and trees into place, and removes wrapper folders from them.
 
 use super::super::plan::is_archive_dir;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
 use std::path::{Path, PathBuf};

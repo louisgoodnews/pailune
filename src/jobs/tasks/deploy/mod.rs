@@ -2,7 +2,7 @@
 
 mod archives;
 mod clean;
-mod redeploy;
+pub(super) mod redeploy;
 mod summary;
 
 use archives::deploy_archives;

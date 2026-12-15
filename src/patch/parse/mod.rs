@@ -4,13 +4,14 @@ mod change;
 mod value;
 
 use change::change;
-use change::field;
 use change::text;
 pub use value::hex_bytes;
 use value::invalid;
 pub use value::offset;
 
-use super::{Anchor, Edit, FilePatch, JsonMod};
+#[cfg(test)]
+use super::{Anchor, Edit};
+use super::{FilePatch, JsonMod};
 use crate::error::Result;
 use serde_json::Value;
 

@@ -31,7 +31,10 @@ pub(super) fn render(ui: &mut egui::Ui, app: &PailuneApp, actions: &mut Vec<Acti
     let (text, color) = game_badge(app.game, app.process);
     theme::badge(ui, text, color);
 
-    match (app.loader_off, crate::steam::locate::launch_options(app.loader)) {
+    match (
+        app.loader_off,
+        crate::steam::locate::launch_options(app.loader),
+    ) {
         (true, Some(line)) => launch_fix_badge(ui, line, actions),
         _ => {
             let (text, color) = loader_badge(app.loader);

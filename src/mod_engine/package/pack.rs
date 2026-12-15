@@ -2,6 +2,7 @@
 
 use super::PackageMetadata;
 use super::PackageResult;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
 use std::path::Path;

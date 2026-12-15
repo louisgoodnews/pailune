@@ -3,11 +3,13 @@
 use super::super::{BackupInfo, BackupKind, FORMAT};
 use super::read_info;
 use crate::config::paths::DataPaths;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use crate::mod_engine::install::unique_suffix;
 use rusqlite::{Connection, MAIN_DB};
 use serde_json::json;
 use std::fs;
+use std::io::Write;
 use std::path::Path;
 use walkdir::WalkDir;
 use zip::write::SimpleFileOptions;

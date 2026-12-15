@@ -1,8 +1,9 @@
 //! Turns JSON patch operations into the edits they make.
 
 use super::Op;
-use edit::Action;
-use select::Target;
+use super::dom;
+use super::edit::Action;
+use super::select::Target;
 use serde_json::Value;
 
 /// Operations of a JSON patch file.

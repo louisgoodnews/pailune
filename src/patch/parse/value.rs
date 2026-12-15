@@ -1,6 +1,5 @@
 //! Parses the values of a patch: hex bytes, offsets and the invalid-value error.
 
-use super::text;
 use crate::error::{PailuneError, Result};
 use serde_json::Value;
 

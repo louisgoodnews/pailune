@@ -2,7 +2,7 @@
 
 use serde_json::{Value, json};
 
-pub use table::TOOLS;
+pub use super::table::TOOLS;
 
 /// The tool list as `tools/list` returns it.
 pub fn list() -> Value {

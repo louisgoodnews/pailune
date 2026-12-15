@@ -4,6 +4,7 @@ use super::super::model::ModEntry;
 use super::TrashItem;
 use super::metadata;
 use super::read_item;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
 use std::path::Path;

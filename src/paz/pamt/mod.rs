@@ -2,10 +2,12 @@
 
 mod names;
 mod parse;
-mod types;
 #[cfg(test)]
 mod tests;
+mod types;
 
 pub(crate) use names::full_name;
 pub use parse::parse;
-pub use types::{FileRecord, Pamt, PazInfo};
+pub use types::FileRecord;
+#[cfg(test)]
+pub use types::PazInfo;

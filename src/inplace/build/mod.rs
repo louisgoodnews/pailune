@@ -9,6 +9,7 @@
 //! change is stored as a versioned snapshot for safe rollback and restore.
 
 mod base;
+#[allow(clippy::module_inception)]
 mod build;
 mod pack;
 mod plan;

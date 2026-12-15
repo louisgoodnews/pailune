@@ -1,9 +1,11 @@
 //! Reads a backup's manifest and info without extracting the archive.
 
 use super::super::{BackupInfo, BackupKind, FORMAT};
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use serde_json::Value;
 use std::fs;
+use std::io::Read;
 use std::path::Path;
 
 /// Reads the manifest of a backup archive.

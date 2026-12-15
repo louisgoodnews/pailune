@@ -5,6 +5,7 @@ use super::asi_config_ini;
 use super::asi_dev_doc;
 use super::asi_lib_rs;
 use super::asi_readme;
+use crate::error::IoContext;
 use crate::error::Result;
 use std::fs;
 use std::path::Path;
@@ -19,7 +20,7 @@ pub(super) fn scaffold_asi(
     files_created: &mut Vec<String>,
 ) -> Result<()> {
     // 1. Cargo.toml
-    let cargo_toml = asi_cargo_toml(&clean_name, version_str, author_str, desc_str);
+    let cargo_toml = asi_cargo_toml(clean_name, version_str, author_str, desc_str);
     let p = project_dir.join("Cargo.toml");
     fs::write(&p, cargo_toml).at(&p)?;
     files_created.push("Cargo.toml".into());
@@ -40,13 +41,13 @@ rustflags = ["-C", "target-feature=+crt-static"]
     // 3. src/lib.rs
     let src_dir = project_dir.join("src");
     fs::create_dir_all(&src_dir).at(&src_dir)?;
-    let lib_rs = asi_lib_rs(&clean_name);
+    let lib_rs = asi_lib_rs(clean_name);
     let p = src_dir.join("lib.rs");
     fs::write(&p, lib_rs).at(&p)?;
     files_created.push("src/lib.rs".into());
 
     // 4. config.ini
-    let config_ini = asi_config_ini(&clean_name);
+    let config_ini = asi_config_ini(clean_name);
     let p = project_dir.join("config.ini");
     fs::write(&p, config_ini).at(&p)?;
     files_created.push("config.ini".into());
@@ -64,13 +65,13 @@ rustflags = ["-C", "target-feature=+crt-static"]
     files_created.push("modinfo.json".into());
 
     // 6. README.md
-    let readme = asi_readme(&clean_name, version_str, author_str, desc_str);
+    let readme = asi_readme(clean_name, version_str, author_str, desc_str);
     let p = project_dir.join("README.md");
     fs::write(&p, readme).at(&p)?;
     files_created.push("README.md".into());
 
     // 7. DEVELOPMENT.md
-    let dev_doc = asi_dev_doc(&clean_name);
+    let dev_doc = asi_dev_doc(clean_name);
     let p = project_dir.join("DEVELOPMENT.md");
     fs::write(&p, dev_doc).at(&p)?;
     files_created.push("DEVELOPMENT.md".into());

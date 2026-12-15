@@ -12,6 +12,7 @@
 mod elements;
 mod ops;
 pub mod select;
+#[cfg(test)]
 mod tests;
 
 use elements::classes;
@@ -21,6 +22,7 @@ use ops::Op;
 use ops::comment_ops;
 
 use crate::patch::xml::Outcome;
+use crate::patch::xml::dom;
 use crate::patch::xml::edit::{Action, edit, splice};
 
 /// Applies an HTML patch to `base`.

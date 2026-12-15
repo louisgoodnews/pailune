@@ -6,7 +6,9 @@ use super::copy_tree;
 use super::hoist_wrapper_dirs;
 use super::mod_name;
 use super::source_kind;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
+use crate::mod_engine::archive;
 use std::fs;
 use std::path::Path;
 

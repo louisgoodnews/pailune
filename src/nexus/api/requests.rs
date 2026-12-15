@@ -4,6 +4,7 @@ use super::super::{DownloadLink, NxmLink};
 use super::APP_NAME;
 use super::APP_VERSION;
 use super::Client;
+use super::client::COLLECTION_QUERY;
 use super::encode;
 use super::explain;
 use crate::error::{PailuneError, Result};

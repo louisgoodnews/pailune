@@ -8,7 +8,9 @@ pub use launch::game_process;
 pub use launch::launch;
 pub use launch::spawn;
 pub use launch::verify_files;
+#[cfg(test)]
 pub use routes::launch_url;
+#[cfg(test)]
 use routes::run_url;
 use routes::via_native;
 use routes::via_proton;

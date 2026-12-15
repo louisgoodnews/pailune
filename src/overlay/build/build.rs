@@ -9,6 +9,7 @@ use super::snapshot;
 use super::write_file;
 use crate::error::{PailuneError, Result};
 use crate::mod_engine::plan::LinkOp;
+use crate::paz::pathc;
 use crate::paz::pathc::Pathc;
 use crate::paz::{papgt, vanilla};
 use crate::steam::SteamInfo;

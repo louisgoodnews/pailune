@@ -34,7 +34,11 @@ pub(super) fn source_entries(ui: &mut egui::Ui, app: &mut PailuneApp) {
     }
     if ui.button("Number Constant").clicked() {
         let id = format!("num_{:x}", rand_id());
-        let node = Node::new(id, "Number Value", NodeType::NumberConstant { value: 100.0 });
+        let node = Node::new(
+            id,
+            "Number Value",
+            NodeType::NumberConstant { value: 100.0 },
+        );
         add_node_at(app, 150.0, node);
     }
 }

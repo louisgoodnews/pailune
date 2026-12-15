@@ -60,14 +60,28 @@ pub(super) fn buttons(
             .on_hover_text("Save, enable mod, and apply changes to game overlay")
             .clicked()
         {
-            save_enable_deploy(&mut actions, path, entry, draft, changed && valid, DeployAction::Apply);
+            save_enable_deploy(
+                &mut actions,
+                path,
+                entry,
+                draft,
+                changed && valid,
+                DeployAction::Apply,
+            );
         }
         if ui
             .button(RichText::new("▶ Test").strong())
             .on_hover_text("Apply changes and launch the game directly")
             .clicked()
         {
-            save_enable_deploy(&mut actions, path, entry, draft, changed && valid, DeployAction::Launch);
+            save_enable_deploy(
+                &mut actions,
+                path,
+                entry,
+                draft,
+                changed && valid,
+                DeployAction::Launch,
+            );
         }
         if ui
             .button("📦 Package")

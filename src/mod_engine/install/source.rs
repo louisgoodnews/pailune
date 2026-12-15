@@ -1,5 +1,6 @@
 //! Recognises what kind of source a mod is, and names the mod from it.
 
+use super::super::archive;
 use super::super::archive::ArchiveKind;
 use crate::error::{PailuneError, Result};
 use std::path::Path;

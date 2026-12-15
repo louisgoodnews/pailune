@@ -4,6 +4,7 @@ use super::Manifest;
 use super::Store;
 use super::sha256;
 use super::write_atomic;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
 use std::path::{Path, PathBuf};

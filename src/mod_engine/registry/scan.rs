@@ -3,6 +3,7 @@
 use super::super::classify::classify;
 use super::super::model::{ModEntry, ModKind, Scan, Scanned};
 use super::super::plan::{Placement, deployable_files};
+use crate::error::IoContext;
 use crate::error::Result;
 use std::fs;
 use std::path::Path;

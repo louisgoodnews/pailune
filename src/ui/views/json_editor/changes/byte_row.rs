@@ -1,6 +1,6 @@
 //! One byte-patch row of the change table: status, rebase button, label, original value, and the new value as a number and as hex.
 
-use super::columns::{anchor, WIDTHS};
+use super::columns::{WIDTHS, anchor};
 use super::edits::{write, write_number};
 use super::widgets::{cell, status_icon, two_lines};
 use crate::patch::document::{self, Slot};

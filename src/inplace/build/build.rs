@@ -11,6 +11,7 @@ use crate::mod_engine::plan::LinkOp;
 use crate::paz::hash::pa_hash;
 use crate::paz::pamt_edit::AddedPaz;
 use crate::paz::vanilla::Vanilla;
+use crate::paz::{pamt_edit, papgt};
 use std::collections::BTreeMap;
 use std::path::Path;
 use std::path::PathBuf;

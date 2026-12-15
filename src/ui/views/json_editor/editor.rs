@@ -6,9 +6,9 @@ use super::draft::Draft;
 use super::summary::summary;
 use crate::mod_engine::model::ModEntry;
 use crate::patch::dry_run::ModDryRun;
-use crate::patch::{document, JsonMod};
-use crate::ui::theme::{danger, muted};
+use crate::patch::{JsonMod, document};
 use crate::ui::Action;
+use crate::ui::theme::{danger, muted};
 use eframe::egui::{self, RichText};
 use std::path::Path;
 
@@ -27,7 +27,9 @@ pub(super) fn editor(
     egui::CollapsingHeader::new(rel.display().to_string())
         .id_salt(id)
         .default_open(only)
-        .show(ui, |ui| file_body(ui, id, path, entry, game_dir, &mut actions));
+        .show(ui, |ui| {
+            file_body(ui, id, path, entry, game_dir, &mut actions)
+        });
     actions
 }
 

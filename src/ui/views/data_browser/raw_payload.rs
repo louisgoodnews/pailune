@@ -2,7 +2,7 @@
 
 use crate::tables::browser::InspectedRecord;
 use crate::ui::intent::DataBrowserAction;
-use crate::ui::{ActiveFieldEdit, Action};
+use crate::ui::{Action, ActiveFieldEdit};
 use eframe::egui;
 
 /// Renders the collapsible raw payload of a record, open by default when it has no verified fields.

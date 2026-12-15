@@ -1,7 +1,6 @@
 //! Tests for packing the archives, redirecting the index and reverting.
 
 use super::super::store::*;
-use super::game;
 
 /// A build packs the archives, redirects the index and reverts to vanilla.
 #[test]

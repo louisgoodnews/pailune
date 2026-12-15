@@ -1,8 +1,12 @@
 //! Merges a scan into the registry and syncs the registry with the staging folder.
 
 use super::super::model::{ModEntry, Registry, Scan};
+use super::discovered;
+#[cfg(test)]
 use super::scan;
+#[cfg(test)]
 use crate::error::Result;
+#[cfg(test)]
 use std::path::Path;
 
 /// Reconciles `registry` with a staging [`Scan`] (pure).

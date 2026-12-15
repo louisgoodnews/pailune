@@ -2,7 +2,6 @@
 
 use super::super::{LaunchMethod, LaunchSpec, ProtonSetup};
 use super::GAME_PROCESS;
-use super::launch;
 use super::spawn;
 use crate::error::{PailuneError, Result};
 use crate::steam::SteamInfo;

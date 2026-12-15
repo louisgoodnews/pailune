@@ -2,6 +2,7 @@
 
 use super::super::store::{Fingerprint, Snapshot, Store, sha256_file};
 use crate::error::{PailuneError, Result};
+use crate::paz::papgt;
 use crate::paz::vanilla::Vanilla;
 use std::fs;
 use std::path::Path;

@@ -1,10 +1,10 @@
 //! Building Pailune's group and the rebuilt `0.papgt` in the data folder.
 
+#[allow(clippy::module_inception)]
 mod build;
 mod pack;
 mod source;
 
-pub use build::build;
 pub use build::build_from;
 use pack::free_names;
 use pack::is_texture;

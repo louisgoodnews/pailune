@@ -1,6 +1,7 @@
 //! Packs the overlay files into archives, and names the groups they go into.
 
 use super::super::OverlayInput;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use crate::paz::pathc::Pathc;
 use crate::paz::write::Packed;

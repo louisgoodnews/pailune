@@ -2,6 +2,7 @@
 
 use super::super::api::Client;
 use super::DownloadJob;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
 use std::io::{self};

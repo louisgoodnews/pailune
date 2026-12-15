@@ -2,6 +2,7 @@
 
 use super::copy_project_files;
 use super::stage_bundle;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use crate::mod_engine::package::{PackageMetadata, PackageResult, package_mod};
 use std::fs;

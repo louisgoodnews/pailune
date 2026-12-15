@@ -2,7 +2,9 @@
 
 use super::PatchNote;
 use super::vanilla_bytes;
+use crate::error::IoContext;
 use crate::error::PailuneError;
+use crate::paz::vanilla::Vanilla;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -30,7 +32,7 @@ pub fn apply_text(
                 PailuneError::Invalid("the game file is not UTF-8 text; not patched".into())
             })?;
             let name = file.file_name().unwrap_or_default().to_string_lossy();
-            patch::text::apply(target, &name, &base_text, &patch).map(|r| (r, base_text))
+            crate::patch::text::apply(target, &name, &base_text, &patch).map(|r| (r, base_text))
         });
         let (ok, message) = match result {
             Ok(((text, what, all_found), before)) => {

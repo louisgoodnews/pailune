@@ -6,5 +6,3 @@ mod refuse;
 
 use fixtures::NESTED;
 use fixtures::TEXTURES;
-
-use super::*;

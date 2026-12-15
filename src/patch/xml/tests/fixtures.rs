@@ -1,7 +1,5 @@
 //! Fixture XML documents for the XML patch tests.
 
-use super::super::*;
-
 /// Shaped like the game's files: BOM, several roots, comments, `</>`.
 pub(super) const TEXTURES: &str = "\u{feff}<Texture Name=\"a\" Filename=\"UI/a.dds\" GetRect=\"1,1,70,70\"/>\n<Texture Name=\"b\" Filename=\"UI/b.dds\" GetRect=\"1,73,70,70\"/>\n";
 

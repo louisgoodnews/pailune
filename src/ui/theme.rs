@@ -7,7 +7,6 @@ mod tests;
 mod visuals;
 mod widgets;
 
-pub use self::contrast::{contrast, text_on};
 pub use self::palette::{accent, danger, kind_style, level_color, muted, success, warning};
 pub use self::visuals::{apply, sync};
 pub use self::widgets::{badge, card_frame, filled_button};

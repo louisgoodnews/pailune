@@ -7,6 +7,7 @@ mod register;
 mod types;
 
 pub use cache::load_cached;
+#[cfg(test)]
 pub use load::load;
-pub use register::{OVERLAY_LANG, register};
+pub use register::register;
 pub use types::{Vanilla, Wanted};

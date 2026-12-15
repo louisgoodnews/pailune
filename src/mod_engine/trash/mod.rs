@@ -13,7 +13,9 @@ pub use ops::prune;
 pub use ops::purge;
 pub use ops::restore;
 
+#[cfg(test)]
 use super::model::{ModEntry, NexusRef};
+#[cfg(test)]
 use std::fs;
 
 #[cfg(test)]

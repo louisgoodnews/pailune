@@ -2,6 +2,7 @@
 
 use super::super::{AUTO_LABEL, BackupInfo};
 use super::read_info;
+use crate::error::IoContext;
 use crate::error::Result;
 use std::fs;
 use std::path::{Path, PathBuf};

@@ -22,7 +22,9 @@ pub use types::ModDryRun;
 pub use types::PatchDryRun;
 pub use types::RebaseSuggestion;
 
-use super::{Anchor, Change, Edit, FilePatch, JsonMod};
+#[cfg(test)]
+use super::FilePatch;
+use super::JsonMod;
 use std::path::Path;
 
 /// Verifies a JSON mod against the game installation on disk.

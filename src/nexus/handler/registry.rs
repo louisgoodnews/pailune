@@ -5,6 +5,7 @@ use super::MIME;
 use super::applications_dir;
 use super::desktop_entry;
 use super::own_executable;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
 use std::path::Path;

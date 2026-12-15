@@ -1,6 +1,6 @@
 //! Read-only MCP tool definitions: they inspect the instance and change nothing.
 
-use super::{NAME, Tool};
+use super::Tool;
 
 /// The `status` tool, as offered to MCP clients.
 pub(super) const STATUS: Tool = Tool {

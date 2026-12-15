@@ -12,7 +12,7 @@ use std::time::Duration;
 /// The public Nexus Mods API.
 pub const DEFAULT_API: &str = "https://api.nexusmods.com";
 /// GraphQL query for a collection revision and its mod files.
-const COLLECTION_QUERY: &str = "query Rev($slug: String!, $domain: String, $revision: Int) { \
+pub(super) const COLLECTION_QUERY: &str = "query Rev($slug: String!, $domain: String, $revision: Int) { \
     collectionRevision(slug: $slug, domainName: $domain, revision: $revision) { revisionNumber \
     collection { name slug } modFiles { fileId optional file { modId name version sizeInBytes \
     mod { name } } } } }";

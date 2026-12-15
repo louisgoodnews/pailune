@@ -3,6 +3,7 @@
 //! Compiles native Rust `cdylib` or C++ MinGW projects targeting Windows x64
 //! (`x86_64-pc-windows-gnu`) from Linux, and stages the output into Pailune.
 
+#[allow(clippy::module_inception)]
 mod build;
 mod cpp;
 mod detect;

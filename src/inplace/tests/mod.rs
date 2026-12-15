@@ -2,7 +2,3 @@
 
 mod base;
 mod packing;
-
-use base::game;
-
-use super::store::*;

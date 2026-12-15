@@ -9,7 +9,12 @@ use eframe::egui::{self, RichText};
 use egui_extras::TableRow;
 
 /// Renders one table row and returns the actions it triggered.
-pub(super) fn row(mut cells: TableRow, index: usize, entry: &ModEntry, app: &PailuneApp) -> Vec<Action> {
+pub(super) fn row(
+    mut cells: TableRow,
+    index: usize,
+    entry: &ModEntry,
+    app: &PailuneApp,
+) -> Vec<Action> {
     let last = app.registry.mods.len().saturating_sub(1);
     let name = entry.name.clone();
     let selected = app.mods.selected.as_ref() == Some(&entry.name);

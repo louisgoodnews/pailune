@@ -10,7 +10,6 @@ use crate::config::Config;
 use crate::config::paths::DataPaths;
 use crate::db;
 use crate::error::Result;
-use serde_json::json;
 
 /// Runs a read-only operation.
 pub fn run(op: &Op, paths: &DataPaths, config: &Config) -> Result<Report> {

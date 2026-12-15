@@ -2,6 +2,7 @@
 
 use super::HtmlAction;
 use super::Op;
+use crate::patch::xml::dom;
 use crate::patch::xml::dom::Element;
 use crate::patch::xml::edit::Action;
 

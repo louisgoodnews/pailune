@@ -1,4 +1,5 @@
 use super::*;
+use crate::patch::xml::dom;
 
 const PAGE: &str = "<html>\n<body>\n\t<div id=\"menu\" class=\"panel\">\n\t\t<img src=\"a.png\">\n\t\t<button id=\"ok\" class=\"btn disabled\">OK</button>\n\t\t<span class=\"hint\">old</span>\n\t</div>\n</body>\n</html>\n";
 

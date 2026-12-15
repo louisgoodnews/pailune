@@ -1,7 +1,7 @@
 //! Template picker in the Visual Creator toolbar, which loads a preset graph.
 
-use crate::ui::intent::CreatorAction;
 use crate::ui::Action;
+use crate::ui::intent::CreatorAction;
 use eframe::egui;
 
 /// Renders the template picker and queues a load action for the chosen template.

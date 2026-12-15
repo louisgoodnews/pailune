@@ -5,6 +5,7 @@
 //! folder and compiles to verified format-3 table patches and descriptors.
 
 mod connection;
+#[allow(clippy::module_inception)]
 mod graph;
 mod node;
 mod node_types;

@@ -1,7 +1,6 @@
 //! Reads the fields of a save object, using the presence mask.
 
 use super::super::{Body, Cursor, TypeDef};
-use super::Object;
 use super::Value;
 use super::bad;
 use super::embedded;

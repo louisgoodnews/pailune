@@ -1,8 +1,10 @@
 //! Hashing and atomic writes for the in-place store.
 
+use crate::error::IoContext;
 use crate::error::Result;
-use sha2::Sha256;
+use sha2::{Digest, Sha256};
 use std::fs;
+use std::io::Read;
 use std::path::Path;
 
 /// The lowercase hex text of some bytes.

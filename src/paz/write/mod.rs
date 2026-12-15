@@ -2,9 +2,9 @@
 
 mod build;
 mod names;
-mod types;
 #[cfg(test)]
 mod tests;
+mod types;
 
 pub use build::build;
-pub use types::{Group, Packed};
+pub use types::Packed;

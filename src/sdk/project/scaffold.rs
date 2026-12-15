@@ -6,6 +6,7 @@ use super::ScaffoldReport;
 use super::scaffold_asi;
 use super::scaffold_asicpp;
 use super::scaffold_json;
+use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
 

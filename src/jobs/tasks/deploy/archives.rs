@@ -2,7 +2,8 @@
 
 use crate::error::Result;
 use crate::jobs::context::JobContext;
-use crate::mod_engine::{model::ModEntry, plan};
+use crate::mod_engine::model::ModEntry;
+use crate::overlay;
 use crate::overlay::OverlayPlan;
 
 /// Deploys in-place archives and archive overlay groups.

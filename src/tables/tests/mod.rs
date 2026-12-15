@@ -1,6 +1,8 @@
 //! Tests of the data-table layouts and of the format-3 resolver, on small
 //! in-memory tables. The helpers that several test files share are here.
 
+use crate::tables::format3::Intent;
+
 mod dropset;
 mod fixtures;
 mod layouts;

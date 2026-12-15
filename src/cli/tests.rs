@@ -1,6 +1,7 @@
 //! Unit tests for the `cli` module.
 
 use super::*;
+use clap::Parser;
 
 /// Global flags work before and after the command.
 #[test]

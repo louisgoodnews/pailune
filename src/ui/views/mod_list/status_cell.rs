@@ -1,8 +1,8 @@
 //! Status badges shown after a mod's name: Nexus origin, collection, update available, and conflicts.
 
 use crate::mod_engine::model::ModEntry;
-use crate::ui::theme::{self, accent, danger, muted, warning};
 use crate::ui::PailuneApp;
+use crate::ui::theme::{self, accent, danger, muted, warning};
 use eframe::egui;
 
 /// Badges after the name: Nexus origin, update available, conflicts.

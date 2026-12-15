@@ -9,9 +9,12 @@ mod list_edits;
 mod parse;
 
 pub use apply::apply;
+#[cfg(test)]
 pub use list::add_list_item;
+#[cfg(test)]
 pub use list::delete_list_item;
 pub use list::delete_list_item_edits;
+#[cfg(test)]
 pub use list::duplicate_list_item;
 use list::find_list_in_object;
 pub use list_edits::add_list_item_edits;
@@ -20,6 +23,7 @@ use parse::invalid;
 use parse::nonce;
 pub use parse::parse_value;
 
+#[cfg(test)]
 use super::{body, decode, encode};
 
 /// One change: the value at `at` in the body becomes `new`.
@@ -34,4 +38,4 @@ pub struct SaveEdit {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

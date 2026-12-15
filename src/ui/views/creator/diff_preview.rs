@@ -1,8 +1,8 @@
 //! Live diff preview panel of the Visual Creator: lists the field changes the graph compiles to.
 
 use crate::tables::format3::FieldPatch;
-use crate::ui::theme::{self, accent, muted, success, warning};
 use crate::ui::PailuneApp;
+use crate::ui::theme::{self, accent, muted, success, warning};
 use crate::visual::compiler::compile;
 use eframe::egui::{self, RichText};
 

@@ -8,9 +8,12 @@ use eframe::egui::{self, RichText};
 
 /// Renders the inspector column, showing the inspected record or a prompt to select one.
 pub(super) fn inspector_column(ui: &mut egui::Ui, app: &PailuneApp, actions: &mut Vec<Action>) {
-    ui.allocate_ui(egui::vec2(ui.available_width(), ui.available_height()), |ui| {
-        ui.vertical(|ui| inspector_body(ui, app, actions));
-    });
+    ui.allocate_ui(
+        egui::vec2(ui.available_width(), ui.available_height()),
+        |ui| {
+            ui.vertical(|ui| inspector_body(ui, app, actions));
+        },
+    );
 }
 
 /// Renders the inspector heading, then the inspected record or a prompt beneath it.

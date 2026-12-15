@@ -7,6 +7,7 @@ use super::PatchDryRun;
 use super::RebaseSuggestion;
 use super::check_insert;
 use super::check_replace;
+use crate::tables::format3;
 use crate::tables::format3::Intent;
 
 /// The bytes a patch is checked against, and what the check needs to know about them.
