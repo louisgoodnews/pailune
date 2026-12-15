@@ -4,12 +4,11 @@
 
 95 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (22)
+## Backlog (20)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
 - [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · epic · high
-- [STORY-026](issues/stories/STORY-026-in-place-version-rollback-ui.md) In-place version rollback UI · story · high
 - [BUG-021](issues/bugs/BUG-021-nexus-api-registration-is-not-complete-before-public-release.md) Nexus: API registration is not complete before public release · bug · medium
 - [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) Platform agnosticism (Windows and macOS) · epic · medium
 - [EPIC-017](issues/epics/EPIC-017-general-public-release.md) General public release · epic · medium
@@ -46,7 +45,7 @@
 
 _None._
 
-## Closed (66)
+## Closed (67)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -82,6 +81,7 @@ _None._
 - [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) Move tests into each module's tests/ directory · story · high · blocked by STORY-019
 - [STORY-024](issues/stories/STORY-024-reopen-and-save-creator-projects.md) Reopen and save creator projects · story · high
 - [STORY-025](issues/stories/STORY-025-dry-run-before-creator-apply.md) Dry run before Creator Apply · story · high
+- [STORY-026](issues/stories/STORY-026-in-place-version-rollback-ui.md) In-place version rollback UI · story · high
 - [STORY-027](issues/stories/STORY-027-health-check-doctor.md) Health check (Doctor) · story · high
 - [BUG-018](issues/bugs/BUG-018-startup-db-failure-panics-with-no-dialog.md) Startup: DB failure panics with no dialog · bug · medium
 - [BUG-019](issues/bugs/BUG-019-jobs-exclusive-jobs-are-not-fifo-std-sync-mutex-and-can-bloc.md) Jobs: Exclusive jobs are not FIFO (std::sync::Mutex) and can block every worker · bug · medium
