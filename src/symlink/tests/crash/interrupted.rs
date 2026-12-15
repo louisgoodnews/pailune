@@ -7,6 +7,7 @@ use crate::db::links::DbJournal;
 use crate::mod_engine::tests::{enabled_registry, fixture};
 use crate::mod_engine::{install, plan};
 use crate::symlink::{Manifest, deploy, undeploy};
+use std::cell::Cell;
 
 /// Stopping a deploy after any journal write, then restarting, always leaves the game revertible.
 #[test]
@@ -31,7 +32,7 @@ fn interrupted_deploys_are_fully_revertible() {
         let link_plan = plan::build(&fx.config, &fx.staging, &enabled_registry(&fx)).unwrap();
         let mut journal = Dying {
             inner: DbJournal { conn: &conn },
-            budget,
+            budget: Cell::new(budget),
             after_write,
         };
         let outcome = deploy::deploy_with(

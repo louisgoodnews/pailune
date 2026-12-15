@@ -69,7 +69,7 @@ fn saving_settings_keeps_hard_links_recognised() {
     let deployed = app.info.bin64_dir.join("skipper.ini");
     fs::remove_file(&deployed).unwrap();
     fs::hard_link(&staged, &deployed).unwrap();
-    let mut journal = crate::db::links::DbJournal { conn: &app.conn };
+    let journal = crate::db::links::DbJournal { conn: &app.conn };
     journal
         .link_stamped(&deployed, &stamp(&deployed).unwrap())
         .unwrap();
