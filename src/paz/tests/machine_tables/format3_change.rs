@@ -18,9 +18,9 @@ fn raw_field_change_on_the_real_item_table() {
         key: None,
         field: None,
         op: "set".into(),
-        old: Some("006400000000000000".into()),
+        old: Some("6400000000000000".into()),
         matches: None,
-        new: serde_json::json!("00e703000000000000"),
+        new: serde_json::json!("e703000000000000"),
     };
     let (changes, failed) =
         crate::tables::format3::resolve("iteminfo.staticinfobody", &head, &body, &[intent]);
@@ -43,7 +43,7 @@ fn raw_field_change_on_the_real_item_table() {
         .find(|r| r.name == "Pyeonjeon_Arrow")
         .unwrap();
     assert_eq!(
-        &patched[arrow.payload + 1..arrow.payload + 3],
+        &patched[arrow.payload + 3..arrow.payload + 5],
         &[0xe7, 0x03],
         "stack size 999"
     );

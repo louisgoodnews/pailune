@@ -60,7 +60,7 @@ game reveals and the method. Everything below was measured read-only on build 2.
   offset is *proven* when every exact layout agrees.
 * **Names**: fields of equal size can swap without breaking an exact fit, so a name is certain
   only if its shape is unique in the class (and `_isBlocked` at offset 0, seen in every table).
-* Shipped: **23 tables, 134 fields** at phase 1 (`data/table-layouts.json`, game 2.3.2; now **20 tables, 89 fields**, see STORY-037 below), each
+* Shipped: **23 tables, 134 fields** at phase 1 (`data/table-layouts.json`, game 2.3.2; now **20 tables, 90 fields**, see STORY-037 below), each
   verified on every record of the installed game, also in Pailune's Rust decoder
   (`shipped_table_layouts_match_the_game`). The tool is in `tools/table-layouts/`.
 * **Editable fields** are defined in code by `Field::editable()` (`src/tables/schema.rs`), the gate
@@ -106,12 +106,14 @@ are understood.
 
 A published format-3 mod (`target: iteminfo.pabgb`, 2391 intents `set max_stack_count`, each with
 `entry` and `key`, files for 2x … 100x and 999999). For every intent the record named by `key`
-has the named `entry`, and `new` is exactly the multiple of the u64 at payload offset +1 — in all
-seven multiplier files. This independently confirms `_maxStackCount` = u64 at +1 on 2391 of the
-2412 records where that value is above 1. Confirmed in game on 2026-10-26: Pailune's arrow test (u64 at +1 = 999) let arrows stack past
-100. Since 2026-10-26 Pailune ships a **partial layout** for `iteminfo`
-(`"partial": true`: `_isBlocked`, `_maxStackCount`; checked on every record, the rest of each record
-is left untouched), and every Fat Stacks file resolves completely against the installed game.
+has the named `entry`, and `new` is a multiple of the u64 at payload offset +1 in all seven
+multiplier files. The earlier reading of this as "`_maxStackCount` = u64 at +1, confirmed on 2391
+records" is **not relied on any more**: on the installed build the u64 is at payload byte 3 (see
+the STORY-037 section below), and bytes 1 and 2 are `ff ff` in most records. The 2026-10-26
+in-game arrow test (stack 100 to 999) was recorded against the +1 offset and is not re-verified
+here. Since 2026-10-26 Pailune ships a **partial layout** for `iteminfo`, checked on every record,
+with the rest of each record left untouched. Its current fields are `_isBlocked`,
+`_unnamed_bytes_1_2` (inferred, not editable) and `_maxStackCount` (u64 at byte 3, proven).
 
 ### Phase 2 results so far
 
@@ -185,9 +187,11 @@ it decodes every record exactly, with no byte left over) or removed and recorded
 **Kept disabled** (removed from `data/table-layouts.json`, so format-3 edits to them refuse with
 "no verified layout for this table yet"):
 
-* `dropsetinfo`: the installed table has 15 421 records (128 in game 2.3.2). Its records start
-  with different bytes, and the 2.3.2 model (14-byte header, 64-byte entries) fits none of them.
-  No consistent list count and entry size was found. Its fixture test is `#[ignore]`d
+* `dropsetinfo`: the installed table has 15 421 records (128 in game 2.3.2). Measured on the
+  installed index: count width 2, key size 4, names stored in the index, and each body record is
+  `key | u32 ordinal | payload`. Payloads are variable, 104 to 282 bytes. Only 103 of 15 421
+  payloads fit the 2.3.2 model (14 + 64n bytes), so the model fits none of the records. No
+  consistent list count and entry size was found. Its fixture test is `#[ignore]`d
   (`src/tables/tests/dropset.rs`) until the table is re-derived.
 * `levelgimmicksceneobjectinfo` (251 records): the 2.3.2 `_levelName` string is not at byte 1
   (249 of 251 records fail there). The 28-field layout nests classes (`fixed:32` and list-of-struct
@@ -195,17 +199,21 @@ it decodes every record exactly, with no byte left over) or removed and recorded
 * `uitalktreeinfo` (175 records): payloads are 68, 76 or 78 bytes with no shared field order. In the
   68-byte records the 2.3.2 children list at byte 5 reads a count of about 2.6 billion.
 
-**Found, not changed: `iteminfo` stack count.** On the installed build `_maxStackCount` is a `u64`
-at payload byte 3, not byte 1. Bytes 1 and 2 are `ff ff` in 6 946 of 7 068 records (other values
-in the rest, with stack 1 for `AbyssGear` items). The 7 051 records whose `u64` at byte 3 lies in
-1 to 1 000 include `Pyeonjeon_Arrow` (100). The shipped partial layout (`_maxStackCount` at byte 1)
-still passes `verify`, because a partial layout only checks that its leading sizes fit. The
-raw-change test `raw_field_change_on_the_real_item_table` therefore fails on the installed build
-with "old bytes not found". The layout is one of the 13 passing layouts, so it was not changed here.
-The offset needs a decision before any mod relies on it.
+**Fixed: `iteminfo` stack count.** On the installed build `_maxStackCount` is a `u64` at payload
+byte 3, not byte 1. Bytes 1 and 2 are `ff ff` in 6 946 of 7 068 records (other values in the rest,
+with stack 1 for `AbyssGear` items). The 7 051 records whose `u64` at byte 3 lies in 1 to 1 000
+include `Pyeonjeon_Arrow` (100). The partial layout now lists the two bytes before it as
+`_unnamed_bytes_1_2` (`fixed:2`, inferred, not editable), so `_maxStackCount` sits at byte 3. The
+raw-change test `raw_field_change_on_the_real_item_table` passes on the installed build.
+
+**Editable gate.** A `list:*` field is editable by name only if its name is certain, or if its
+shape is unique among the table's top-level fields (`Table::has_unique_shape`). Name-uncertain
+lists that share a shape are refused: `crafttoolgroupinfo` `_craftToolInfoList` and
+`_materialInventoryInfoList` (both `list:2`), and ten lists in `charactergroupinfo` (five `list:4`,
+two `list:2`, three `list:1`).
 
 Result: `shipped_table_layouts_match_the_game` checks 20 layouts and all pass. The shipped file
-has 89 fields and 44 editable fields.
+has 90 fields and 32 editable fields (44 before the list gate).
 
 ## Order of work
 

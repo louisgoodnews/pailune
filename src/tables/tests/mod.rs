@@ -6,6 +6,7 @@ use crate::tables::format3::Intent;
 pub(crate) use crate::tables::registry::layouts;
 
 mod dropset;
+mod editable;
 mod fixtures;
 mod layouts;
 mod match_predicate;

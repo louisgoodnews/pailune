@@ -4,7 +4,7 @@ use super::set;
 use crate::tables::format3::{Intent, resolve};
 use crate::tables::*;
 
-/// An item table: u32 keys, `_isBlocked`, `_maxStackCount`, then fields no
+/// An item table: u32 keys, `_isBlocked`, two unnamed bytes, `_maxStackCount`, then fields no
 /// layout describes yet (different lengths per record).
 fn items() -> (Vec<u8>, Vec<u8>) {
     let mut body = Vec::new();
@@ -16,6 +16,7 @@ fn items() -> (Vec<u8>, Vec<u8>) {
         body.extend_from_slice(&(name.len() as u32).to_le_bytes());
         body.extend_from_slice(name.as_bytes());
         body.push(0);
+        body.extend_from_slice(&[0xff, 0xff]);
         body.extend_from_slice(&stack.to_le_bytes());
         body.extend(std::iter::repeat_n(0xAB, rest));
     }

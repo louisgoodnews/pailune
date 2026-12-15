@@ -23,6 +23,20 @@ pub struct Table {
     pub fields: Vec<Field>,
 }
 
+impl Table {
+    /// Whether `field` is one of this table's top-level fields and no other
+    /// top-level field has its shape, so the shape alone names it.
+    pub fn has_unique_shape(&self, field: &Field) -> bool {
+        self.fields.iter().any(|f| std::ptr::eq(f, field))
+            && self
+                .fields
+                .iter()
+                .filter(|f| f.shape == field.shape)
+                .count()
+                == 1
+    }
+}
+
 /// One field of a record payload (the key and name come before it).
 #[derive(Debug, Clone, Deserialize)]
 pub struct Field {
@@ -39,11 +53,14 @@ pub struct Field {
 }
 
 impl Field {
-    /// Whether mods may change this field by name.
-    pub fn editable(&self) -> bool {
+    /// Whether mods may change this field by name. A `list:*` field needs a
+    /// certain name, or a shape that is unique in its table (`unique_shape`,
+    /// see [`Table::has_unique_shape`]).
+    pub fn editable(&self, unique_shape: bool) -> bool {
         (self.offset == "proven" && self.name_certain && self.shape.starts_with("fixed:"))
             || (self.shape.starts_with("list")
-                && (self.offset == "proven" || self.offset == "inferred"))
+                && (self.offset == "proven" || self.offset == "inferred")
+                && (self.name_certain || unique_shape))
             || self.shape == "struct"
     }
 }
