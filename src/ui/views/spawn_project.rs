@@ -62,18 +62,7 @@ pub fn show(ctx: &egui::Context, draft: &mut Option<SpawnProjectDraft>) -> Vec<A
                 ui.end_row();
 
                 ui.label("Destination:");
-                ui.horizontal(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut d.location)
-                            .hint_text("Folder path (e.g. /home/user/projects)")
-                            .desired_width(200.0),
-                    );
-                    if ui.button("📁 Browse…").clicked()
-                        && let Some(folder) = rfd::FileDialog::new().pick_folder()
-                    {
-                        d.location = folder.display().to_string();
-                    }
-                });
+                destination_row(ui, d);
                 ui.end_row();
 
                 ui.label("Author:");
@@ -107,22 +96,25 @@ pub fn show(ctx: &egui::Context, draft: &mut Option<SpawnProjectDraft>) -> Vec<A
         ui.add_space(12.0);
 
         let can_create = !d.name.trim().is_empty() && !d.location.trim().is_empty();
-        ui.horizontal(|ui| {
-            let create_btn = egui::Button::new(
-                RichText::new("🚀 Create Project")
-                    .strong()
-                    .color(egui::Color32::WHITE),
-            )
-            .fill(accent())
-            .min_size(egui::vec2(0.0, 30.0));
-
-            if ui.add_enabled(can_create, create_btn).clicked() {
-                actions.push(Action::Mod(ModAction::SpawnProject(d.clone())));
-            }
-            if ui.button("Cancel").clicked() {
-                actions.push(Action::Mod(ModAction::CloseSpawnProject));
-            }
-        });
+        let (create, cancel) = ui
+            .horizontal(|ui| {
+                let create_btn = egui::Button::new(
+                    RichText::new("🚀 Create Project")
+                        .strong()
+                        .color(egui::Color32::WHITE),
+                )
+                .fill(accent())
+                .min_size(egui::vec2(0.0, 30.0));
+                let create = ui.add_enabled(can_create, create_btn).clicked();
+                (create, ui.button("Cancel").clicked())
+            })
+            .inner;
+        if create {
+            actions.push(Action::Mod(ModAction::SpawnProject(d.clone())));
+        }
+        if cancel {
+            actions.push(Action::Mod(ModAction::CloseSpawnProject));
+        }
     });
 
     if response.should_close() && actions.is_empty() {
@@ -130,4 +122,20 @@ pub fn show(ctx: &egui::Context, draft: &mut Option<SpawnProjectDraft>) -> Vec<A
     }
 
     actions
+}
+
+/// The destination folder: a text field and a button that opens a folder picker.
+fn destination_row(ui: &mut egui::Ui, d: &mut SpawnProjectDraft) {
+    ui.horizontal(|ui| {
+        ui.add(
+            egui::TextEdit::singleline(&mut d.location)
+                .hint_text("Folder path (e.g. /home/user/projects)")
+                .desired_width(200.0),
+        );
+        if ui.button("📁 Browse…").clicked()
+            && let Some(folder) = rfd::FileDialog::new().pick_folder()
+        {
+            d.location = folder.display().to_string();
+        }
+    });
 }

@@ -114,11 +114,10 @@ pub fn serve(paths: DataPaths, config: Config) -> ExitCode {
                 json!({"jsonrpc": "2.0", "id": null, "error": {"code": -32700, "message": err.to_string()}}),
             ),
         };
-        if let Some(reply) = reply {
-            let written = writeln!(stdout, "{reply}").and_then(|()| stdout.flush());
-            if written.is_err() {
-                break;
-            }
+        let Some(reply) = reply else { continue };
+        let written = writeln!(stdout, "{reply}").and_then(|()| stdout.flush());
+        if written.is_err() {
+            break;
         }
     }
     ExitCode::SUCCESS

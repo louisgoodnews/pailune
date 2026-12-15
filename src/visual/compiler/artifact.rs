@@ -1,7 +1,7 @@
 //! The compiled mod artifact: its fields and how its files are saved to staging.
 
 use crate::error::{PailuneError, Result};
-use crate::tables::format3::FieldPatch;
+use crate::tables::format3::{FieldPatch, Intent};
 use serde_json::{Value, json};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -55,42 +55,7 @@ impl CompiledMod {
 
         // 4. Write format-3 patch file: <mod_name>.field.json
         if !self.field_patches.is_empty() {
-            let targets_json: Vec<Value> = self
-                .field_patches
-                .iter()
-                .map(|p| {
-                    let intents_json: Vec<Value> = p
-                        .intents
-                        .iter()
-                        .map(|i| {
-                            let mut obj = serde_json::Map::new();
-                            if let Some(entry) = &i.entry {
-                                obj.insert("entry".into(), json!(entry));
-                            }
-                            if let Some(key) = i.key {
-                                obj.insert("key".into(), json!(key));
-                            }
-                            if let Some(field) = &i.field {
-                                obj.insert("field".into(), json!(field));
-                            }
-                            obj.insert("op".into(), json!(i.op));
-                            obj.insert("new".into(), i.new.clone());
-                            if let Some(old) = &i.old {
-                                obj.insert("old".into(), json!(old));
-                            }
-                            if let Some(matches) = &i.matches {
-                                obj.insert("match".into(), matches.clone());
-                            }
-                            Value::Object(obj)
-                        })
-                        .collect();
-
-                    json!({
-                        "target": p.target,
-                        "intents": intents_json
-                    })
-                })
-                .collect();
+            let targets_json: Vec<Value> = self.field_patches.iter().map(target_json).collect();
 
             let doc = json!({
                 "format": 3,
@@ -108,4 +73,36 @@ impl CompiledMod {
 
         Ok(mod_dir)
     }
+}
+
+/// Renders one field patch target and its intents as format-3 JSON.
+fn target_json(patch: &FieldPatch) -> Value {
+    let intents_json: Vec<Value> = patch.intents.iter().map(intent_json).collect();
+    json!({
+        "target": patch.target,
+        "intents": intents_json
+    })
+}
+
+/// Renders one intent as a format-3 JSON object, omitting unset optional fields.
+fn intent_json(i: &Intent) -> Value {
+    let mut obj = serde_json::Map::new();
+    if let Some(entry) = &i.entry {
+        obj.insert("entry".into(), json!(entry));
+    }
+    if let Some(key) = i.key {
+        obj.insert("key".into(), json!(key));
+    }
+    if let Some(field) = &i.field {
+        obj.insert("field".into(), json!(field));
+    }
+    obj.insert("op".into(), json!(i.op));
+    obj.insert("new".into(), i.new.clone());
+    if let Some(old) = &i.old {
+        obj.insert("old".into(), json!(old));
+    }
+    if let Some(matches) = &i.matches {
+        obj.insert("match".into(), matches.clone());
+    }
+    Value::Object(obj)
 }

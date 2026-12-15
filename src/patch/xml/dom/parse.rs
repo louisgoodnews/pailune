@@ -17,6 +17,19 @@ pub fn parse_html(text: &str) -> Vec<Element> {
     parse_with(text, true)
 }
 
+/// How many open elements a close tag closes: `</>` (an empty name) closes the innermost one, a
+/// named close tag closes up to its match, and none is closed when nothing matches.
+fn close_depth(stack: &[Element], name: &str) -> usize {
+    match name.is_empty() {
+        true => stack.len().min(1),
+        false => stack
+            .iter()
+            .rev()
+            .position(|e| e.name == name)
+            .map_or(0, |d| d + 1),
+    }
+}
+
 /// Parses the text into elements, with the given rules for void tags and nesting.
 fn parse_with(text: &str, html: bool) -> Vec<Element> {
     let (mut roots, mut stack): (Vec<Element>, Vec<Element>) = (Vec::new(), Vec::new());
@@ -41,14 +54,7 @@ fn parse_with(text: &str, html: bool) -> Vec<Element> {
             let name = name[..gt - i - 2].trim();
             // `</>` closes the innermost element; a named close tag closes
             // up to its match (and is ignored if nothing matches).
-            let depth = match name.is_empty() {
-                true => stack.len().min(1),
-                false => stack
-                    .iter()
-                    .rev()
-                    .position(|e| e.name == name)
-                    .map_or(0, |d| d + 1),
-            };
+            let depth = close_depth(&stack, name);
             (0..depth).for_each(|_| close(&mut stack, &mut roots, i, end));
             pos = end;
             continue;

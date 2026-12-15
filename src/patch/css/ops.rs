@@ -39,6 +39,15 @@ fn operations(patch: &str, default: Mode) -> Vec<Op> {
     ops
 }
 
+/// The text of a rule once `mode` is applied to the existing rule: a replacement keeps only the new
+/// text, any other mode merges the two.
+fn rule_text(mode: Mode, existing: &Rule, rule: &Rule) -> String {
+    match mode {
+        Mode::Replace => rule.raw.clone(),
+        _ => merged(existing, rule),
+    }
+}
+
 /// A merged rule: the original's properties (overridden in place) plus new ones.
 fn merged(base: &Rule, patch: &Rule) -> String {
     let changes = declarations(&patch.body);
@@ -71,10 +80,7 @@ pub fn apply(base: &str, patch: &str) -> String {
             Op::Rule(Mode::Add, rule) => appended.push(rule.raw),
             Op::Rule(mode, rule) => match rules.iter().position(|r| r.selector == rule.selector) {
                 Some(i) => {
-                    let text = match mode {
-                        Mode::Replace => rule.raw.clone(),
-                        _ => merged(&rules[i], &rule),
-                    };
+                    let text = rule_text(mode, &rules[i], &rule);
                     rules[i].body = text[text.find('{').map_or(0, |b| b + 1)
                         ..text.rfind('}').unwrap_or(text.len())]
                         .to_string();

@@ -18,29 +18,32 @@ pub(super) fn value_field(
         .get(&value.at)
         .cloned()
         .unwrap_or_else(|| current.clone());
-    ui.horizontal(|ui| {
-        ui.label(format!("{} =", value.field));
-        let valid = parse_value(&value.type_name, value.bytes.len(), &text).is_ok();
-        let changed = text != current;
-        let mut field = egui::TextEdit::singleline(&mut text).desired_width(140.0);
-        field = match (valid, changed) {
-            (false, _) => field.text_color(danger()),
-            (true, true) => field.text_color(accent()),
-            (true, false) => field,
-        };
-        let response = ui.add(field).on_hover_text(&value.type_name);
-        if changed {
-            ui.label(
-                RichText::new(format!("was {current}"))
-                    .small()
-                    .color(muted()),
-            );
-        }
-        if response.changed() {
-            match text == current {
-                true => edits.remove(&value.at),
-                false => edits.insert(value.at, text.clone()),
+    let edited = ui
+        .horizontal(|ui| {
+            ui.label(format!("{} =", value.field));
+            let valid = parse_value(&value.type_name, value.bytes.len(), &text).is_ok();
+            let changed = text != current;
+            let mut field = egui::TextEdit::singleline(&mut text).desired_width(140.0);
+            field = match (valid, changed) {
+                (false, _) => field.text_color(danger()),
+                (true, true) => field.text_color(accent()),
+                (true, false) => field,
             };
-        }
-    });
+            let response = ui.add(field).on_hover_text(&value.type_name);
+            if changed {
+                ui.label(
+                    RichText::new(format!("was {current}"))
+                        .small()
+                        .color(muted()),
+                );
+            }
+            response.changed()
+        })
+        .inner;
+    if edited {
+        match text == current {
+            true => edits.remove(&value.at),
+            false => edits.insert(value.at, text.clone()),
+        };
+    }
 }

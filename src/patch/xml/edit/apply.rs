@@ -46,31 +46,36 @@ pub fn edit(text: &str, element: &Element, action: &Action) -> Edit {
         },
         Action::Before(xml) => at(element.start, format!("{xml}{nl}{pad}")),
         Action::After(xml) => at(element.end, format!("{nl}{pad}{xml}")),
-        Action::Append(xml) => match element.close_start {
-            // A close tag on its own line: a new line, indented like the
-            // existing children.
-            Some(close) if text[line_start(text, close)..close].trim().is_empty() => {
-                let child_pad = element
-                    .children
-                    .first()
-                    .map_or_else(|| format!("{pad}\t"), |c| indent(text, c.start).to_string());
-                at(line_start(text, close), format!("{child_pad}{xml}{nl}"))
-            }
-            Some(close) => at(close, xml.clone()),
-            // `<a/>` becomes `<a>…</a>`.
-            None => {
-                let open = text[element.start..element.tag_end]
-                    .trim_end_matches('>')
-                    .trim_end_matches('/')
-                    .trim_end();
-                let name = &element.name;
-                Edit {
-                    start: element.start,
-                    end: element.tag_end,
-                    text: format!("{open}>{xml}</{name}>"),
+        Action::Append(xml) => {
+            let own_line = element
+                .close_start
+                .is_some_and(|close| text[line_start(text, close)..close].trim().is_empty());
+            match (element.close_start, own_line) {
+                // A close tag on its own line: a new line, indented like the
+                // existing children.
+                (Some(close), true) => {
+                    let child_pad = element
+                        .children
+                        .first()
+                        .map_or_else(|| format!("{pad}\t"), |c| indent(text, c.start).to_string());
+                    at(line_start(text, close), format!("{child_pad}{xml}{nl}"))
+                }
+                (Some(close), false) => at(close, xml.clone()),
+                // `<a/>` becomes `<a>…</a>`.
+                (None, _) => {
+                    let open = text[element.start..element.tag_end]
+                        .trim_end_matches('>')
+                        .trim_end_matches('/')
+                        .trim_end();
+                    let name = &element.name;
+                    Edit {
+                        start: element.start,
+                        end: element.tag_end,
+                        text: format!("{open}>{xml}</{name}>"),
+                    }
                 }
             }
-        },
+        }
         Action::SetAttr(name, value) => match element.attrs.iter().find(|a| a.name == *name) {
             Some(attr) => Edit {
                 start: attr.value_span.0,

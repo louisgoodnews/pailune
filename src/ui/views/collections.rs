@@ -1,7 +1,7 @@
 //! Collections section of the Nexus page.
 
 use super::clicked;
-use crate::nexus::collection::Collection;
+use crate::nexus::collection::{Collection, Member};
 use crate::ui::theme::{self, accent, muted, success, warning};
 use crate::ui::{Action, Confirm, NexusAction, PailuneApp};
 use eframe::egui::{self, RichText};
@@ -11,10 +11,50 @@ fn nexus(action: NexusAction) -> Action {
     Action::Nexus(action)
 }
 
+/// One row of a collection's pending downloads: an open-page button and the title.
+fn pending_row(ui: &mut egui::Ui, m: &Member) -> Vec<Action> {
+    ui.horizontal(|ui| {
+        let open = ui
+            .small_button("🌐 Open")
+            .on_hover_text("Click \"Mod Manager Download\" there")
+            .clicked();
+        ui.label(RichText::new(&m.title).small());
+        clicked([(
+            open,
+            nexus(NexusAction::OpenMemberPage(m.mod_id, m.file_id)),
+        )])
+    })
+    .inner
+}
+
+/// The collapsible list of members still waiting for a download.
+fn pending_downloads(ui: &mut egui::Ui, slug: &str, pending: &[&Member]) -> Vec<Action> {
+    let mut actions = Vec::new();
+    egui::CollapsingHeader::new(format!("Waiting for {} download(s)", pending.len()))
+        .id_salt(("pending", slug))
+        .show(ui, |ui| {
+            pending
+                .iter()
+                .for_each(|m| actions.extend(pending_row(ui, m)));
+        });
+    actions
+}
+
 /// One installed collection with its controls and pending downloads.
 fn installed(ui: &mut egui::Ui, c: &Collection) -> Vec<Action> {
     let wanted: Vec<_> = c.members.iter().filter(|m| m.selected).collect();
     let done = wanted.iter().filter(|m| m.mod_name.is_some()).count();
+    let complete = done == wanted.len();
+    let (color, badge) = if complete {
+        (success(), "COMPLETE")
+    } else {
+        (warning(), "PENDING")
+    };
+    let pending: Vec<&Member> = wanted
+        .iter()
+        .copied()
+        .filter(|m| m.mod_name.is_none())
+        .collect();
     theme::card_frame(ui.visuals())
         .show(ui, |ui| {
             let mut actions = ui
@@ -28,20 +68,7 @@ fn installed(ui: &mut egui::Ui, c: &Collection) -> Vec<Action> {
                         ))
                         .color(muted()),
                     );
-                    let color = if done == wanted.len() {
-                        success()
-                    } else {
-                        warning()
-                    };
-                    theme::badge(
-                        ui,
-                        if done == wanted.len() {
-                            "COMPLETE"
-                        } else {
-                            "PENDING"
-                        },
-                        color,
-                    );
+                    theme::badge(ui, badge, color);
                     clicked([
                         (
                             ui.button("Enable").clicked(),
@@ -62,25 +89,8 @@ fn installed(ui: &mut egui::Ui, c: &Collection) -> Vec<Action> {
                     ])
                 })
                 .inner;
-            let pending: Vec<_> = wanted.iter().filter(|m| m.mod_name.is_none()).collect();
             if !pending.is_empty() {
-                egui::CollapsingHeader::new(format!("Waiting for {} download(s)", pending.len()))
-                    .id_salt(("pending", &c.slug))
-                    .show(ui, |ui| {
-                        pending.iter().for_each(|m| {
-                            ui.horizontal(|ui| {
-                                let open = ui
-                                    .small_button("🌐 Open")
-                                    .on_hover_text("Click \"Mod Manager Download\" there")
-                                    .clicked();
-                                ui.label(RichText::new(&m.title).small());
-                                actions.extend(clicked([(
-                                    open,
-                                    nexus(NexusAction::OpenMemberPage(m.mod_id, m.file_id)),
-                                )]));
-                            });
-                        });
-                    });
+                actions.extend(pending_downloads(ui, &c.slug, &pending));
             }
             actions
         })

@@ -41,30 +41,33 @@ fn editor(ui: &mut egui::Ui, path: &Path, rel: &Path) -> Option<Action> {
                 );
             }
             let changed = draft.text != saved;
-            ui.horizontal(|ui| {
-                if ui
-                    .add_enabled(changed, egui::Button::new("💾 Save"))
-                    .clicked()
-                {
-                    action = Some(Action::Mod(ModAction::SaveModFile(
-                        path.to_path_buf(),
-                        draft.text.clone(),
-                    )));
-                    draft.base = draft.text.clone();
-                }
-                if ui
-                    .add_enabled(changed, egui::Button::new("Revert"))
-                    .clicked()
-                {
-                    draft.text = saved.clone();
-                    draft.base = saved.clone();
-                }
-            });
-            match draft.text == draft.base {
-                true => ui.data_mut(|d| d.remove::<Draft>(id)),
-                false => ui.data_mut(|d| {
-                    d.insert_temp(id, draft);
-                }),
+            let (save, revert) = ui
+                .horizontal(|ui| {
+                    let save = ui
+                        .add_enabled(changed, egui::Button::new("💾 Save"))
+                        .clicked();
+                    (
+                        save,
+                        ui.add_enabled(changed, egui::Button::new("Revert"))
+                            .clicked(),
+                    )
+                })
+                .inner;
+            if save {
+                action = Some(Action::Mod(ModAction::SaveModFile(
+                    path.to_path_buf(),
+                    draft.text.clone(),
+                )));
+                draft.base = draft.text.clone();
+            }
+            if revert {
+                draft.text = saved.clone();
+                draft.base = saved.clone();
+            }
+            if draft.text == draft.base {
+                ui.data_mut(|d| d.remove::<Draft>(id));
+            } else {
+                ui.data_mut(|d| d.insert_temp(id, draft));
             }
         });
     action

@@ -25,15 +25,16 @@ pub(super) fn json_ops(value: &Value) -> Result<Vec<Op>, String> {
                 .map(|k| text(k))
                 .find(|t| !t.is_empty())
                 .ok_or("an operation has no xpath")?;
-            let action = match text("op").as_str() {
+            let op = text("op");
+            if matches!(op.as_str(), "set-attr" | "remove-attr") && text("attribute").is_empty() {
+                return Err("set-attr/remove-attr needs an \"attribute\"".into());
+            }
+            let action = match op.as_str() {
                 "replace" => Action::Replace(text("value")),
                 "add" | "append" => Action::Append(text("value")),
                 "add-before" | "insert-before" => Action::Before(text("value")),
                 "add-after" | "insert-after" => Action::After(text("value")),
                 "remove" | "delete" => Action::Remove,
-                "set-attr" | "remove-attr" if text("attribute").is_empty() => {
-                    return Err("set-attr/remove-attr needs an \"attribute\"".into());
-                }
                 "set-attr" => Action::SetAttr(text("attribute"), text("value")),
                 "remove-attr" => Action::RemoveAttr(text("attribute")),
                 other => return Err(format!("unknown XML patch operation \"{other}\"")),

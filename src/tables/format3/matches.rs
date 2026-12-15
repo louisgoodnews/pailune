@@ -41,75 +41,82 @@ pub(super) fn filter_by_matches<'a>(
         return Err("match predicate must be a JSON object".into());
     };
     let mut matched = Vec::new();
-    'record: for &r in records {
+    for &r in records {
         let payload = &body[r.payload..r.end];
         let spans = crate::tables::spans(table, payload).ok_or("record does not match layout")?;
-        for (field_name, expected) in predicates {
-            if same_name(field_name, "key") {
-                if !value_matches(&Value::from(r.key), expected) {
-                    continue 'record;
-                }
-                continue;
-            }
-            if same_name(field_name, "name") || same_name(field_name, "entry") {
-                if !value_matches(&Value::String(r.name.clone()), expected) {
-                    continue 'record;
-                }
-                continue;
-            }
-            let maybe_idx = table
-                .fields
-                .iter()
-                .position(|f| same_name(&f.name, field_name));
-            if let Some(index) = maybe_idx {
-                let field = &table.fields[index];
-                let (start, end) = spans[index];
-                let actual = crate::tables::value::decode(field, &payload[start..end])?;
-                if !value_matches(&actual, expected) {
-                    continue 'record;
-                }
-            } else if table.partial {
-                // Heuristic search for partial tables when filtering by unmapped fields:
-                // Check if any expected integer values exist in the payload
-                let mut found_value = false;
-                match expected {
-                    Value::Number(n) => {
-                        if let Some(val) = n.as_u64() {
-                            let b4 = (val as u32).to_le_bytes();
-                            let b8 = val.to_le_bytes();
-                            if payload.windows(4).any(|w| w == b4)
-                                || payload.windows(8).any(|w| w == b8)
-                            {
-                                found_value = true;
-                            }
-                        }
-                    }
-                    Value::Array(items) => {
-                        for item in items {
-                            if let Value::Number(n) = item
-                                && let Some(val) = n.as_u64()
-                            {
-                                let b4 = (val as u32).to_le_bytes();
-                                let b8 = val.to_le_bytes();
-                                if payload.windows(4).any(|w| w == b4)
-                                    || payload.windows(8).any(|w| w == b8)
-                                {
-                                    found_value = true;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                    _ => {}
-                }
-                if !found_value {
-                    continue 'record;
-                }
-            } else {
-                return Err(format!("{field_name}: no such field in {}", table.class));
-            }
+        if record_matches(table, r, payload, &spans, predicates)? {
+            matched.push(r);
         }
-        matched.push(r);
     }
     Ok(matched)
+}
+
+/// Whether one record satisfies every predicate of a pattern.
+fn record_matches(
+    table: &Table,
+    r: &crate::tables::Record,
+    payload: &[u8],
+    spans: &[(usize, usize)],
+    predicates: &serde_json::Map<String, Value>,
+) -> std::result::Result<bool, String> {
+    for (field_name, expected) in predicates {
+        if !predicate_holds(table, r, payload, spans, field_name, expected)? {
+            return Ok(false);
+        }
+    }
+    Ok(true)
+}
+
+/// Whether one record satisfies one predicate: `key` and `name` (or `entry`) test the record itself,
+/// a mapped field is decoded and compared, and an unmapped field of a partial table is searched for
+/// in the payload.
+fn predicate_holds(
+    table: &Table,
+    r: &crate::tables::Record,
+    payload: &[u8],
+    spans: &[(usize, usize)],
+    field_name: &str,
+    expected: &Value,
+) -> std::result::Result<bool, String> {
+    if same_name(field_name, "key") {
+        return Ok(value_matches(&Value::from(r.key), expected));
+    }
+    if same_name(field_name, "name") || same_name(field_name, "entry") {
+        return Ok(value_matches(&Value::String(r.name.clone()), expected));
+    }
+    match table
+        .fields
+        .iter()
+        .position(|f| same_name(&f.name, field_name))
+    {
+        Some(index) => {
+            let field = &table.fields[index];
+            let (start, end) = spans[index];
+            let actual = crate::tables::value::decode(field, &payload[start..end])?;
+            Ok(value_matches(&actual, expected))
+        }
+        None if table.partial => Ok(payload_mentions(payload, expected)),
+        None => Err(format!("{field_name}: no such field in {}", table.class)),
+    }
+}
+
+/// Whether the payload holds one of the expected integers, as a 4- or 8-byte little-endian value.
+/// The expected value is one integer, or an array of them.
+fn payload_mentions(payload: &[u8], expected: &Value) -> bool {
+    let numbers: Vec<u64> = match expected {
+        Value::Number(n) => n.as_u64().into_iter().collect(),
+        Value::Array(items) => items
+            .iter()
+            .filter_map(|item| match item {
+                Value::Number(n) => n.as_u64(),
+                _ => None,
+            })
+            .collect(),
+        _ => Vec::new(),
+    };
+    numbers.iter().any(|&val| {
+        let b4 = (val as u32).to_le_bytes();
+        let b8 = val.to_le_bytes();
+        payload.windows(4).any(|w| w == b4) || payload.windows(8).any(|w| w == b8)
+    })
 }

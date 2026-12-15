@@ -106,11 +106,10 @@ pub(crate) fn redeploy(ctx: &JobContext, conn: &mut Connection) -> Result<String
             }
         ));
         o.patch_notes.iter().for_each(|n| {
-            let severity = if n.ok { Severity::Info } else { Severity::Warn };
             ctx.journal(
                 conn,
                 Event::new(
-                    severity,
+                    Severity::of_patch(n.ok),
                     EventKind::Deploy,
                     Some(&n.mod_name),
                     n.message.clone(),
@@ -118,14 +117,16 @@ pub(crate) fn redeploy(ctx: &JobContext, conn: &mut Connection) -> Result<String
             );
         });
         let failed = o.patch_notes.iter().filter(|n| !n.ok).count();
+        let problems = if failed > 0 {
+            format!(", {failed} with problems (see Log)")
+        } else {
+            String::new()
+        };
         if !o.patch_notes.is_empty() {
             text.push_str(&format!(
                 " — JSON patches: {} file(s) patched{}",
                 o.patch_notes.len() - failed,
-                match failed {
-                    0 => String::new(),
-                    n => format!(", {n} with problems (see Log)"),
-                }
+                problems
             ));
         }
     }

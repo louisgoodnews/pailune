@@ -5,6 +5,36 @@ use super::dom;
 use super::edit::Action;
 use super::xml_target;
 
+/// The edits that one `<xml-patch>` operation element stands for. `attr_name` and `content` are the
+/// operation's attribute name and text; `reserved` lists the attributes that are not `<set>` targets.
+fn op_actions(
+    op: &dom::Element,
+    attr_name: String,
+    content: String,
+    reserved: &[&str],
+) -> Result<Vec<Action>, String> {
+    match op.name.as_str() {
+        "set" if !attr_name.is_empty() => Ok(vec![Action::SetAttr(
+            attr_name,
+            op.attr("value").unwrap_or_default().to_string(),
+        )]),
+        "set" => Ok(op
+            .attrs
+            .iter()
+            .filter(|a| !reserved.contains(&a.name.as_str()))
+            .map(|a| Action::SetAttr(a.name.clone(), a.value.clone()))
+            .collect()),
+        "unset" if attr_name.is_empty() => Err("<unset> needs an attribute".to_string()),
+        "unset" => Ok(vec![Action::RemoveAttr(attr_name)]),
+        "insert" | "add" | "append" => Ok(vec![Action::Append(content)]),
+        "insert-before" => Ok(vec![Action::Before(content)]),
+        "insert-after" => Ok(vec![Action::After(content)]),
+        "replace" => Ok(vec![Action::Replace(content)]),
+        "delete" | "remove" => Ok(vec![Action::Remove]),
+        other => Err(format!("unknown XML patch operation <{other}>")),
+    }
+}
+
 /// Operations of an `<xml-patch>` file.
 pub(super) fn xml_ops(text: &str) -> Result<Vec<Op>, String> {
     let roots = dom::parse(text);
@@ -34,28 +64,7 @@ pub(super) fn xml_ops(text: &str) -> Result<Vec<Op>, String> {
                 .or(op.attr("name"))
                 .unwrap_or_default()
                 .to_string();
-            let actions: Vec<Action> = match op.name.as_str() {
-                "set" if !attr_name.is_empty() => vec![Action::SetAttr(
-                    attr_name,
-                    op.attr("value").unwrap_or_default().to_string(),
-                )],
-                "set" => op
-                    .attrs
-                    .iter()
-                    .filter(|a| !reserved.contains(&a.name.as_str()))
-                    .map(|a| Action::SetAttr(a.name.clone(), a.value.clone()))
-                    .collect(),
-                "unset" if attr_name.is_empty() => {
-                    return Err("<unset> needs an attribute".to_string());
-                }
-                "unset" => vec![Action::RemoveAttr(attr_name)],
-                "insert" | "add" | "append" => vec![Action::Append(content)],
-                "insert-before" => vec![Action::Before(content)],
-                "insert-after" => vec![Action::After(content)],
-                "replace" => vec![Action::Replace(content)],
-                "delete" | "remove" => vec![Action::Remove],
-                other => return Err(format!("unknown XML patch operation <{other}>")),
-            };
+            let actions = op_actions(op, attr_name, content, &reserved)?;
             Ok(actions
                 .into_iter()
                 .map(|action| Op {

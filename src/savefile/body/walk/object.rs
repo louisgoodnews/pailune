@@ -37,6 +37,15 @@ pub fn object(body: &Body, data: &[u8], index: usize) -> Result<Object> {
     }
 }
 
+/// The embedded objects that a field value holds directly: the object itself, or each item of a list.
+fn children_of(value: &Value) -> Vec<&Object> {
+    match value {
+        Value::Object(child) => vec![child.as_ref()],
+        Value::List { items, .. } => items.iter().collect(),
+        _ => Vec::new(),
+    }
+}
+
 /// Offsets of all embedded object size trailers that enclose the body position `at`.
 pub fn enclosing_size_trailers(obj: &Object, at: usize) -> Vec<usize> {
     let mut trailers = Vec::new();
@@ -47,16 +56,8 @@ pub fn enclosing_size_trailers(obj: &Object, at: usize) -> Vec<usize> {
         {
             trailers.push(size_at);
         }
-        for (_, value) in &obj.fields {
-            match value {
-                Value::Object(child) => recurse(child, at, trailers),
-                Value::List { items, .. } => {
-                    for item in items {
-                        recurse(item, at, trailers);
-                    }
-                }
-                _ => {}
-            }
+        for child in obj.fields.iter().flat_map(|(_, value)| children_of(value)) {
+            recurse(child, at, trailers);
         }
     }
     recurse(obj, at, &mut trailers);

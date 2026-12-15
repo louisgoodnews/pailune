@@ -61,12 +61,11 @@ pub fn deployable_files(mod_root: &Path, variant: Option<&str>) -> Result<Vec<Mo
             // Alternative JSON files are options by their relative path.
             let key = full.to_string_lossy().replace('\\', "/");
             let rel = match first.filter(|f| options.contains(f)) {
-                Some(f) if Some(&f) == chosen.as_ref() => {
-                    Some(full.strip_prefix(&f).unwrap_or(&full).to_path_buf())
+                Some(f) => (Some(&f) == chosen.as_ref())
+                    .then(|| full.strip_prefix(&f).unwrap_or(&full).to_path_buf()),
+                None => {
+                    (!(options.contains(&key) && chosen.as_ref() != Some(&key))).then_some(full)
                 }
-                Some(_) => None,
-                None if options.contains(&key) && chosen.as_ref() != Some(&key) => None,
-                None => Some(full),
             };
             Ok(rel.map(|rel| ModFile {
                 place: placement(&rel),

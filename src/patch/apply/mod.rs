@@ -4,6 +4,7 @@ mod frame;
 mod header;
 mod over;
 mod spans;
+mod verdict;
 
 pub(crate) use frame::Frame;
 use frame::Resolved;

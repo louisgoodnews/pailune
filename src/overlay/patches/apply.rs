@@ -44,76 +44,87 @@ pub fn apply_all(
             Err(err) => return note(&mut notes, m, false, format!("{file_name}: {err}")),
         };
         parsed.patches.iter().for_each(|p| {
-            let target = resolve(base, &p.game_file).and_then(|vpath| {
-                let current = match files.get(&vpath) {
-                    Some(bytes) => bytes.clone(),
-                    None => {
-                        let first = match packed.get(&vpath) {
-                            Some(source) => fs::read(source).at(source)?,
-                            None => vanilla_bytes(game_dir, base, &vpath)?,
-                        };
-                        unmodded.insert(vpath.clone(), first.clone());
-                        first
-                    }
-                };
-                // The index must come from the same place as the body.
-                let header = header_of(&vpath)
-                    .map(|h| match (packed.get(&h), packed.contains_key(&vpath)) {
-                        (Some(own), _) => fs::read(own).at(own),
-                        (None, true) => Err(PailuneError::Invalid(format!(
-                            "{vpath}: a mod ships this table without its index ({h})"
-                        ))),
-                        (None, false) => vanilla_bytes(game_dir, base, &h),
-                    })
-                    .transpose()?;
-                Ok((vpath, current, header))
-            });
-            match target {
-                Err(err) => note(&mut notes, m, false, format!("{file_name}: {err}")),
-                Ok((vpath, mut data, header)) => {
-                    let (patch, unresolved) =
-                        crate::tables::format3::with_fields(p, &vpath, header.as_deref(), &data);
-                    // Later mods override earlier ones on the same bytes.
-                    let mut report = apply_over(
-                        &mut data,
-                        &patch,
-                        header.as_deref(),
-                        header.is_some(),
-                        parsed.allow_partial,
-                        unmodded.get(&vpath).map(Vec::as_slice),
-                    );
-                    report.failed.extend(unresolved);
-                    let mut header = header;
-                    if let Some(rewritten) = report.rewritten_header {
-                        header = Some(rewritten);
-                    }
-                    let ok = report.failed.is_empty();
-                    let mut message = format!(
-                        "{vpath}: {} applied, {} already applied, {} failed",
-                        report.applied,
-                        report.already,
-                        report.failed.len()
-                    );
-                    report
-                        .failed
-                        .iter()
-                        .take(5)
-                        .for_each(|f| message.push_str(&format!("; {f}")));
-                    note(&mut notes, m, ok, message);
-                    if report.applied > 0 || report.already > 0 {
-                        // The game reads a table's body from the group that
-                        // holds its header, so the header goes along.
-                        let companion = header_of(&vpath).zip(header);
-                        if let Some((path, bytes)) = companion
-                            && !packed.contains_key(&path)
-                        {
-                            files.insert(path, bytes);
-                        }
-                        files.insert(vpath, data);
-                    }
-                }
-            }
+            let loaded = load_target(game_dir, base, &p.game_file, &files, packed, &mut unmodded);
+            let Ok((vpath, mut data, header)) = loaded else {
+                let err = loaded.err().map(|e| e.to_string()).unwrap_or_default();
+                return note(&mut notes, m, false, format!("{file_name}: {err}"));
+            };
+            let (patch, unresolved) =
+                crate::tables::format3::with_fields(p, &vpath, header.as_deref(), &data);
+            // Later mods override earlier ones on the same bytes.
+            let mut report = apply_over(
+                &mut data,
+                &patch,
+                header.as_deref(),
+                header.is_some(),
+                parsed.allow_partial,
+                unmodded.get(&vpath).map(Vec::as_slice),
+            );
+            report.failed.extend(unresolved);
+            let header = report.rewritten_header.or(header);
+            let ok = report.failed.is_empty();
+            let mut message = format!(
+                "{vpath}: {} applied, {} already applied, {} failed",
+                report.applied,
+                report.already,
+                report.failed.len()
+            );
+            report
+                .failed
+                .iter()
+                .take(5)
+                .for_each(|f| message.push_str(&format!("; {f}")));
+            note(&mut notes, m, ok, message);
+            let changed = report.applied > 0 || report.already > 0;
+            let true = changed else {
+                return;
+            };
+            // The game reads a table's body from the group that holds its header, so the
+            // header goes along.
+            let companion = header_of(&vpath)
+                .zip(header)
+                .filter(|(path, _)| !packed.contains_key(path));
+            files.extend(companion);
+            files.insert(vpath, data);
         });
     });
     (files, notes)
+}
+
+/// Reads the file a patch changes and its index header. The body comes from the patched files, the
+/// The target's path, its patched bytes, and the untouched bytes when a mod changed it.
+type LoadedTarget = (String, Vec<u8>, Option<Vec<u8>>);
+
+/// mod's own copy or vanilla, in that order; the first version of the body is kept in `unmodded`.
+fn load_target(
+    game_dir: &Path,
+    base: &Vanilla,
+    game_file: &str,
+    files: &BTreeMap<String, Vec<u8>>,
+    packed: &BTreeMap<String, PathBuf>,
+    unmodded: &mut BTreeMap<String, Vec<u8>>,
+) -> Result<LoadedTarget, PailuneError> {
+    let vpath = resolve(base, game_file)?;
+    let current = match files.get(&vpath) {
+        Some(bytes) => bytes.clone(),
+        None => {
+            let first = match packed.get(&vpath) {
+                Some(source) => fs::read(source).at(source)?,
+                None => vanilla_bytes(game_dir, base, &vpath)?,
+            };
+            unmodded.insert(vpath.clone(), first.clone());
+            first
+        }
+    };
+    // The index must come from the same place as the body.
+    let header = header_of(&vpath)
+        .map(|h| match (packed.get(&h), packed.contains_key(&vpath)) {
+            (Some(own), _) => fs::read(own).at(own),
+            (None, true) => Err(PailuneError::Invalid(format!(
+                "{vpath}: a mod ships this table without its index ({h})"
+            ))),
+            (None, false) => vanilla_bytes(game_dir, base, &h),
+        })
+        .transpose()?;
+    Ok((vpath, current, header))
 }

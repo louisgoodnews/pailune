@@ -36,9 +36,11 @@ impl PailuneApp {
                 let mod_name = staged.mod_name.clone();
                 self.update_registry(|r| {
                     let mut reg = registry::merge(r, &scan, now);
-                    if let Some(entry) = reg.mods.iter_mut().find(|m| m.name == mod_name) {
-                        entry.enabled = true;
-                    }
+                    reg.mods
+                        .iter_mut()
+                        .find(|m| m.name == mod_name)
+                        .into_iter()
+                        .for_each(|entry| entry.enabled = true);
                     Ok(reg)
                 })?;
                 self.deploy_action(DeployAction::Apply)?;

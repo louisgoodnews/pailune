@@ -45,17 +45,20 @@ fn contest_list(ui: &mut egui::Ui, title: &str, contests: &[Contest], verb: &str
     egui::CollapsingHeader::new(format!("{title} ({})", contests.len()))
         .id_salt(title)
         .show(ui, |ui| {
-            contests.iter().for_each(|c| {
-                let values = match c.values.as_slice() {
-                    [] => String::new(),
-                    few @ [_, _] | few @ [_] => format!(" ({})", few.join(", ")),
-                    many => format!(" ({}, … {} values)", many[..2].join(", "), many.len()),
-                };
-                ui.label(
-                    RichText::new(format!("{}{values} — {verb} {}", c.file.display(), c.other))
-                        .small()
-                        .monospace(),
-                );
-            });
+            contests.iter().for_each(|c| contest_row(ui, c, verb));
         });
+}
+
+/// One contested file: its name, the values involved and the other mod.
+fn contest_row(ui: &mut egui::Ui, c: &Contest, verb: &str) {
+    let values = match c.values.as_slice() {
+        [] => String::new(),
+        few @ [_, _] | few @ [_] => format!(" ({})", few.join(", ")),
+        many => format!(" ({}, … {} values)", many[..2].join(", "), many.len()),
+    };
+    ui.label(
+        RichText::new(format!("{}{values} — {verb} {}", c.file.display(), c.other))
+            .small()
+            .monospace(),
+    );
 }

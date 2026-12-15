@@ -41,6 +41,27 @@ fn value_name(target: &Target, at: usize, label: &str) -> String {
         .map_or(label.to_string(), |r| r.name.clone())
 }
 
+/// Records the earlier mods whose changed spans overlap one changed span of a later mod. Each
+/// clash is keyed by the file, the earlier and the later mod, and holds the value it touches.
+fn record_clashes(
+    found: &mut BTreeMap<(String, String, String), BTreeSet<String>>,
+    used: &[(usize, usize, String)],
+    vpath: &str,
+    later: &str,
+    target: &Target,
+    span: (usize, usize, &str),
+) {
+    let (start, end, label) = span;
+    used.iter()
+        .filter(|(s, e, other)| other.as_str() != later && start < *e && *s < end)
+        .for_each(|(_, _, other)| {
+            found
+                .entry((vpath.to_string(), other.clone(), later.to_string()))
+                .or_default()
+                .insert(value_name(target, start, label));
+        });
+}
+
 /// Overlapping changes of the JSON patches `(mod, file)`, given in load
 /// order. Nothing is read when fewer than two mods ship patches.
 pub fn overlaps(info: &SteamInfo, patches: &[(String, PathBuf)]) -> Result<Vec<Overlap>> {
@@ -64,45 +85,44 @@ pub fn overlaps(info: &SteamInfo, patches: &[(String, PathBuf)]) -> Result<Vec<O
     let parsed = mods
         .iter()
         .filter_map(|m| m.parsed.as_ref().ok().map(|p| (m, p)));
-    for (m, json) in parsed {
-        for p in &json.patches {
-            let Ok(vpath) = resolve(&base, &p.game_file) else {
+    let patches = parsed.flat_map(|(m, json)| json.patches.iter().map(move |p| (m, p)));
+    for (m, p) in patches {
+        let Ok(vpath) = resolve(&base, &p.game_file) else {
+            continue;
+        };
+        if !targets.contains_key(&vpath) {
+            let Ok(body) = vanilla_bytes(&info.game_dir, &base, &vpath) else {
                 continue;
             };
-            if !targets.contains_key(&vpath) {
-                let Ok(body) = vanilla_bytes(&info.game_dir, &base, &vpath) else {
-                    continue;
-                };
-                let header =
-                    header_of(&vpath).and_then(|h| vanilla_bytes(&info.game_dir, &base, &h).ok());
-                let records = header
-                    .as_deref()
-                    .and_then(|h| crate::tables::records(h, &body).ok())
-                    .unwrap_or_default();
-                targets.insert(
-                    vpath.clone(),
-                    Target {
-                        body,
-                        header,
-                        records,
-                    },
-                );
-            }
-            let target = &targets[&vpath];
-            let header = target.header.as_deref();
-            let (patch, _) = crate::tables::format3::with_fields(p, &vpath, header, &target.body);
-            let used = taken.entry(vpath.clone()).or_default();
-            for (start, end, label) in spans(&target.body, &patch, header) {
-                used.iter()
-                    .filter(|(s, e, other)| *other != m.mod_name && start < *e && *s < end)
-                    .for_each(|(_, _, other)| {
-                        found
-                            .entry((vpath.clone(), other.clone(), m.mod_name.clone()))
-                            .or_default()
-                            .insert(value_name(target, start, &label));
-                    });
-                used.push((start, end, m.mod_name.clone()));
-            }
+            let header =
+                header_of(&vpath).and_then(|h| vanilla_bytes(&info.game_dir, &base, &h).ok());
+            let records = header
+                .as_deref()
+                .and_then(|h| crate::tables::records(h, &body).ok())
+                .unwrap_or_default();
+            targets.insert(
+                vpath.clone(),
+                Target {
+                    body,
+                    header,
+                    records,
+                },
+            );
+        }
+        let target = &targets[&vpath];
+        let header = target.header.as_deref();
+        let (patch, _) = crate::tables::format3::with_fields(p, &vpath, header, &target.body);
+        let used = taken.entry(vpath.clone()).or_default();
+        for (start, end, label) in spans(&target.body, &patch, header) {
+            record_clashes(
+                &mut found,
+                used,
+                &vpath,
+                &m.mod_name,
+                target,
+                (start, end, &label),
+            );
+            used.push((start, end, m.mod_name.clone()));
         }
     }
     Ok(found

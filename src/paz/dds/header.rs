@@ -49,6 +49,16 @@ fn dxgi_layout(format: u32) -> Option<(Option<usize>, Option<usize>)> {
     }
 }
 
+/// Refuses a DX10 texture array: only single textures are supported.
+fn reject_arrays(data: &[u8]) -> Result<()> {
+    if u32_at(data, 140)? > 1 {
+        return Err(PailuneError::Archive(
+            "texture arrays are not supported".into(),
+        ));
+    }
+    Ok(())
+}
+
 /// Parses the parts of a DDS header the codec needs.
 pub fn info(data: &[u8]) -> Result<DdsInfo> {
     if data.get(0..4) != Some(b"DDS ") {
@@ -66,11 +76,7 @@ pub fn info(data: &[u8]) -> Result<DdsInfo> {
     }
     let (header_len, layout) = match four_cc {
         c if c == fourcc(b"DX10") => {
-            if u32_at(data, 140)? > 1 {
-                return Err(PailuneError::Archive(
-                    "texture arrays are not supported".into(),
-                ));
-            }
+            reject_arrays(data)?;
             (HEADER_DX10, dxgi_layout(u32_at(data, 128)?))
         }
         c if c == fourcc(b"DXT1")

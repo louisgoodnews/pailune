@@ -46,10 +46,9 @@ fn assign(list: &[ListedMod], mods: &[ModEntry]) -> Vec<Option<usize>> {
     let mut found = vec![None; list.len()];
     TIERS.iter().for_each(|matches| {
         list.iter().enumerate().for_each(|(l, listed)| {
-            if found[l].is_some() {
-                return;
-            }
-            found[l] = (0..mods.len()).find(|&i| !taken[i] && matches(listed, &mods[i]));
+            // An entry found in an earlier tier keeps its mod, which is already taken.
+            found[l] = found[l]
+                .or_else(|| (0..mods.len()).find(|&i| !taken[i] && matches(listed, &mods[i])));
             found[l].iter().for_each(|&i| taken[i] = true);
         });
     });

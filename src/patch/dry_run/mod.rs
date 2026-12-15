@@ -25,6 +25,15 @@ pub use types::RebaseSuggestion;
 use super::JsonMod;
 use std::path::Path;
 
+/// Counts the verified and the failed statuses; skipped ones count as neither.
+fn tally<'a>(statuses: impl Iterator<Item = &'a DryRunStatus>) -> (usize, usize) {
+    statuses.fold((0, 0), |(passed, failed), status| match status {
+        DryRunStatus::Verified => (passed + 1, failed),
+        DryRunStatus::Failed(_) => (passed, failed + 1),
+        DryRunStatus::Skipped(_) => (passed, failed),
+    })
+}
+
 /// Verifies a JSON mod against the game installation on disk.
 pub fn check_mod(game_dir: &Path, json_mod: &JsonMod) -> ModDryRun {
     let mut patches = Vec::with_capacity(json_mod.patches.len());
@@ -70,20 +79,9 @@ pub fn check_mod(game_dir: &Path, json_mod: &JsonMod) -> ModDryRun {
                 }
             };
 
-        for status in &patch_res.changes {
-            match status {
-                DryRunStatus::Verified => passed += 1,
-                DryRunStatus::Failed(_) => failed += 1,
-                DryRunStatus::Skipped(_) => {}
-            }
-        }
-        for status in &patch_res.intents {
-            match status {
-                DryRunStatus::Verified => passed += 1,
-                DryRunStatus::Failed(_) => failed += 1,
-                DryRunStatus::Skipped(_) => {}
-            }
-        }
+        let (ok, bad) = tally(patch_res.changes.iter().chain(&patch_res.intents));
+        passed += ok;
+        failed += bad;
 
         patches.push(patch_res);
     }

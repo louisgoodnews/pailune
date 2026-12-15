@@ -33,14 +33,7 @@ pub fn show(ctx: &egui::Context, draft: &mut Option<PackageMetadata>) -> Vec<Act
                 ui.end_row();
 
                 ui.label("Version:");
-                ui.horizontal(|ui| {
-                    ui.add(
-                        egui::TextEdit::singleline(&mut d.version)
-                            .hint_text("1.1")
-                            .desired_width(100.0),
-                    );
-                    ui.checkbox(&mut d.bump_version, "Update modinfo.json");
-                });
+                version_row(ui, d);
                 ui.end_row();
 
                 ui.label("Author:");
@@ -73,22 +66,25 @@ pub fn show(ctx: &egui::Context, draft: &mut Option<PackageMetadata>) -> Vec<Act
         ui.add_space(12.0);
 
         let can_package = !d.name.trim().is_empty() && !d.version.trim().is_empty();
-        ui.horizontal(|ui| {
-            let pkg_btn = egui::Button::new(
-                RichText::new("📦 Build & Package .zip")
-                    .strong()
-                    .color(egui::Color32::WHITE),
-            )
-            .fill(accent())
-            .min_size(egui::vec2(0.0, 30.0));
-
-            if ui.add_enabled(can_package, pkg_btn).clicked() {
-                actions.push(Action::Mod(ModAction::PackageMod(d.clone())));
-            }
-            if ui.button("Cancel").clicked() {
-                actions.push(Action::Mod(ModAction::ClosePackageMod));
-            }
-        });
+        let (package, cancel) = ui
+            .horizontal(|ui| {
+                let pkg_btn = egui::Button::new(
+                    RichText::new("📦 Build & Package .zip")
+                        .strong()
+                        .color(egui::Color32::WHITE),
+                )
+                .fill(accent())
+                .min_size(egui::vec2(0.0, 30.0));
+                let package = ui.add_enabled(can_package, pkg_btn).clicked();
+                (package, ui.button("Cancel").clicked())
+            })
+            .inner;
+        if package {
+            actions.push(Action::Mod(ModAction::PackageMod(d.clone())));
+        }
+        if cancel {
+            actions.push(Action::Mod(ModAction::ClosePackageMod));
+        }
     });
 
     if response.should_close() && actions.is_empty() {
@@ -96,4 +92,16 @@ pub fn show(ctx: &egui::Context, draft: &mut Option<PackageMetadata>) -> Vec<Act
     }
 
     actions
+}
+
+/// The version field and the option to bump the version in modinfo.json.
+fn version_row(ui: &mut egui::Ui, d: &mut PackageMetadata) {
+    ui.horizontal(|ui| {
+        ui.add(
+            egui::TextEdit::singleline(&mut d.version)
+                .hint_text("1.1")
+                .desired_width(100.0),
+        );
+        ui.checkbox(&mut d.bump_version, "Update modinfo.json");
+    });
 }

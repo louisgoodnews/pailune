@@ -52,16 +52,11 @@ pub(super) fn project_name_from_dir(dir: &Path) -> String {
 /// The package name read from a Cargo manifest.
 pub(super) fn read_cargo_pkg_name(dir: &Path) -> Option<String> {
     let content = fs::read_to_string(dir.join("Cargo.toml")).ok()?;
-    for line in content.lines() {
-        let trimmed = line.trim();
-        if let Some(rest) = trimmed.strip_prefix("name =") {
-            let name = rest.trim().trim_matches('"').trim_matches('\'');
-            if !name.is_empty() {
-                return Some(name.to_string());
-            }
-        }
-    }
-    None
+    content.lines().find_map(|line| {
+        let rest = line.trim().strip_prefix("name =")?;
+        let name = rest.trim().trim_matches('"').trim_matches('\'');
+        (!name.is_empty()).then(|| name.to_string())
+    })
 }
 
 /// The mod name read from its mod info file.

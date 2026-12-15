@@ -61,35 +61,40 @@ pub fn show(ctx: &egui::Context, draft: &mut Option<CreateModDraft>) -> Vec<Acti
             });
         ui.add_space(12.0);
         let name_valid = !d.name.trim().is_empty();
-        ui.horizontal(|ui| {
-            let create_btn = egui::Button::new(
-                RichText::new("✨ Create mod")
-                    .strong()
-                    .color(egui::Color32::WHITE),
-            )
-            .fill(accent())
-            .min_size(egui::vec2(0.0, 30.0));
-            if ui.add_enabled(name_valid, create_btn).clicked() {
-                actions.push(Action::Mod(ModAction::CreateMod {
-                    name: d.name.clone(),
-                    author: d.author.clone(),
-                    version: d.version.clone(),
-                    description: d.description.clone(),
-                }));
-            }
-            if ui.button("Cancel").clicked() {
-                actions.push(Action::Mod(ModAction::CloseCreateMod));
-            }
-            ui.separator();
-            if ui
-                .button("🛠 Spawn SDK Project…")
-                .on_hover_text("Scaffold a standalone ASI or JSON project folder with templates & documentation")
-                .clicked()
-            {
-                actions.push(Action::Mod(ModAction::CloseCreateMod));
-                actions.push(Action::Mod(ModAction::SpawnProjectPrompt));
-            }
-        });
+        let (create, cancel, spawn) = ui
+            .horizontal(|ui| {
+                let create_btn = egui::Button::new(
+                    RichText::new("✨ Create mod")
+                        .strong()
+                        .color(egui::Color32::WHITE),
+                )
+                .fill(accent())
+                .min_size(egui::vec2(0.0, 30.0));
+                let create = ui.add_enabled(name_valid, create_btn).clicked();
+                let cancel = ui.button("Cancel").clicked();
+                ui.separator();
+                let spawn = ui
+                    .button("🛠 Spawn SDK Project…")
+                    .on_hover_text("Scaffold a standalone ASI or JSON project folder with templates & documentation")
+                    .clicked();
+                (create, cancel, spawn)
+            })
+            .inner;
+        if create {
+            actions.push(Action::Mod(ModAction::CreateMod {
+                name: d.name.clone(),
+                author: d.author.clone(),
+                version: d.version.clone(),
+                description: d.description.clone(),
+            }));
+        }
+        if cancel {
+            actions.push(Action::Mod(ModAction::CloseCreateMod));
+        }
+        if spawn {
+            actions.push(Action::Mod(ModAction::CloseCreateMod));
+            actions.push(Action::Mod(ModAction::SpawnProjectPrompt));
+        }
     });
     if response.should_close() && actions.is_empty() {
         actions.push(Action::Mod(ModAction::CloseCreateMod));

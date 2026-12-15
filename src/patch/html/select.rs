@@ -13,6 +13,26 @@ struct Compound {
     attrs: Vec<(String, Option<String>)>,
 }
 
+/// Stores an id (`#`) or a class (`.`) token of a compound selector.
+fn add_token(out: &mut Compound, c: char, value: String) {
+    match c {
+        '#' => out.id = Some(value),
+        _ => out.classes.push(value),
+    }
+}
+
+/// The name and optional value of an attribute test such as `[name]` or `[name="value"]`, given the
+/// text between the brackets.
+fn attr_test(inner: &str) -> (String, Option<String>) {
+    match inner.split_once('=') {
+        Some((n, v)) => (
+            n.trim().to_string(),
+            Some(v.trim().trim_matches(['"', '\'']).to_string()),
+        ),
+        None => (inner.trim().to_string(), None),
+    }
+}
+
 /// Reads a compound selector.
 fn compound(text: &str) -> Compound {
     let mut out = Compound::default();
@@ -27,21 +47,13 @@ fn compound(text: &str) -> Compound {
         match c {
             '#' | '.' => {
                 let end = token_end(&rest[1..]) + 1;
-                let value = rest[1..end].to_string();
-                match c {
-                    '#' => out.id = Some(value),
-                    _ => out.classes.push(value),
-                }
+                add_token(&mut out, c, rest[1..end].to_string());
                 rest = &rest[end..];
             }
             '[' => {
                 let end = rest.find(']').unwrap_or(rest.len());
                 let inner = &rest[1..end];
-                let (name, value) = match inner.split_once('=') {
-                    Some((n, v)) => (n, Some(v.trim().trim_matches(['"', '\'']).to_string())),
-                    None => (inner, None),
-                };
-                out.attrs.push((name.trim().to_string(), value));
+                out.attrs.push(attr_test(inner));
                 rest = rest.get(end + 1..).unwrap_or("");
             }
             _ => break,
@@ -77,12 +89,16 @@ fn matches(element: &Element, c: &Compound) -> bool {
 /// ones, in document order.
 fn walk<'d>(elements: &'d [Element], chain: &[Compound], out: &mut Vec<&'d Element>) {
     elements.iter().for_each(|e| {
-        match chain {
-            [last] if matches(e, last) => out.push(e),
-            [first, rest @ ..] if !rest.is_empty() && matches(e, first) => {
-                walk(&e.children, rest, out)
-            }
-            _ => {}
+        if let [last] = chain
+            && matches(e, last)
+        {
+            out.push(e);
+        }
+        if let [first, rest @ ..] = chain
+            && !rest.is_empty()
+            && matches(e, first)
+        {
+            walk(&e.children, rest, out);
         }
         walk(&e.children, chain, out);
     });

@@ -41,17 +41,29 @@ pub fn load(game_dir: &Path, papgt_bytes: &[u8], wanted: &Wanted) -> Result<Vani
         }
         index.files.iter().for_each(|(vpath, record)| {
             *counts.entry((extension(vpath), record.flags)).or_default() += 1;
-            if wanted.paths.contains(vpath) {
-                // First group in table order wins, like the game.
+        });
+        // First group in table order wins, like the game.
+        index
+            .files
+            .iter()
+            .filter(|(vpath, _)| wanted.paths.contains(*vpath))
+            .for_each(|(vpath, record)| {
                 flags.entry(vpath.clone()).or_insert(record.flags);
-            }
-            let name = vpath.rsplit('/').next().unwrap_or(vpath);
-            if wanted.paths.contains(vpath) || wanted.names.contains(name) {
+            });
+        index
+            .files
+            .iter()
+            .filter(|(vpath, _)| {
+                wanted.paths.contains(*vpath)
+                    || wanted
+                        .names
+                        .contains(vpath.rsplit('/').next().unwrap_or(vpath))
+            })
+            .for_each(|(vpath, record)| {
                 located
                     .entry(vpath.clone())
                     .or_insert_with(|| (group.name.clone(), *record));
-            }
-        });
+            });
         Ok(())
     })?;
     let by_extension = counts.into_iter().fold(

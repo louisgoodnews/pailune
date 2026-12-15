@@ -35,15 +35,13 @@ impl Graph {
             let node = self.find_node(curr_id).unwrap();
             order.push(node);
 
-            if let Some(neighbors) = adj.get(curr_id) {
-                for &neighbor in neighbors {
-                    let deg = in_degrees.get_mut(neighbor).unwrap();
-                    *deg -= 1;
-                    if *deg == 0 {
-                        queue.push_back(neighbor);
-                    }
-                }
-            }
+            let released = adj
+                .get(curr_id)
+                .into_iter()
+                .flatten()
+                .copied()
+                .filter(|&neighbor| release(&mut in_degrees, neighbor));
+            queue.extend(released);
         }
 
         if order.len() != self.nodes.len() {
@@ -83,4 +81,11 @@ impl Graph {
 
         warnings
     }
+}
+
+/// Counts one incoming edge of `id` as resolved, returning true once none remain.
+fn release(in_degrees: &mut HashMap<&str, usize>, id: &str) -> bool {
+    let deg = in_degrees.get_mut(id).unwrap();
+    *deg -= 1;
+    *deg == 0
 }

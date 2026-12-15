@@ -1,7 +1,41 @@
 //! Decodes field bytes into a JSON value, by the field's meaning, shape and size.
 
+use crate::patch::document::hex;
 use crate::tables::Field;
 use serde_json::Value;
+
+/// Decodes the subfields that follow each other from `pos` into `obj`, and returns the position
+/// after the last one decoded. A subfield that does not fit is skipped.
+fn decode_struct(
+    subfields: &[Field],
+    bytes: &[u8],
+    mut pos: usize,
+    obj: &mut serde_json::Map<String, Value>,
+) -> usize {
+    for sub in subfields {
+        let sub_end = crate::tables::skip_field(sub, bytes, pos).unwrap_or(pos);
+        if sub_end <= bytes.len() && sub_end >= pos {
+            let sub_val = decode(sub, &bytes[pos..sub_end])
+                .unwrap_or_else(|_| serde_json::json!(hex(&bytes[pos..sub_end])));
+            obj.insert(sub.name.clone(), sub_val);
+            pos = sub_end;
+        }
+    }
+    pos
+}
+
+/// The value of a field without a known meaning: its text when it is a length-prefixed string,
+/// else the hex of its bytes.
+fn text_or_hex(field: &Field, bytes: &[u8]) -> std::result::Result<Value, String> {
+    if field.shape == "str" && bytes.len() >= 4 {
+        let len = u32::from_le_bytes(bytes[0..4].try_into().unwrap()) as usize;
+        if 4 + len <= bytes.len() {
+            let s = String::from_utf8_lossy(&bytes[4..4 + len]);
+            return Ok(Value::String(s.to_string()));
+        }
+    }
+    Ok(serde_json::json!(hex(bytes)))
+}
 
 /// Decodes field bytes into a JSON value based on the field's meaning and shape.
 pub fn decode(field: &Field, bytes: &[u8]) -> std::result::Result<Value, String> {
@@ -13,34 +47,15 @@ pub fn decode(field: &Field, bytes: &[u8]) -> std::result::Result<Value, String>
         let mut items = Vec::with_capacity(count);
         for _ in 0..count {
             let mut obj = serde_json::Map::new();
-            for sub in &field.subfields {
-                let sub_end = crate::tables::skip_field(sub, bytes, pos).unwrap_or(pos);
-                if sub_end <= bytes.len() && sub_end >= pos {
-                    let sub_val = decode(sub, &bytes[pos..sub_end]).unwrap_or_else(|_| {
-                        serde_json::json!(crate::patch::document::hex(&bytes[pos..sub_end]))
-                    });
-                    obj.insert(sub.name.clone(), sub_val);
-                    pos = sub_end;
-                }
-            }
+            pos = decode_struct(&field.subfields, bytes, pos, &mut obj);
             items.push(Value::Object(obj));
         }
         return Ok(Value::Array(items));
     }
 
     if field.shape == "struct" {
-        let mut pos = 0;
         let mut obj = serde_json::Map::new();
-        for sub in &field.subfields {
-            let sub_end = crate::tables::skip_field(sub, bytes, pos).unwrap_or(pos);
-            if sub_end <= bytes.len() && sub_end >= pos {
-                let sub_val = decode(sub, &bytes[pos..sub_end]).unwrap_or_else(|_| {
-                    serde_json::json!(crate::patch::document::hex(&bytes[pos..sub_end]))
-                });
-                obj.insert(sub.name.clone(), sub_val);
-                pos = sub_end;
-            }
-        }
+        decode_struct(&field.subfields, bytes, 0, &mut obj);
         return Ok(Value::Object(obj));
     }
 
@@ -96,15 +111,6 @@ pub fn decode(field: &Field, bytes: &[u8]) -> std::result::Result<Value, String>
             }
             _ => Ok(serde_json::json!(crate::patch::document::hex(bytes))),
         },
-        _ => {
-            if field.shape == "str" && size >= 4 {
-                let len = u32::from_le_bytes(bytes[0..4].try_into().unwrap()) as usize;
-                if 4 + len <= size {
-                    let s = String::from_utf8_lossy(&bytes[4..4 + len]);
-                    return Ok(Value::String(s.to_string()));
-                }
-            }
-            Ok(serde_json::json!(crate::patch::document::hex(bytes)))
-        }
+        _ => text_or_hex(field, bytes),
     }
 }

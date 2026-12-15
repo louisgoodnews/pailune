@@ -27,6 +27,17 @@ pub(super) struct Segment {
     pub(super) selector: Selector,
 }
 
+/// The selector in the brackets of a segment: `*` is a wildcard, a number an index, anything else none.
+fn selector_of(idx_str: &str) -> Selector {
+    if idx_str == "*" {
+        Selector::Wildcard
+    } else if let Ok(idx) = idx_str.parse::<usize>() {
+        Selector::Index(idx)
+    } else {
+        Selector::None
+    }
+}
+
 /// Splits a field path such as `items[*].name` into its segments.
 pub(super) fn parse_segments(path: &str) -> Vec<Segment> {
     path.split('.')
@@ -38,13 +49,7 @@ pub(super) fn parse_segments(path: &str) -> Vec<Segment> {
             {
                 let name = &part[..open];
                 let idx_str = &part[open + 1..close];
-                let selector = if idx_str == "*" {
-                    Selector::Wildcard
-                } else if let Ok(idx) = idx_str.parse::<usize>() {
-                    Selector::Index(idx)
-                } else {
-                    Selector::None
-                };
+                let selector = selector_of(idx_str);
                 Segment {
                     field_name: name.to_string(),
                     selector,

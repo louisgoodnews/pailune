@@ -54,14 +54,54 @@ fn quoted(chars: &mut Peekable<Chars>) -> String {
     while let Some(c) = chars.next() {
         match c {
             '"' => break,
-            '\\' => match chars.next() {
-                Some('n') => out.push('\n'),
-                Some('t') => out.push('\t'),
-                Some(other) => out.push(other),
-                None => break,
-            },
+            '\\' => {
+                let Some(other) = chars.next() else { break };
+                out.push(unescape(other));
+            }
             c => out.push(c),
         }
+    }
+    out
+}
+
+/// The character that a backslash escape stands for: `\n` and `\t` are line feed and tab.
+fn unescape(c: char) -> char {
+    match c {
+        'n' => '\n',
+        't' => '\t',
+        other => other,
+    }
+}
+
+/// The next token, skipping whitespace and `//` comments; `None` at the end of the text.
+fn next_token(chars: &mut Peekable<Chars>) -> Option<Token> {
+    loop {
+        let c = chars.next()?;
+        if c.is_whitespace() {
+            continue;
+        }
+        if c == '/' && chars.peek() == Some(&'/') {
+            chars.by_ref().find(|c| *c == '\n');
+            continue;
+        }
+        return Some(match c {
+            '"' => Token::Str(quoted(chars)),
+            '{' => Token::Open,
+            '}' => Token::Close,
+            c => Token::Str(word(chars, c)),
+        });
+    }
+}
+
+/// An unquoted token that starts with `first`: it runs until whitespace or a brace.
+fn word(chars: &mut Peekable<Chars>, first: char) -> String {
+    let mut out = first.to_string();
+    while let Some(&n) = chars
+        .peek()
+        .filter(|n| !n.is_whitespace() && **n != '{' && **n != '}')
+    {
+        out.push(n);
+        chars.next();
     }
     out
 }
@@ -69,32 +109,7 @@ fn quoted(chars: &mut Peekable<Chars>) -> String {
 /// Splits the text into tokens, skipping whitespace and `//` comments.
 fn tokenize(text: &str) -> Vec<Token> {
     let mut chars = text.chars().peekable();
-    std::iter::from_fn(move || {
-        loop {
-            match chars.next()? {
-                '"' => return Some(Token::Str(quoted(&mut chars))),
-                '{' => return Some(Token::Open),
-                '}' => return Some(Token::Close),
-                '/' if chars.peek() == Some(&'/') => {
-                    chars.by_ref().find(|c| *c == '\n');
-                }
-                c if c.is_whitespace() => {}
-                c => {
-                    // Unquoted token (rare): read until whitespace or brace.
-                    let mut word = c.to_string();
-                    while let Some(&n) = chars
-                        .peek()
-                        .filter(|n| !n.is_whitespace() && **n != '{' && **n != '}')
-                    {
-                        word.push(n);
-                        chars.next();
-                    }
-                    return Some(Token::Str(word));
-                }
-            }
-        }
-    })
-    .collect()
+    std::iter::from_fn(move || next_token(&mut chars)).collect()
 }
 
 /// Parses `key value` / `key { ... }` pairs until a closing brace or the end.

@@ -5,6 +5,7 @@ use super::Frame;
 use super::Resolved;
 use super::describe;
 use super::header::rewritten_index;
+use super::verdict::verdict;
 
 /// [`apply`] on data that earlier mods may have changed: an `original` that
 /// matches `reference` (the unmodded bytes, same length) also counts, so a
@@ -29,42 +30,8 @@ pub fn apply_over(
     let mut valid: Vec<Resolved> = Vec::new();
     patch.changes.iter().for_each(|change| {
         let at = frame.position(change);
-        let verdict = match (at, &change.edit) {
-            (None, _) => Err("entry not found in the table".to_string()),
-            (Some(_), Edit::Insert { .. }) if is_table => {
-                Err("inserts into data tables are not supported".into())
-            }
-            (Some(at), Edit::Insert { .. }) if at > data.len() => {
-                Err("offset beyond the end of the file".into())
-            }
-            (Some(_), Edit::Insert { .. }) => Ok(false),
-            (
-                Some(_),
-                Edit::Replace {
-                    original: Some(o),
-                    patched,
-                },
-            ) if is_table && o.len() != patched.len() && header.is_none() => {
-                Err("changes to data tables without an index must keep their length".into())
-            }
-            (Some(at), Edit::Replace { original, patched }) => {
-                let span = original.as_ref().map_or(patched.len(), Vec::len);
-                match at.checked_add(span).and_then(|end| data.get(at..end)) {
-                    None => Err("offset beyond the end of the file".into()),
-                    Some(now) if now == patched.as_slice() => Ok(true),
-                    Some(now) if original.as_ref().is_none_or(|o| o.as_slice() == now) => Ok(false),
-                    Some(_)
-                        if original.as_ref().is_some_and(|o| {
-                            reference.and_then(|r| r.get(at..at + span)) == Some(o.as_slice())
-                        }) =>
-                    {
-                        Ok(false)
-                    }
-                    Some(_) => Err("original bytes do not match (different game version?)".into()),
-                }
-            }
-        };
-        match verdict {
+        let outcome = verdict(data.as_slice(), reference, header, is_table, change, at);
+        match outcome {
             Ok(true) => report.already += 1,
             Ok(false) => valid.push(Resolved {
                 at: at.unwrap_or(0),

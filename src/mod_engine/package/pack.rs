@@ -9,6 +9,28 @@ use std::path::Path;
 use walkdir::WalkDir;
 use zip::write::SimpleFileOptions;
 
+/// Writes `version` into the `modinfo` object of every JSON file in `dir` except `skip`.
+fn bump_field_versions(dir: &Path, skip: &Path, version: &str) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let p = entry.path();
+        if p.extension().is_some_and(|e| e == "json")
+            && p != skip
+            && let Ok(text) = fs::read_to_string(&p)
+            && let Ok(mut doc) = serde_json::from_str::<serde_json::Value>(&text)
+            && let Some(info) = doc.get_mut("modinfo").and_then(|i| i.as_object_mut())
+        {
+            info.insert("version".into(), serde_json::json!(version));
+            let Ok(updated) = serde_json::to_string_pretty(&doc) else {
+                continue;
+            };
+            let _ = fs::write(&p, updated + "\n");
+        }
+    }
+}
+
 /// Packages a staged mod into an installable distribution zip archive.
 pub fn package_mod(
     staging_dir: &Path,
@@ -42,22 +64,7 @@ pub fn package_mod(
     fs::write(&modinfo_path, serde_json::to_string_pretty(&modinfo)?).at(&modinfo_path)?;
 
     // 2. Also update version in any .field.json if present
-    if let Ok(entries) = fs::read_dir(&mod_dir) {
-        for entry in entries.flatten() {
-            let p = entry.path();
-            if p.extension().is_some_and(|e| e == "json")
-                && p != modinfo_path
-                && let Ok(text) = fs::read_to_string(&p)
-                && let Ok(mut doc) = serde_json::from_str::<serde_json::Value>(&text)
-                && let Some(info) = doc.get_mut("modinfo").and_then(|i| i.as_object_mut())
-            {
-                info.insert("version".into(), serde_json::json!(version_str));
-                if let Ok(updated) = serde_json::to_string_pretty(&doc) {
-                    let _ = fs::write(&p, updated + "\n");
-                }
-            }
-        }
-    }
+    bump_field_versions(&mod_dir, &modinfo_path, &version_str);
 
     // 3. Ensure README.md exists
     let readme_path = mod_dir.join("README.md");

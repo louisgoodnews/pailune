@@ -21,18 +21,10 @@ pub(super) fn verified_fields(ui: &mut egui::Ui, rec: &InspectedRecord, actions:
                 .column(Column::remainder())
                 .column(Column::initial(65.0))
                 .header(20.0, |mut header| {
-                    header.col(|ui| {
-                        ui.strong("Field");
-                    });
-                    header.col(|ui| {
-                        ui.strong("Type");
-                    });
-                    header.col(|ui| {
-                        ui.strong("Value");
-                    });
-                    header.col(|ui| {
-                        ui.strong("Action");
-                    });
+                    header.col(|ui| drop(ui.strong("Field")));
+                    header.col(|ui| drop(ui.strong("Type")));
+                    header.col(|ui| drop(ui.strong("Value")));
+                    header.col(|ui| drop(ui.strong("Action")));
                 })
                 .body(|body| fields_body(body, &rec.fields, actions));
         });

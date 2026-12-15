@@ -41,22 +41,25 @@ pub fn show(ctx: &egui::Context, pending: &[Incoming]) -> Vec<Action> {
             pending
                 .iter()
                 .enumerate()
-                .flat_map(|(index, incoming)| {
-                    let (title, detail) = describe(incoming);
-                    ui.label(RichText::new(title).strong().color(accent()));
-                    ui.label(RichText::new(detail).small());
-                    ui.horizontal(|ui| {
-                        let accept = theme::filled_button(ui, "⬇ Download", accent()).clicked();
-                        let reject = ui.button("Ignore").clicked();
-                        ui.separator();
-                        clicked([
-                            (accept, Action::Nexus(NexusAction::AcceptIncoming(index))),
-                            (reject, Action::Nexus(NexusAction::RejectIncoming(index))),
-                        ])
-                    })
-                    .inner
-                })
+                .flat_map(|(index, incoming)| incoming_row(ui, index, incoming))
                 .collect()
         })
         .inner
+}
+
+/// One pending download: its names, size and the accept and ignore buttons.
+fn incoming_row(ui: &mut egui::Ui, index: usize, incoming: &Incoming) -> Vec<Action> {
+    let (title, detail) = describe(incoming);
+    ui.label(RichText::new(title).strong().color(accent()));
+    ui.label(RichText::new(detail).small());
+    ui.horizontal(|ui| {
+        let accept = theme::filled_button(ui, "⬇ Download", accent()).clicked();
+        let reject = ui.button("Ignore").clicked();
+        ui.separator();
+        clicked([
+            (accept, Action::Nexus(NexusAction::AcceptIncoming(index))),
+            (reject, Action::Nexus(NexusAction::RejectIncoming(index))),
+        ])
+    })
+    .inner
 }

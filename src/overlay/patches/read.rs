@@ -30,9 +30,7 @@ pub fn wanted(mods: &[ModPatch]) -> Wanted {
         .flat_map(|m| &m.patches)
         .fold(Wanted::default(), |mut w, p| {
             variants(&p.game_file).into_iter().for_each(|v| {
-                if let Some(header) = header_of(&v) {
-                    w.names.insert(name_of(&header));
-                }
+                w.names.extend(header_of(&v).map(|header| name_of(&header)));
                 w.names.insert(name_of(&v));
                 w.paths.insert(v);
             });

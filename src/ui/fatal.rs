@@ -46,14 +46,20 @@ impl eframe::App for FatalApp {
                  then be cleaned with Clean Slate.",
             );
             ui.add_space(8.0);
-            ui.horizontal(|ui| {
-                if ui.button("📂 Open data folder").clicked() {
-                    let _ = crate::platform::open_command(self.data_dir.as_os_str()).spawn();
-                }
-                if ui.button("Quit").clicked() {
-                    ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
-                }
-            });
+            let (open, quit) = ui
+                .horizontal(|ui| {
+                    (
+                        ui.button("📂 Open data folder").clicked(),
+                        ui.button("Quit").clicked(),
+                    )
+                })
+                .inner;
+            if open {
+                let _ = crate::platform::open_command(self.data_dir.as_os_str()).spawn();
+            }
+            if quit {
+                ui.ctx().send_viewport_cmd(egui::ViewportCommand::Close);
+            }
         });
     }
 }

@@ -32,15 +32,14 @@ impl PailuneApp {
                 self.guide.open = false;
                 // A finished guide no longer opens by itself.
                 let finished = self.guide_facts().current().is_none();
-                match finished && self.config.behavior.show_guide {
-                    true => self.set_show_guide(false).map(|()| {
-                        Some(StatusLine::new(
-                            Level::Success,
-                            "Guide finished — reopen it any time with ❓ Guide or F1",
-                        ))
-                    }),
-                    false => Ok(None),
+                if !(finished && self.config.behavior.show_guide) {
+                    return Ok(None);
                 }
+                self.set_show_guide(false)?;
+                Ok(Some(StatusLine::new(
+                    Level::Success,
+                    "Guide finished — reopen it any time with ❓ Guide or F1",
+                )))
             }
             GuideAction::ShowAtStart(show) => self.set_show_guide(show).map(|()| None),
             GuideAction::ChooseGame => {

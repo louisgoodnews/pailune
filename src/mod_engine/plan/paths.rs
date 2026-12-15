@@ -36,16 +36,16 @@ pub(super) fn destination(config: &Config, rel: &Path, place: Placement) -> Opti
 pub fn resolve_case(base: &Path, rel: &Path) -> PathBuf {
     rel.components().fold(base.to_path_buf(), |dir, component| {
         let name = component.as_os_str();
+        if dir.join(name).exists() {
+            return dir.join(name);
+        }
         let wanted = name.to_string_lossy().to_lowercase();
-        let existing = match dir.join(name).exists() {
-            true => None,
-            false => std::fs::read_dir(&dir).ok().and_then(|entries| {
-                entries
-                    .filter_map(|e| e.ok())
-                    .map(|e| e.file_name())
-                    .find(|n| n.to_string_lossy().to_lowercase() == wanted)
-            }),
-        };
+        let existing = std::fs::read_dir(&dir).ok().and_then(|entries| {
+            entries
+                .filter_map(|e| e.ok())
+                .map(|e| e.file_name())
+                .find(|n| n.to_string_lossy().to_lowercase() == wanted)
+        });
         dir.join(existing.as_deref().unwrap_or(name))
     })
 }

@@ -6,6 +6,25 @@ use crate::patch::xml::dom;
 use crate::patch::xml::dom::Element;
 use crate::patch::xml::edit::Action;
 
+/// The actions of a `<set>` element: each attribute sets an attribute, except a `class` value made
+/// only of `+` and `-` tokens, which adds or removes classes.
+fn set_actions(op: &Element) -> Vec<HtmlAction> {
+    op.attrs
+        .iter()
+        .filter(|a| a.name != "at" && a.name != "selector")
+        .map(|a| match a.name.as_str() {
+            "class"
+                if a.value
+                    .split_whitespace()
+                    .all(|t| t.starts_with(['+', '-'])) =>
+            {
+                HtmlAction::Classes(a.value.clone())
+            }
+            _ => HtmlAction::Plain(Action::SetAttr(a.name.clone(), a.value.clone())),
+        })
+        .collect()
+}
+
 /// Operations written as `<html-patch>` elements.
 pub(super) fn element_ops(patch: &str) -> Vec<Op> {
     let roots = dom::parse(patch);
@@ -21,21 +40,7 @@ pub(super) fn element_ops(patch: &str) -> Vec<Op> {
             .to_string();
         let inner = op.inner(patch).trim().to_string();
         let actions: Vec<HtmlAction> = match op.name.as_str() {
-            "set" => op
-                .attrs
-                .iter()
-                .filter(|a| a.name != "at" && a.name != "selector")
-                .map(|a| match a.name.as_str() {
-                    "class"
-                        if a.value
-                            .split_whitespace()
-                            .all(|t| t.starts_with(['+', '-'])) =>
-                    {
-                        HtmlAction::Classes(a.value.clone())
-                    }
-                    _ => HtmlAction::Plain(Action::SetAttr(a.name.clone(), a.value.clone())),
-                })
-                .collect(),
+            "set" => set_actions(op),
             "remove" => vec![HtmlAction::Plain(Action::Remove)],
             "replace" => vec![HtmlAction::Plain(Action::Replace(inner))],
             "inner" => vec![HtmlAction::Plain(Action::Inner(inner))],

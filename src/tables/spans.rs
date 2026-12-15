@@ -20,39 +20,39 @@ pub fn skip(shape: &str, data: &[u8], at: usize) -> Option<usize> {
         Some(("fixed", n)) => at + n.parse::<usize>().ok()?,
         None if shape == "str" => string(at)?,
         None if shape == "loc" => string(at + 9)?,
-        Some(("list", elem)) => {
-            let count = u32_at(data, at)?;
-            let mut pos = at + 4;
-            match elem.parse::<usize>() {
-                Ok(size) => pos = pos.checked_add(count.checked_mul(size)?)?,
-                Err(_) => {
-                    for _ in 0..count {
-                        pos = skip(elem, data, pos)?;
-                    }
-                }
-            }
-            pos
-        }
+        Some(("list", elem)) => list_end(elem, data, at)?,
         _ => return None,
     };
     (end <= data.len()).then_some(end)
 }
 
+/// End of a list of `elem` values whose count is the u32 at `at`.
+fn list_end(elem: &str, data: &[u8], at: usize) -> Option<usize> {
+    let count = u32_at(data, at)?;
+    let pos = at + 4;
+    match elem.parse::<usize>() {
+        Ok(size) => pos.checked_add(count.checked_mul(size)?),
+        Err(_) => (0..count).try_fold(pos, |pos, _| skip(elem, data, pos)),
+    }
+}
+
+/// End of the subfields of a struct, which follow each other from `at`.
+fn skip_struct(subfields: &[Field], data: &[u8], at: usize) -> Option<usize> {
+    subfields
+        .iter()
+        .try_fold(at, |pos, sub| skip_field(sub, data, pos))
+}
+
 /// End of one field value, taking nested subfields into account.
 pub fn skip_field(field: &Field, data: &[u8], at: usize) -> Option<usize> {
     if field.shape == "struct" {
-        let mut pos = at;
-        for sub in &field.subfields {
-            pos = skip_field(sub, data, pos)?;
-        }
+        let pos = skip_struct(&field.subfields, data, at)?;
         (pos <= data.len()).then_some(pos)
     } else if field.shape == "list:struct" {
         let count = u32_at(data, at)?;
         let mut pos = at + 4;
         for _ in 0..count {
-            for sub in &field.subfields {
-                pos = skip_field(sub, data, pos)?;
-            }
+            pos = skip_struct(&field.subfields, data, pos)?;
         }
         (pos <= data.len()).then_some(pos)
     } else {

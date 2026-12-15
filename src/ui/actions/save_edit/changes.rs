@@ -39,20 +39,19 @@ pub fn changes(view: &SaveView) -> Result<Vec<SaveEdit>> {
         let path = view.dir.join("save.save");
         let bytes = std::fs::read(&path).at(&path)?;
         let save = crate::savefile::decode(&bytes)?;
-        for op in &view.list_ops {
-            match op {
+        let list_edits = view
+            .list_ops
+            .iter()
+            .map(|op| match op {
                 crate::ui::state::ListOp::Delete { list_at, index, .. } => {
-                    out.extend(crate::savefile::edit::delete_list_item_edits(
-                        &save.body, *list_at, *index,
-                    )?);
+                    crate::savefile::edit::delete_list_item_edits(&save.body, *list_at, *index)
                 }
                 crate::ui::state::ListOp::Duplicate { list_at, index, .. } => {
-                    out.extend(crate::savefile::edit::duplicate_list_item_edits(
-                        &save.body, *list_at, *index,
-                    )?);
+                    crate::savefile::edit::duplicate_list_item_edits(&save.body, *list_at, *index)
                 }
-            }
-        }
+            })
+            .collect::<Result<Vec<_>>>()?;
+        out.extend(list_edits.into_iter().flatten());
     }
 
     Ok(out)

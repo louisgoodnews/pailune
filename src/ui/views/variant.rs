@@ -25,16 +25,16 @@ pub fn show(ui: &mut egui::Ui, entry: &ModEntry, details: &ModDetails) -> Vec<Ac
             .unwrap_or(v)
             .clone()
     };
+    let options: Vec<(String, String)> = details
+        .variants
+        .iter()
+        .map(|v| (v.clone(), label(v)))
+        .collect();
     ui.horizontal(|ui| {
         theme::badge(ui, "OPTIONS", accent());
         egui::ComboBox::from_id_salt(("variant", &entry.name))
             .selected_text(label(&chosen))
-            .show_ui(ui, |ui| {
-                details.variants.iter().for_each(|v| {
-                    ui.selectable_value(&mut chosen, v.clone(), label(v))
-                        .on_hover_text(v);
-                });
-            });
+            .show_ui(ui, |ui| option_list(ui, &mut chosen, &options));
     });
     let files = details.variants.iter().all(|v| v.ends_with(".json"));
     let note = match files {
@@ -50,5 +50,13 @@ pub fn show(ui: &mut egui::Ui, entry: &ModEntry, details: &ModDetails) -> Vec<Ac
             entry.name.clone(),
             chosen,
         ))],
+    }
+}
+
+/// Lists the options in an open combo box, each selectable by its label.
+fn option_list(ui: &mut egui::Ui, chosen: &mut String, options: &[(String, String)]) {
+    for (value, text) in options {
+        ui.selectable_value(chosen, value.clone(), text.clone())
+            .on_hover_text(value);
     }
 }

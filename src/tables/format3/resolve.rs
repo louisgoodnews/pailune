@@ -13,6 +13,65 @@ fn unsupported(_i: &Intent) -> Option<String> {
     None
 }
 
+/// The changes that one intent makes, and the reasons it fails.
+fn resolve_one(
+    layout: &std::result::Result<&crate::tables::Table, String>,
+    body: &[u8],
+    all: &[crate::tables::Record],
+    by_key: &HashMap<u64, Vec<&crate::tables::Record>>,
+    by_name: &HashMap<&str, Vec<&crate::tables::Record>>,
+    i: &Intent,
+) -> (Vec<Change>, Vec<String>) {
+    if let Some(why) = unsupported(i) {
+        return (Vec::new(), vec![why]);
+    }
+    let candidates: Vec<&crate::tables::Record> = match (i.key, i.entry.as_deref(), &i.matches) {
+        (Some(key), _, _) => by_key.get(&key).into_iter().flatten().copied().collect(),
+        (None, Some(name), _) => by_name.get(name).into_iter().flatten().copied().collect(),
+        (None, None, Some(_)) => all.iter().collect(),
+        (None, None, None) => Vec::new(),
+    };
+    let mut found: Vec<&crate::tables::Record> = candidates
+        .into_iter()
+        .filter(|r| i.entry.as_deref().is_none_or(|e| r.name == e))
+        .collect();
+    if let Some(pattern) = &i.matches {
+        match filter_by_matches(layout, body, &found, pattern) {
+            Ok(filtered) => found = filtered,
+            Err(why) => return (Vec::new(), vec![why]),
+        }
+    }
+    if found.is_empty() {
+        let why = match &i.matches {
+            Some(m) => format!("no records matched the predicate {:?}", m),
+            None => format!("record {:?} / key {:?} not found", i.entry, i.key),
+        };
+        return (Vec::new(), vec![why]);
+    }
+    let outcomes: Vec<Result<Vec<Change>, String>> = match (i.matches.is_some(), found.as_slice()) {
+        (true, _) => found.iter().map(|r| change(layout, body, r, i)).collect(),
+        (false, [one]) => vec![change(layout, body, one, i)],
+        (false, _) => {
+            return (
+                Vec::new(),
+                vec![format!(
+                    "{:?}: {} records share this name; add its \"key\"",
+                    i.entry.as_deref().unwrap_or_default(),
+                    found.len()
+                )],
+            );
+        }
+    };
+    let (mut changes, mut reasons) = (Vec::new(), Vec::new());
+    for outcome in outcomes {
+        match outcome {
+            Ok(cs) => changes.extend(cs),
+            Err(why) => reasons.push(why),
+        }
+    }
+    (changes, reasons)
+}
+
 /// Resolves intents for a table into changes; failures are explained.
 pub fn resolve(
     table_file: &str,
@@ -43,60 +102,9 @@ pub fn resolve(
     intents
         .iter()
         .fold((Vec::new(), Vec::new()), |(mut ok, mut failed), i| {
-            if let Some(why) = unsupported(i) {
-                failed.push(why);
-                return (ok, failed);
-            }
-            let candidates: Vec<&crate::tables::Record> =
-                match (i.key, i.entry.as_deref(), &i.matches) {
-                    (Some(key), _, _) => by_key.get(&key).into_iter().flatten().copied().collect(),
-                    (None, Some(name), _) => {
-                        by_name.get(name).into_iter().flatten().copied().collect()
-                    }
-                    (None, None, Some(_)) => all.iter().collect(),
-                    (None, None, None) => Vec::new(),
-                };
-            let mut found: Vec<&crate::tables::Record> = candidates
-                .into_iter()
-                .filter(|r| i.entry.as_deref().is_none_or(|e| r.name == e))
-                .collect();
-            if let Some(pattern) = &i.matches {
-                match filter_by_matches(&layout, body, &found, pattern) {
-                    Ok(filtered) => found = filtered,
-                    Err(why) => {
-                        failed.push(why);
-                        return (ok, failed);
-                    }
-                }
-            }
-            if found.is_empty() {
-                if let Some(m) = &i.matches {
-                    failed.push(format!("no records matched the predicate {:?}", m));
-                } else {
-                    failed.push(format!("record {:?} / key {:?} not found", i.entry, i.key));
-                }
-                return (ok, failed);
-            }
-            if i.matches.is_some() {
-                for r in found {
-                    match change(&layout, body, r, i) {
-                        Ok(cs) => ok.extend(cs),
-                        Err(why) => failed.push(why),
-                    }
-                }
-            } else {
-                match found.as_slice() {
-                    [one] => match change(&layout, body, one, i) {
-                        Ok(cs) => ok.extend(cs),
-                        Err(why) => failed.push(why),
-                    },
-                    _ => failed.push(format!(
-                        "{:?}: {} records share this name; add its \"key\"",
-                        i.entry.as_deref().unwrap_or_default(),
-                        found.len()
-                    )),
-                }
-            }
+            let (changes, reasons) = resolve_one(&layout, body, &all, &by_key, &by_name, i);
+            ok.extend(changes);
+            failed.extend(reasons);
             (ok, failed)
         })
 }

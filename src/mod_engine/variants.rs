@@ -33,12 +33,9 @@ pub fn titled(mod_root: &Path) -> Vec<(String, String)> {
     match layout_folders(mod_root).as_slice() {
         [] | [_] => super::alternatives::alternatives(mod_root)
             .into_iter()
-            .map(|(path, title)| {
-                let shown = match title.is_empty() {
-                    true => path.clone(),
-                    false => title,
-                };
-                (path, shown)
+            .map(|(path, title)| match title.is_empty() {
+                true => (path.clone(), path),
+                false => (path, title),
             })
             .collect(),
         found => found.iter().map(|f| (f.clone(), f.clone())).collect(),

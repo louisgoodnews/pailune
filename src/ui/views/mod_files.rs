@@ -15,16 +15,7 @@ pub fn show(ui: &mut egui::Ui, details: &ModDetails) -> Vec<Action> {
     }));
     egui::CollapsingHeader::new(format!("All files ({})", details.files.len())).show(ui, |ui| {
         details.files.iter().for_each(|f| {
-            let color = match f.placement {
-                Placement::Mirror
-                | Placement::Bin64
-                | Placement::Pack
-                | Placement::JsonPatch
-                | Placement::TextPatch
-                | Placement::PrebuiltGroup => ui.visuals().text_color(),
-                Placement::NeedsPaz(_) => warning(),
-                Placement::Skip => muted(),
-            };
+            let color = placement_color(&f.placement, ui);
             ui.label(
                 RichText::new(format!("{}  ({} B)", f.rel.display(), f.bytes))
                     .small()
@@ -35,4 +26,18 @@ pub fn show(ui: &mut egui::Ui, details: &ModDetails) -> Vec<Action> {
         });
     });
     readmes
+}
+
+/// The text colour of a file in the list, by where it is placed.
+fn placement_color(placement: &Placement, ui: &egui::Ui) -> egui::Color32 {
+    match placement {
+        Placement::Mirror
+        | Placement::Bin64
+        | Placement::Pack
+        | Placement::JsonPatch
+        | Placement::TextPatch
+        | Placement::PrebuiltGroup => ui.visuals().text_color(),
+        Placement::NeedsPaz(_) => warning(),
+        Placement::Skip => muted(),
+    }
 }

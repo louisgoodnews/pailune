@@ -32,9 +32,9 @@ pub fn appearance(ui: &mut egui::Ui, draft: &mut SettingsDraft) -> Vec<Action> {
         egui::ComboBox::from_id_salt("ui_scale")
             .selected_text(percent(prefs.scale))
             .show_ui(ui, |ui| {
-                SCALES.iter().for_each(|s| {
-                    ui.selectable_value(&mut prefs.scale, *s, percent(*s));
-                });
+                SCALES
+                    .iter()
+                    .for_each(|s| drop(ui.selectable_value(&mut prefs.scale, *s, percent(*s))));
             });
     });
     setting(ui, "Density", "Compact fits more mods on screen.", |ui| {
