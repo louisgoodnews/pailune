@@ -12,6 +12,8 @@ pub fn is_format3(root: &Value) -> bool {
         || root.get("targets").is_some()
 }
 
+/// Reads one intent from its JSON object: the record name or key, the field, the operation
+/// (default `set`), the new value, the raw bytes to find, and a `match` clause if any.
 fn intent(v: &Value) -> Intent {
     let text = |k: &str| v.get(k).and_then(Value::as_str).map(str::to_string);
     Intent {
