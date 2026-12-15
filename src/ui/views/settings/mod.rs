@@ -109,7 +109,7 @@ fn page(ui: &mut egui::Ui, app: &mut PailuneApp) -> Vec<Action> {
             .on_hover_text("Takes effect when you press Save")
             .clicked()
         {
-            app.draft.reset(page);
+            app.draft = app.draft.reset(page);
         }
     }
     actions

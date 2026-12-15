@@ -13,7 +13,7 @@ fn settings_are_validated_saved_and_previewed() {
     app.draft.config.jobs.max_parallel = 99;
     app.dispatch(Action::SaveSettings);
     assert!(app.status.text.contains("parallel"), "{:?}", app.status);
-    app.draft.reset(SettingsPage::Advanced);
+    app.draft = app.draft.reset(SettingsPage::Advanced);
     app.draft.config.ui.scale = 1.5;
     app.draft.config.mods.enable_new = true;
     assert!(app.draft.is_changed(&app.config));
