@@ -2,25 +2,41 @@
 
 # Board
 
-77 work items. Closed items stay in the Closed column so their resolution is visible.
+93 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (15)
+## Backlog (31)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
 - [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) Code restructuring to comply with the coding rules · epic · high
+- [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · epic · high
 - [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) Split .rs files over 150 lines · story · high
 - [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) Document every top-level item and file header · story · high · blocked by STORY-019
 - [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) Move tests into each module's tests/ directory · story · high · blocked by STORY-019
+- [STORY-024](issues/stories/STORY-024-reopen-and-save-creator-projects.md) Reopen and save creator projects · story · high
+- [STORY-025](issues/stories/STORY-025-dry-run-before-creator-apply.md) Dry run before Creator Apply · story · high
+- [STORY-026](issues/stories/STORY-026-in-place-version-rollback-ui.md) In-place version rollback UI · story · high
+- [STORY-027](issues/stories/STORY-027-health-check-doctor.md) Health check (Doctor) · story · high
 - [BUG-021](issues/bugs/BUG-021-nexus-no-rate-limit-handling-x-rl-headers-429-backoff.md) Nexus: No rate-limit handling (X-RL-* headers, 429 backoff) · bug · medium
 - [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) Platform agnosticism (Windows and macOS) · epic · medium
 - [EPIC-017](issues/epics/EPIC-017-general-public-release.md) General public release · epic · medium
+- [EPIC-020](issues/epics/EPIC-020-phase-21-mcp-parity-and-mod-metadata.md) Phase 21: MCP parity and mod metadata · epic · medium
+- [EPIC-021](issues/epics/EPIC-021-phase-22-nexus-write-actions-and-update-sources.md) Phase 22: Nexus write actions and update sources · epic · medium
 - [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) Insert records into data tables · gap · medium
 - [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) Nexus collection archive support · gap · medium
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
 - [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) Write a docs/src page for every top-level item · story · medium · blocked by STORY-019
 - [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
+- [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) MCP and CLI parity · story · medium · blocked by STORY-024, STORY-026
+- [STORY-029](issues/stories/STORY-029-mod-requirements-and-conflict-metadata.md) Mod requirements and conflict metadata · story · medium
+- [STORY-030](issues/stories/STORY-030-game-update-layout-report.md) Game-update layout report · story · medium
+- [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) Pre-Apply change preview for all mods · story · medium · blocked by STORY-025
+- [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) Non-Nexus update sources (URL feed) · story · medium · blocked by STORY-029
+- [STORY-033](issues/stories/STORY-033-nexus-endorse-and-track-write-actions.md) Nexus endorse and track (write actions) · story · medium · blocked by BUG-021
+- [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) Phase 23: collection archive and more creator tables · epic · low
 - [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) First public release is not tagged or distributed · gap · low
+- [STORY-034](issues/stories/STORY-034-collection-archive-support.md) Collection archive support · story · low · blocked by GAP-002, BUG-021, STORY-029
+- [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) More creator node types, one verified table at a time · story · low · blocked by STORY-030
 
 ## Ready (3)
 

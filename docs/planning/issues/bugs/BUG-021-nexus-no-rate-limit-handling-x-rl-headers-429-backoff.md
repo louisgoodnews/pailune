@@ -10,7 +10,7 @@ story: null
 task: null
 milestone: MS-005
 blocked_by: []
-blocks: []
+blocks: [STORY-033, STORY-034]
 relates_to: [EPIC-017]
 duplicate_of: null
 references: [docs/audit.md#a-21]

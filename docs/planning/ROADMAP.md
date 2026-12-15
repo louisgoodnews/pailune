@@ -50,6 +50,16 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) Platform agnosticism (Windows and macOS) · backlog · 0/1 stories closed
 - [EPIC-017](issues/epics/EPIC-017-general-public-release.md) General public release · backlog · 0/0 stories closed
 
+## [MS-006](milestones/MS-006-expansion-phases-20-to-23.md) Expansion: phases 20 to 23
+
+- Status: planned
+- Target: not set
+
+- [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · backlog · 0/4 stories closed
+- [EPIC-020](issues/epics/EPIC-020-phase-21-mcp-parity-and-mod-metadata.md) Phase 21: MCP parity and mod metadata · backlog · 0/4 stories closed
+- [EPIC-021](issues/epics/EPIC-021-phase-22-nexus-write-actions-and-update-sources.md) Phase 22: Nexus write actions and update sources · backlog · 0/2 stories closed
+- [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) Phase 23: collection archive and more creator tables · backlog · 0/2 stories closed
+
 ## Unscheduled epics
 
 - [EPIC-001](issues/epics/EPIC-001-align-with-agentic-starter-template.md) Align Pailune with the agentic-starter-for-rust template · in-progress · 0/0 stories closed

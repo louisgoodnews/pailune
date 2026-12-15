@@ -120,3 +120,16 @@ validation (B-08, no hardware).
 - Whether `ApplyGraph` runs on the UI thread was assumed from reading, not checked.
 - The "Loot Bounty" vs "Hunting & Animal Yields" naming needs a check.
 - Assumed the `Store::restore` call sites found by grep are the only ones.
+
+## Planning items
+
+Created on 2026-12-15 from this report. Owner decisions are still open.
+
+| Phase | Epic | Stories |
+|---|---|---|
+| 20 | EPIC-019 | STORY-024 (P1), STORY-025 (P2), STORY-026 (P3), STORY-027 (P4) |
+| 21 | EPIC-020 | STORY-028 (P5), STORY-029 (P6), STORY-030 (P7), STORY-031 (P8) |
+| 22 | EPIC-021 | STORY-032 (P9), STORY-033 (P10) |
+| 23 | EPIC-022 | STORY-034 (P11), STORY-035 (P12) |
+
+The milestone is MS-006. The dependencies in the report are recorded as blocked_by and blocks links.
