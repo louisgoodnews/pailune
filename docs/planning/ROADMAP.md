@@ -13,7 +13,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · ready · 0/0 stories closed
 - [EPIC-005](issues/epics/EPIC-005-game-setup-and-launch.md) Game setup and launch · done · 0/0 stories closed
 - [EPIC-007](issues/epics/EPIC-007-quality-packaging-and-feature-gaps.md) Quality, packaging and feature gaps · done · 0/0 stories closed
-- [EPIC-023](issues/epics/EPIC-023-crate-architecture-pailune-core-workspace.md) Crate architecture: pailune-core workspace · backlog · 0/5 stories closed
+- [EPIC-023](issues/epics/EPIC-023-crate-architecture-pailune-core-workspace.md) Crate architecture: pailune-core workspace · backlog · 1/5 stories closed
 
 ## [MS-002](milestones/MS-002-owner-requests-and-modding-tools-phases-8-15.md) Owner requests and modding tools (phases 8–15)
 

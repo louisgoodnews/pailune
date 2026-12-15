@@ -7,7 +7,7 @@ use super::super::store::*;
 fn inplace_build_packs_archives_redirects_index_and_reverts_to_vanilla() {
     use crate::paz::papgt::{GroupEntry, Papgt};
     use crate::paz::vanilla::Wanted;
-    use crate::paz::vanilla::tests::load;
+    use crate::paz::vanilla::load;
     use crate::paz::write::{Packed, build as build_paz};
     use std::collections::{BTreeMap, BTreeSet};
 

@@ -2,8 +2,8 @@
 id: STORY-041
 type: story
 title: "Move paz into pailune-core"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-023
 milestone: MS-001
@@ -26,13 +26,13 @@ updated: 2026-12-15
 
 ## Acceptance criteria
 
-- [ ] `paz` builds in `pailune-core` with its docs and baseline keys updated.
-- [ ] The ignored installed-game paz tests pass.
-- [ ] `scripts/check.sh` exits 0.
+- [x] `paz` builds in `pailune-core` with its docs and baseline keys updated.
+- [x] The ignored installed-game paz tests pass.
+- [x] `scripts/check.sh` exits 0.
 
 ## Resolution
 
-Not started.
+paz moved to `crates/core/src/paz` with its pure unit tests; `pub` items with `///` docs; docs in `docs/src/pailune_core/paz`; baseline_mut_self keys rewritten (5). The installed-game tests (12, all ignored) moved to `src/installed_tests/paz` in the bin and pass. `scripts/check.sh` exits 0.
 
 ## Notes
 

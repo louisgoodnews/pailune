@@ -29,7 +29,7 @@ mod modlist;
 mod nexus;
 mod overlay;
 mod patch;
-mod paz;
+pub use pailune_core::paz;
 mod platform;
 mod profiles;
 mod save_backup;
@@ -42,6 +42,9 @@ mod ui;
 pub mod visual;
 
 pub use pailune_core::error;
+
+#[cfg(test)]
+mod installed_tests;
 
 /// Runs a command-line command, hands `nxm://` links to a running
 /// instance, or starts the GUI.

@@ -6,6 +6,8 @@ license = "MIT OR Apache-2.0"
 description = "Core library for Pailune, the Linux mod manager for Crimson Desert"
 
 [dependencies]
+chacha20 = "0.10"
+lz4_flex = "0.11"
 rusqlite = "0.41.0"
 serde_json = { version = "1.0.154", features = ["preserve_order"] }
 sevenz-rust2 = "0.24.1"
@@ -15,3 +17,6 @@ unrar = "0.5.8"
 ureq = { version = "3.5.0", features = ["json"] }
 walkdir = "2.5.0"
 zip = "9.1.0"
+
+[dev-dependencies]
+tempfile = "3.27.0"
