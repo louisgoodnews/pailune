@@ -33,4 +33,4 @@ fn combine(acc: ModKind, next: ModKind) -> ModKind {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -9,18 +9,17 @@ mod header;
 mod layout;
 mod template;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 /// Bytes of the per-texture template record in `0.pathc`.
 pub const TEMPLATE_SIZE: usize = 148;
 
+pub use codec::{decode, encode_raw};
 #[cfg(test)]
 use header::HEADER;
+pub use header::info;
 #[cfg(test)]
 use layout::chunk_count;
-
-pub use codec::{decode, encode_raw};
-pub use header::info;
 #[cfg(test)]
 pub use layout::{mip_size, raw_chunk_sizes};
 pub use template::{default_class, template};

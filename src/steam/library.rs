@@ -57,4 +57,4 @@ pub fn find_app(app_id: u32) -> Option<PathBuf> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

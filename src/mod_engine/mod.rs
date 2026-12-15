@@ -15,3 +15,6 @@ pub mod plugins;
 pub mod registry;
 pub mod trash;
 pub mod variants;
+
+#[cfg(test)]
+pub(crate) mod tests;

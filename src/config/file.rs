@@ -56,4 +56,4 @@ pub fn save(path: &Path, config: &Config) -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

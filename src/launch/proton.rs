@@ -97,4 +97,4 @@ pub fn setup(info: &SteamInfo) -> Option<ProtonSetup> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

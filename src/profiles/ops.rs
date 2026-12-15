@@ -63,4 +63,4 @@ pub fn apply(profile: &Profile, registry: &Registry) -> (Registry, LoadOutcome) 
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

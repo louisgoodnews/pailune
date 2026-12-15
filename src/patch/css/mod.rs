@@ -8,7 +8,7 @@
 mod ops;
 mod split;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod types;
 
 pub use ops::apply;

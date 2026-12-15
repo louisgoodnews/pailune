@@ -4,7 +4,7 @@ mod arrange;
 mod merge;
 mod scan;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod toggle;
 
 pub use arrange::arranged;

@@ -8,7 +8,7 @@
 mod layout;
 mod redirect;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod types;
 
 pub use redirect::redirect;

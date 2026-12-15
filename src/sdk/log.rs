@@ -40,4 +40,4 @@ pub fn read_plugin_log(game_dir: &Path, plugin_name: &str, limit: usize) -> Resu
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

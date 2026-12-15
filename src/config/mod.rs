@@ -125,3 +125,6 @@ impl Default for LoggingConfig {
         }
     }
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

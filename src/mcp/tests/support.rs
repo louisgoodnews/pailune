@@ -3,7 +3,7 @@
 use super::super::*;
 
 /// A server over a temporary data root and the fixture config.
-pub(super) fn server(fx: &crate::tests::Fixture) -> Server {
+pub(super) fn server(fx: &crate::mod_engine::tests::Fixture) -> Server {
     let root = fx.staging.parent().unwrap().to_path_buf();
     let paths = DataPaths::under(&root, &root);
     paths.create_dirs().unwrap();

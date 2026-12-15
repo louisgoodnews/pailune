@@ -25,11 +25,10 @@ use exec::split_exec;
 pub use forward::forward;
 pub use registry::is_registered;
 pub use registry::register;
-
 #[cfg(test)]
 use std::fs;
 #[cfg(test)]
 use std::path::PathBuf;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

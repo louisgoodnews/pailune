@@ -99,4 +99,4 @@ pub fn check_mod(game_dir: &Path, json_mod: &JsonMod) -> ModDryRun {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -9,7 +9,7 @@
 pub mod tools;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 use crate::cli::engine::Engine;
 use crate::cli::ops::Report;

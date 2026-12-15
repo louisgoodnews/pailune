@@ -110,4 +110,4 @@ pub fn rewrite_index(header: &[u8], shifts: &[(usize, i64)]) -> Option<Vec<u8>> 
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

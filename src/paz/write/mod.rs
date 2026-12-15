@@ -3,7 +3,7 @@
 mod build;
 mod names;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod types;
 
 pub use build::build;

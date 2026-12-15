@@ -83,4 +83,4 @@ pub fn parse_mod_id(input: &str) -> Result<u64> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

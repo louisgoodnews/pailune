@@ -56,4 +56,4 @@ pub fn scan(bin64: &Path, links: &[LinkRecord], staging: &Path) -> Vec<Plugin> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

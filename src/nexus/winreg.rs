@@ -108,4 +108,4 @@ pub fn forward(command: &str, url: &str) -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -8,6 +8,8 @@ mod list;
 mod list_edits;
 mod parse;
 
+#[cfg(test)]
+use super::{body, decode, encode};
 pub use apply::apply;
 #[cfg(test)]
 pub use list::add_list_item;
@@ -22,9 +24,6 @@ pub use list_edits::duplicate_list_item_edits;
 use parse::invalid;
 use parse::nonce;
 pub use parse::parse_value;
-
-#[cfg(test)]
-use super::{body, decode, encode};
 
 /// One change: the value at `at` in the body becomes `new`.
 #[derive(Debug, Clone, PartialEq, Eq)]

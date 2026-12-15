@@ -35,4 +35,4 @@ impl std::fmt::Display for GameVersion {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

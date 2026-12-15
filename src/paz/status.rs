@@ -54,4 +54,4 @@ pub fn inspect(game_dir: &Path) -> ArchiveStatus {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

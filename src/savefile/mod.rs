@@ -120,4 +120,4 @@ pub fn reencrypt(header: &Header, compressed: &[u8]) -> Result<Vec<u8>> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

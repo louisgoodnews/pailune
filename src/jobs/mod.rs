@@ -16,3 +16,6 @@ pub use events::JobId;
 pub use events::JobOutput;
 pub use events::JobUpdate;
 pub use kind::JobKind;
+
+#[cfg(test)]
+pub(crate) mod tests;

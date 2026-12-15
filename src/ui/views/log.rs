@@ -88,4 +88,4 @@ pub fn show(ui: &mut egui::Ui, app: &mut PailuneApp) -> Vec<Action> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

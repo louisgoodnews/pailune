@@ -128,4 +128,4 @@ pub fn read(path: &Path, game: &str) -> Result<ModList> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

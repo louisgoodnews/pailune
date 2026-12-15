@@ -13,3 +13,6 @@ pub use read::wanted;
 pub use text::apply_text;
 pub use types::ModPatch;
 pub use types::PatchNote;
+
+#[cfg(test)]
+pub(crate) mod tests;

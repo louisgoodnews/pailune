@@ -66,3 +66,6 @@ impl OverlayInput {
             && self.text_patches.is_empty()
     }
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

@@ -57,4 +57,4 @@ pub fn write_group(files: Vec<Packed>, dir: &Path) -> Result<u32> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

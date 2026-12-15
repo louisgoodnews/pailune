@@ -4,6 +4,8 @@
 mod item;
 mod ops;
 
+#[cfg(test)]
+use super::model::{ModEntry, NexusRef};
 pub use item::TrashItem;
 use item::metadata;
 use item::read_item;
@@ -12,11 +14,8 @@ pub use ops::move_to_trash;
 pub use ops::prune;
 pub use ops::purge;
 pub use ops::restore;
-
-#[cfg(test)]
-use super::model::{ModEntry, NexusRef};
 #[cfg(test)]
 use std::fs;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

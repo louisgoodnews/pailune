@@ -144,4 +144,4 @@ pub fn plan_update(
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

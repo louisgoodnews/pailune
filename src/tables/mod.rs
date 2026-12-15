@@ -18,7 +18,7 @@ mod registry;
 mod schema;
 mod spans;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod verify;
 
 pub use records::{Record, records};

@@ -128,3 +128,6 @@ pub fn bak_path(path: &Path) -> PathBuf {
     name.push(BAK_SUFFIX);
     path.with_file_name(name)
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

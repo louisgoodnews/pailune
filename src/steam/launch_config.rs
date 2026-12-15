@@ -79,4 +79,4 @@ pub fn enables(options: &str, dll: &str) -> bool {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

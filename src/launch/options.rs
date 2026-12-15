@@ -65,4 +65,4 @@ pub fn parse(text: &str) -> LaunchSpec {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

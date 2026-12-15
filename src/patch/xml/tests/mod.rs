@@ -6,3 +6,5 @@ mod refuse;
 
 use fixtures::NESTED;
 use fixtures::TEXTURES;
+
+mod e2e;

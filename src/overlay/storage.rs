@@ -16,4 +16,4 @@ pub fn storage_flags(vpath: &str, inherited: u16) -> u16 {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

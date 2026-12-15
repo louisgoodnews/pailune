@@ -123,4 +123,4 @@ pub fn show(ui: &mut egui::Ui, entry: &ModEntry, details: &ModDetails) -> Vec<Ac
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

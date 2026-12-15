@@ -107,3 +107,6 @@ pub struct NxmLink {
     pub key: Option<String>,
     pub expires: Option<u64>,
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

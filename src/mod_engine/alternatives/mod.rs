@@ -14,4 +14,4 @@ use summary::Summary;
 use summary::summary;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

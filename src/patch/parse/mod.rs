@@ -74,4 +74,4 @@ pub fn parse(text_in: &str) -> Result<JsonMod> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -4,7 +4,7 @@
 
 mod jobs;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 use super::{Level, PailuneApp, StatusLine};
 use crate::error::Result;

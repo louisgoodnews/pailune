@@ -79,4 +79,4 @@ pub fn effective<'a>(variants: &'a [String], chosen: Option<&str>) -> Option<&'a
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

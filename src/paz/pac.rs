@@ -73,4 +73,4 @@ pub fn decode(stored: &[u8], orig_size: usize) -> Result<Vec<u8>> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

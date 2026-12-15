@@ -133,4 +133,4 @@ pub fn parse(body: &[u8]) -> Result<Body> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

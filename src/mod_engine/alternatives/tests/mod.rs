@@ -40,3 +40,5 @@ fn overlapping_json_files_are_alternatives_in_natural_order() {
     std::fs::remove_file(root.join("stacks_10x.field.json")).unwrap();
     assert!(alternatives(root).is_empty(), "one file is no choice");
 }
+
+mod e2e;

@@ -8,7 +8,7 @@ pub mod log;
 pub mod project;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 pub use build::{BuildReport, build_project, detect_project_type, stage_built_project};
 pub use log::read_plugin_log;

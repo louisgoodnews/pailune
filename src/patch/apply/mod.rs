@@ -4,14 +4,13 @@ mod frame;
 mod over;
 mod spans;
 
+#[cfg(test)]
+use super::{ApplyReport, FilePatch};
 pub(crate) use frame::Frame;
 use frame::Resolved;
 use frame::describe;
 pub use over::apply_over;
 pub use spans::spans;
-
-#[cfg(test)]
-use super::{ApplyReport, FilePatch};
 
 /// Applies `patch` to `data`. `header` is the table index for entry
 /// anchors; `is_table` forbids inserts (they would break the index).

@@ -3,7 +3,7 @@
 mod contrast;
 mod palette;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod visuals;
 mod widgets;
 

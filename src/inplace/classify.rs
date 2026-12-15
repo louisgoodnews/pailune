@@ -46,4 +46,4 @@ pub fn is_inplace_candidate(vpath: &str) -> bool {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

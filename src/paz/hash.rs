@@ -85,4 +85,4 @@ pub fn pa_hash(data: &[u8]) -> u32 {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -40,4 +40,4 @@ pub fn save(path: &Path, key: &str) -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

@@ -61,4 +61,4 @@ pub fn apply(vpath: &str, buf: &mut [u8]) -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

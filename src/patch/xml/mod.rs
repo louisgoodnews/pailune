@@ -17,7 +17,7 @@ pub mod merge;
 mod run;
 pub mod select;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod types;
 mod xml_ops;
 

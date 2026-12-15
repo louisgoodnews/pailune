@@ -31,3 +31,5 @@ fn finds_plugins_owners_and_settings() {
         ]
     );
 }
+
+mod e2e;

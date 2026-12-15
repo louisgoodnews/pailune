@@ -65,4 +65,4 @@ pub fn extract(group_dir: &Path, vpath: &str, record: &FileRecord) -> Result<Vec
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

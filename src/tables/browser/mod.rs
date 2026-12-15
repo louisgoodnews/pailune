@@ -5,7 +5,7 @@ mod inspect;
 mod listing;
 mod read;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod types;
 
 pub use inspect::inspect_record;

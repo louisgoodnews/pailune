@@ -142,3 +142,6 @@ pub struct PailuneApp {
     /// Version and pack groups of the installed archives.
     pub archives: crate::paz::status::ArchiveStatus,
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

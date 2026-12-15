@@ -3,7 +3,7 @@
 mod names;
 mod parse;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod types;
 
 pub(crate) use names::full_name;

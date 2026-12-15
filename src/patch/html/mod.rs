@@ -13,7 +13,7 @@ mod elements;
 mod ops;
 pub mod select;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 use elements::classes;
 use elements::element_ops;

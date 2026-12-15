@@ -19,4 +19,4 @@ pub use classify::is_inplace_candidate;
 pub use store::Store;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

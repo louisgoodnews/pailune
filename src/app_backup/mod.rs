@@ -65,3 +65,6 @@ impl BackupKind {
         }
     }
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

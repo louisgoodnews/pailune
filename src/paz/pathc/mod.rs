@@ -8,7 +8,7 @@ mod key;
 mod lookup;
 mod serial;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 mod types;
 
 #[cfg(test)]

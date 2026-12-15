@@ -128,4 +128,4 @@ pub fn placement(rel: &Path) -> Placement {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

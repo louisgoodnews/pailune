@@ -115,3 +115,6 @@ pub fn overlaps(info: &SteamInfo, patches: &[(String, PathBuf)]) -> Result<Vec<O
         })
         .collect())
 }
+
+#[cfg(test)]
+pub(crate) mod tests;

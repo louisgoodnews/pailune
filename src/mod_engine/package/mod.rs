@@ -10,9 +10,8 @@ pub use metadata::PackageMetadata;
 pub use metadata::PackageResult;
 pub use metadata::bump_version_string;
 pub use pack::package_mod;
-
 #[cfg(test)]
 use std::fs;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

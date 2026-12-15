@@ -138,4 +138,4 @@ pub fn prune_auto(dir: &Path, keep: usize) -> Result<usize> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

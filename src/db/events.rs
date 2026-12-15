@@ -46,4 +46,4 @@ pub fn recent(conn: &Connection, limit: usize, mod_name: Option<&str>) -> Result
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

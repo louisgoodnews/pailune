@@ -116,4 +116,4 @@ pub fn parse(text: &str) -> Vdf {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

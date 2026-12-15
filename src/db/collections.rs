@@ -93,4 +93,4 @@ pub fn delete(conn: &Connection, slug: &str) -> Result<()> {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

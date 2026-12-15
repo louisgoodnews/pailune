@@ -4,7 +4,7 @@
 mod support;
 mod tasks;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 use self::support::SUPPORT;
 use self::tasks::TASKS;

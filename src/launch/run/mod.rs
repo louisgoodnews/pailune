@@ -17,4 +17,4 @@ use routes::via_proton;
 use routes::via_steam;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

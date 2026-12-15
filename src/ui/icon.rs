@@ -33,4 +33,4 @@ pub fn icon() -> IconData {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

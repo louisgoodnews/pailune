@@ -16,9 +16,8 @@ pub use args::parse;
 #[cfg(test)]
 use dispatch::op;
 pub use dispatch::run;
-
 #[cfg(test)]
 use ops::Op;
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

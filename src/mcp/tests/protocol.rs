@@ -3,7 +3,7 @@
 use super::super::*;
 use super::call;
 use super::server;
-use crate::tests::fixture;
+use crate::mod_engine::tests::fixture;
 
 /// The server speaks MCP and manages mods over the protocol.
 #[test]

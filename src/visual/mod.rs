@@ -7,7 +7,7 @@ pub mod compiler;
 pub mod graph;
 pub mod templates;
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;
 
 pub use compiler::{CompiledMod, compile};
 pub use graph::{

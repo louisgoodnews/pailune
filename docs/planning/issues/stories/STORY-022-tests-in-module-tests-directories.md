@@ -38,18 +38,24 @@ whole application. Each test moves beside the module it covers.
 
 ## Resolution
 
-In progress. The module tests are moved: 30 `tests.rs` files became `tests/mod.rs`, and 40 inline
-`mod tests { … }` blocks (plus `machine` and `export_tests` blocks) became `tests/` directories.
-Test count is unchanged: 187 passing, 26 ignored.
+In progress. Done:
+- The module tests are moved to each module's `tests/` directory: 30 `tests.rs` files, 40 inline
+  `mod tests { … }` blocks, and the `machine` and `export_tests` blocks.
+- `src/tests/` is split by module and removed. Shared helpers now live with their module:
+  `fixture`, `write` and `enabled_registry` in `mod_engine::tests`, `wait_all` in `jobs::tests`,
+  `app` and `settle` in `ui::tests`, and the overlay and JSON fixtures in `overlay::tests` and
+  `overlay::patches::tests`. Deployment, crash and screen tests keep their directory structure.
+- Test count is unchanged: 187 passing, 26 ignored. Clippy is clean.
 
 Still open:
-- `src/tests/` (60 files, about 3,600 lines) is not split by module and not removed.
-- Test-only code outside `tests/` remains: `sync` in `src/mod_engine/registry/merge.rs`, the
-  `TEST_LOCK` static in `src/nexus/limits.rs`, and `#[cfg(test)]` imports in a few production files.
-- `tests/` at the crate root holds only `fixtures/`. Integration tests are not checked against the
-  criterion yet.
+- About 36 `use` lines and a few items are test-only but still sit in production files, gated with
+  `#[cfg(test)]`: for example `sync` in `mod_engine/registry/merge.rs`, the `TEST_LOCK` static in
+  `nexus/limits.rs`, and `new`/`save`/`reencrypt` helpers. Removing the gate breaks about 118 test
+  references, so these move in a separate change that rewrites the test imports.
+- `tests/` at the crate root holds only `fixtures/`. Integration tests are not checked yet.
 
-`scripts/check.sh` still fails on 192 documentation problems in non-test code (STORY-020 and STORY-021).
+`scripts/check.sh` still fails on 192 documentation problems in non-test code (STORY-020 and
+STORY-021).
 
 ## Notes
 
