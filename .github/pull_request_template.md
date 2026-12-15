@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` pass
-- [ ] Files stay under 250 lines; new items have rustdoc
+- [ ] `scripts/check.sh` passes (format, clippy, tests, planning, source and agent checks)
+- [ ] Files stay under 150 lines; new items have rustdoc and a page under `docs/src/`; the planning item is updated
 - [ ] No real game files, saves or extracted assets are committed
 - [ ] `CHANGELOG.md` and user-facing docs are updated if behaviour changed
