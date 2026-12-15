@@ -14,6 +14,7 @@ pub struct Tool {
 const NAME: (&str, &str, &str) = ("name", "string", "Mod name as shown by list_mods");
 
 /// Every tool, read-only ones first.
+mod layout;
 mod read;
 mod write_a;
 mod write_b;
@@ -30,6 +31,7 @@ pub const TOOLS: &[Tool] = &[
     read::SPAWN_MOD_PROJECT,
     read::EXPORT_MOD_PROJECT,
     read::READ_PLUGIN_LOG,
+    layout::LAYOUT_REPORT,
     write_a::ENABLE_MODS,
     write_a::DISABLE_MODS,
     write_a::SET_ALL_MODS,

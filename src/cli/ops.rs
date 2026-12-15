@@ -20,6 +20,8 @@ pub enum Op {
     Backups,
     /// The game's save slots.
     Saves,
+    /// Which shipped table layouts still match the installed game (read-only).
+    LayoutReport,
     /// The contents of one save slot (read-only), optionally filtered.
     SaveShow {
         slot: String,
@@ -109,6 +111,7 @@ impl Op {
                 | Op::Log { .. }
                 | Op::Backups
                 | Op::Saves
+                | Op::LayoutReport
                 | Op::SaveShow { .. }
                 | Op::SpawnProject { .. }
                 | Op::ExportProject { .. }

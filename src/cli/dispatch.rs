@@ -20,6 +20,7 @@ pub(super) fn op(command: Command) -> Option<Op> {
         Command::Log { mod_name, limit } => Op::Log { mod_name, limit },
         Command::Backups => Op::Backups,
         Command::Saves => Op::Saves,
+        Command::LayoutReport => Op::LayoutReport,
         Command::Save { slot, find } => Op::SaveShow { slot, find },
         Command::Enable { all: true, .. } => Op::SetAll(true),
         Command::Disable { all: true, .. } => Op::SetAll(false),

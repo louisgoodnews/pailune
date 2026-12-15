@@ -11,6 +11,7 @@
 pub mod browser;
 pub mod format3;
 mod format3_read;
+pub(crate) mod layout_report;
 pub mod value;
 
 mod records;

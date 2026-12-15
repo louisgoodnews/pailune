@@ -2,6 +2,7 @@
 
 use super::super::ops::{Op, Report};
 use super::backups;
+use super::layouts;
 use super::list;
 use super::log;
 use super::profiles;
@@ -20,6 +21,7 @@ pub fn run(op: &Op, paths: &DataPaths, config: &Config) -> Result<Report> {
         Op::Profiles => profiles(&conn),
         Op::Log { mod_name, limit } => log(&conn, mod_name.as_deref(), *limit),
         Op::Saves => super::super::saves::list(config),
+        Op::LayoutReport => Ok(layouts::layout_report(config)),
         Op::SaveShow { slot, find } => super::super::saves::show(config, slot, find.as_deref()),
         Op::SpawnProject {
             name,
