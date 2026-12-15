@@ -2,9 +2,12 @@
 //! scanned, failed …) shown as toasts and kept in a notification center for
 //! the session. The Log tab stays the permanent record.
 
+mod jobs;
+#[cfg(test)]
+mod tests;
+
 use super::{Level, PailuneApp, StatusLine};
 use crate::error::Result;
-use crate::jobs::JobKind;
 use std::time::{Duration, Instant};
 
 /// How long a toast stays (errors stay until dismissed).
@@ -88,46 +91,7 @@ impl Notifications {
     }
 }
 
-/// The title of a finished job's notification; `None` for routine jobs.
-fn job_title(kind: &JobKind, ok: bool) -> Option<&'static str> {
-    let title = match (kind, ok) {
-        (JobKind::Import { replace: None, .. }, true) => "Mod installed",
-        (JobKind::Import { .. }, true) => "Mod updated",
-        (JobKind::Download(_), true) => "Download installed",
-        (JobKind::Apply, true) => "Mods applied",
-        (JobKind::UnlinkAll, true) => "Mods unlinked",
-        (JobKind::CleanSlate, true) => "Clean slate done",
-        (JobKind::Remove(_), true) => "Mod deleted",
-        (JobKind::RestoreDeleted(_), true) => "Mod restored",
-        (JobKind::CreateBackup { .. }, true) => "Backup created",
-        (JobKind::RestoreBackup(_), true) => "Backup restored",
-        (JobKind::BackupSaves, true) => "Saves backed up",
-        (JobKind::RestoreSaves(_), true) => "Saves restored",
-        (JobKind::EditSave { .. }, true) => "Save edited",
-        (JobKind::CheckUpdates, true) => "Update check finished",
-        (JobKind::FetchCollection { .. }, true) => "Collection loaded",
-        (JobKind::RefreshBackup, true) => "Metadata backup refreshed",
-        (JobKind::AnalyzeConflicts(_) | JobKind::DescribeFile { .. }, _) => return None,
-        (JobKind::ValidateKey | JobKind::FetchMod(_), true) => return None,
-        (_, true) => return None,
-        (_, false) => "Something failed",
-    };
-    Some(title)
-}
-
 impl PailuneApp {
-    /// Notifies about a finished job; its message is the status line it set.
-    pub(super) fn notify_job(&mut self, kind: &JobKind, ok: bool) {
-        if let Some(title) = job_title(kind, ok) {
-            let level = match ok {
-                true => self.status.level,
-                false => Level::Error,
-            };
-            let text = self.status.text.clone();
-            self.notices.push(level, title, &text);
-        }
-    }
-
     /// Handles notification intents.
     pub(super) fn notice_action(&mut self, action: NoticeAction) -> Result<Option<StatusLine>> {
         let notes = &mut self.notices;
@@ -146,33 +110,5 @@ impl PailuneApp {
             NoticeAction::Clear => notes.items.clear(),
         }
         Ok(None)
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn toasts_time_out_except_errors_and_the_center_marks_read() {
-        let mut notes = Notifications::default();
-        (0..5).for_each(|i| notes.push(Level::Success, "Mod installed", &format!("mod {i}")));
-        let now = Instant::now();
-        let shown: Vec<&str> = notes.toasts(now).iter().map(|n| n.text.as_str()).collect();
-        assert_eq!(
-            shown,
-            ["mod 4", "mod 3", "mod 2"],
-            "newest first, three at once"
-        );
-        let later = now + TOAST_TIME + Duration::from_secs(1);
-        assert!(notes.toasts(later).is_empty(), "timed out");
-        notes.push(Level::Error, "Something failed", "boom");
-        let later = Instant::now() + TOAST_TIME * 10;
-        assert_eq!(notes.toasts(later).len(), 1, "errors stay");
-        assert_eq!(notes.unread(), 6);
-        (0..KEEP).for_each(|_| notes.push(Level::Info, "x", "y"));
-        assert_eq!(notes.items.len(), KEEP);
-        assert!(job_title(&JobKind::AnalyzeConflicts(1), true).is_none());
-        assert_eq!(job_title(&JobKind::Apply, false), Some("Something failed"));
     }
 }
