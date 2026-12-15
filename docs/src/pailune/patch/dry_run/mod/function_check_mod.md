@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `pailune`
-- **Source:** `src/patch/dry_run/mod.rs:29`
+- **Source:** `src/patch/dry_run/mod.rs:40`
 - **Visibility:** `pub`
 
 ## Purpose
@@ -13,6 +13,7 @@ Verifies a JSON mod against the game installation on disk, before Apply. Each pa
 
 - `game_dir`: the installed game folder.
 - `json_mod`: the parsed mod.
+- `tables`: the game's data tables, as a `TableSource` (the UI passes `&GameTables`).
 
 ## Returns
 

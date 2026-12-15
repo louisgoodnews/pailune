@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `pailune`
-- **Source:** `src/patch/mod.rs:62`
+- **Source:** `src/patch/mod.rs:24`
 - **Visibility:** `pub`
 
 ## Purpose

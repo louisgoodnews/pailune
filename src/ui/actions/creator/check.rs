@@ -23,7 +23,7 @@ pub fn check_staged(mod_dir: &Path, game_dir: &Path) -> Result<Check> {
     for path in field_files(mod_dir)? {
         let text = fs::read_to_string(&path).at(&path)?;
         let json = parse(&text)?;
-        let dry = check_mod(game_dir, &json);
+        let dry = check_mod(game_dir, &json, &crate::tables::GameTables);
         check.lines.extend(describe(&json, &dry));
         check.dry.total += dry.total;
         check.dry.passed += dry.passed;

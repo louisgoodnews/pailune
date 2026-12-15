@@ -15,6 +15,7 @@ mod config;
 mod db;
 mod doctor;
 mod fomod;
+mod formats;
 // Wired into Apply once the JMM/DMM analysis settles the game-side details.
 #[allow(dead_code)]
 mod inplace;

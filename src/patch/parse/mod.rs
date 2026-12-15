@@ -1,11 +1,13 @@
 //! Reading byte-patch JSON, tolerating the dialects of the community tools.
 
 mod change;
+mod format3;
 mod value;
 
+pub use crate::formats::hex::hex_bytes;
 use change::change;
 use change::text;
-pub use value::hex_bytes;
+pub use format3::is_format3;
 use value::invalid;
 pub use value::offset;
 
@@ -19,12 +21,12 @@ pub fn parse(text_in: &str) -> Result<JsonMod> {
     let root: Value = serde_json::from_str(text_in.trim_start_matches('\u{feff}'))?;
     let format = root.get("format").and_then(Value::as_u64);
     let _ = format;
-    if crate::tables::format3::is_format3(&root) {
+    if format3::is_format3(&root) {
         let info = root.get("modinfo").unwrap_or(&root);
         return Ok(JsonMod {
             title: text(info, &["title", "name"]).unwrap_or_default(),
             allow_partial: true,
-            patches: crate::tables::format3::parse(&root)?
+            patches: format3::parse(&root)?
                 .into_iter()
                 .map(|t| FilePatch {
                     game_file: t.target,

@@ -14,9 +14,7 @@ mod resolve;
 mod target;
 #[cfg(test)]
 pub(crate) mod tests;
-mod types;
 mod wildcard;
 
-pub use super::format3_read::{is_format3, parse};
+pub use crate::formats::intent::{FieldPatch, Intent};
 pub use resolve::{resolve, with_fields};
-pub use types::{FieldPatch, Intent};

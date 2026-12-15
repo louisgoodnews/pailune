@@ -1,6 +1,6 @@
 //! Decodes field bytes into a JSON value, by the field's meaning, shape and size.
 
-use crate::patch::document::hex;
+use crate::formats::hex::hex;
 use crate::tables::Field;
 use serde_json::Value;
 
@@ -93,7 +93,7 @@ pub fn decode(field: &Field, bytes: &[u8]) -> std::result::Result<Value, String>
                 let arr: [u8; 8] = bytes.try_into().unwrap();
                 Ok(serde_json::json!(i64::from_le_bytes(arr)))
             }
-            _ => Ok(serde_json::json!(crate::patch::document::hex(bytes))),
+            _ => Ok(serde_json::json!(crate::formats::hex::hex(bytes))),
         },
         "ref" | "hash" => match size {
             1 => Ok(serde_json::json!(bytes[0])),
@@ -109,7 +109,7 @@ pub fn decode(field: &Field, bytes: &[u8]) -> std::result::Result<Value, String>
                 let arr: [u8; 8] = bytes.try_into().unwrap();
                 Ok(serde_json::json!(u64::from_le_bytes(arr)))
             }
-            _ => Ok(serde_json::json!(crate::patch::document::hex(bytes))),
+            _ => Ok(serde_json::json!(crate::formats::hex::hex(bytes))),
         },
         _ => text_or_hex(field, bytes),
     }

@@ -15,7 +15,7 @@ pub(super) fn raw_change(
     new_value: &str,
 ) -> Result<()> {
     let clean_hex: String = new_value.chars().filter(|c| !c.is_whitespace()).collect();
-    if crate::tables::format3::is_format3(doc) {
+    if crate::patch::parse::is_format3(doc) {
         return format3_replace(
             doc,
             game_file,

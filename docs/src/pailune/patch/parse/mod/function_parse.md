@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `pailune`
-- **Source:** `src/patch/parse/mod.rs:18`
+- **Source:** `src/patch/parse/mod.rs:20`
 - **Visibility:** `pub`
 
 ## Purpose

@@ -7,11 +7,6 @@ pub fn pretty(root: &Value) -> String {
     serde_json::to_string_pretty(root).unwrap_or_default() + "\n"
 }
 
-/// Bytes as lower-case hex without separators.
-pub fn hex(bytes: &[u8]) -> String {
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
-}
-
 /// A 1, 2, 4 or 8-byte string as a little-endian integer: signed when the
 /// top bit is set and the value is small enough to be meant as negative.
 pub fn number(bytes: &[u8]) -> Option<i128> {

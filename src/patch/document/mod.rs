@@ -6,7 +6,7 @@ mod format;
 mod set;
 mod slot;
 
-pub use format::hex;
+pub use crate::formats::hex::hex;
 pub use format::number;
 pub use format::number_bytes;
 pub use format::pretty;

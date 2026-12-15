@@ -94,7 +94,7 @@ pub fn encode(field: &Field, size: usize, new: &Value) -> std::result::Result<Ve
             Some(v) => int(v),
             None => bad("expects a whole number"),
         },
-        (_, Value::String(hex)) => match crate::patch::parse::hex_bytes(hex) {
+        (_, Value::String(hex)) => match crate::formats::hex::hex_bytes(hex) {
             Ok(bytes) if bytes.len() == size => Ok(bytes),
             _ => bad(&format!("expects {size} byte(s) as hex")),
         },

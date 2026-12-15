@@ -77,7 +77,11 @@ fn file_body(
 /// Runs the dry run against the installed game files, when the text parsed and the game is found.
 fn dry_run_for(checked: &Result<JsonMod, String>, game_dir: Option<&Path>) -> Option<ModDryRun> {
     match (checked, game_dir) {
-        (Ok(json), Some(dir)) => Some(crate::patch::dry_run::check_mod(dir, json)),
+        (Ok(json), Some(dir)) => Some(crate::patch::dry_run::check_mod(
+            dir,
+            json,
+            &crate::tables::GameTables,
+        )),
         _ => None,
     }
 }

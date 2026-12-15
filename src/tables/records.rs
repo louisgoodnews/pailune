@@ -2,7 +2,7 @@
 
 use super::spans::u32_at;
 use crate::error::{PailuneError, Result};
-use crate::patch::table::IndexForm;
+use crate::formats::table::IndexForm;
 
 /// A record of a table body: where it starts, its key, name and payload.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -20,7 +20,7 @@ pub struct Record {
 /// The installed form takes each name from the index, and its body record is
 /// `key | u32 ordinal | payload`. The legacy form reads the name from the body.
 pub fn records(header: &[u8], body: &[u8]) -> Result<Vec<Record>> {
-    let index = crate::patch::table::parse_index(header, body)
+    let index = crate::formats::table::parse_index(header, body)
         .ok_or_else(|| PailuneError::Invalid("unreadable table index".into()))?;
     let ks = index.key_size;
     let starts: Vec<usize> = index.offsets.iter().map(|o| *o as usize).collect();

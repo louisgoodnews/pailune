@@ -45,7 +45,13 @@ fn rebase_format2_offset_after_table_move() {
         fields: Vec::new(),
     };
 
-    let res = check_patch_data(&patch, Some(&header), &body, true);
+    let res = check_patch_data(
+        &patch,
+        Some(&header),
+        &body,
+        true,
+        &crate::tables::GameTables,
+    );
     assert_eq!(res.changes.len(), 1);
     assert!(matches!(res.changes[0], DryRunStatus::Failed(_)));
     // Should detect rebase suggestion at +4

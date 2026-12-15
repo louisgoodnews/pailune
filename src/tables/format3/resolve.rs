@@ -3,8 +3,8 @@
 
 use super::change::change;
 use super::matches::filter_by_matches;
-use super::types::Intent;
-use crate::patch::{Change, FilePatch};
+use crate::formats::change::{Change, FilePatch};
+use crate::formats::intent::Intent;
 use crate::tables::{records, verify};
 use std::collections::HashMap;
 

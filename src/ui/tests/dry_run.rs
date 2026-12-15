@@ -49,7 +49,13 @@ fn dry_run_verifies_intents_and_detects_errors() {
         }],
     };
 
-    let res = check_patch_data(&valid_patch, Some(&header), &body, true);
+    let res = check_patch_data(
+        &valid_patch,
+        Some(&header),
+        &body,
+        true,
+        &crate::tables::GameTables,
+    );
     assert_eq!(res.intents.len(), 1);
     assert_eq!(res.intents[0], DryRunStatus::Verified);
 
@@ -68,7 +74,13 @@ fn dry_run_verifies_intents_and_detects_errors() {
         }],
     };
 
-    let res_err = check_patch_data(&invalid_patch, Some(&header), &body, true);
+    let res_err = check_patch_data(
+        &invalid_patch,
+        Some(&header),
+        &body,
+        true,
+        &crate::tables::GameTables,
+    );
     assert_eq!(res_err.intents.len(), 1);
     assert!(matches!(res_err.intents[0], DryRunStatus::Failed(_)));
 }

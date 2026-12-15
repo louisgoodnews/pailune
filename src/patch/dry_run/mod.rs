@@ -23,6 +23,7 @@ pub use types::PatchDryRun;
 pub use types::RebaseSuggestion;
 
 use super::JsonMod;
+use crate::formats::source::TableSource;
 use std::path::Path;
 
 /// Counts the verified and the failed statuses; skipped ones count as neither.
@@ -34,8 +35,9 @@ fn tally<'a>(statuses: impl Iterator<Item = &'a DryRunStatus>) -> (usize, usize)
     })
 }
 
-/// Verifies a JSON mod against the game installation on disk.
-pub fn check_mod(game_dir: &Path, json_mod: &JsonMod) -> ModDryRun {
+/// Verifies a JSON mod against the game installation on disk. `tables` supplies
+/// the game's data tables (see [`TableSource`]).
+pub fn check_mod(game_dir: &Path, json_mod: &JsonMod, tables: &dyn TableSource) -> ModDryRun {
     let mut patches = Vec::with_capacity(json_mod.patches.len());
     let mut total = 0;
     let mut passed = 0;
@@ -54,30 +56,29 @@ pub fn check_mod(game_dir: &Path, json_mod: &JsonMod) -> ModDryRun {
             .unwrap_or("");
 
         // Check if table in archive group 0008
-        let patch_res =
-            if let Ok((header, body)) = crate::tables::browser::read_table_raw(game_dir, stem) {
-                check_patch_data(patch, Some(&header), &body, true)
-            } else if let Ok(data) = std::fs::read(game_dir.join(&patch.game_file)) {
-                check_patch_data(patch, None, &data, false)
-            } else {
-                PatchDryRun {
-                    file_name: patch.game_file.clone(),
-                    file_found: false,
-                    changes: vec![
-                        DryRunStatus::Skipped(
-                            "Game file not found in archives or game folder".into()
-                        );
-                        patch.changes.len()
-                    ],
-                    intents: vec![
-                        DryRunStatus::Skipped(
-                            "Game file not found in archives or game folder".into()
-                        );
-                        patch.fields.len()
-                    ],
-                    rebases: std::collections::HashMap::new(),
-                }
-            };
+        let patch_res = if let Ok((header, body)) = tables.read_table_raw(game_dir, stem) {
+            check_patch_data(patch, Some(&header), &body, true, tables)
+        } else if let Ok(data) = std::fs::read(game_dir.join(&patch.game_file)) {
+            check_patch_data(patch, None, &data, false, tables)
+        } else {
+            PatchDryRun {
+                file_name: patch.game_file.clone(),
+                file_found: false,
+                changes: vec![
+                    DryRunStatus::Skipped(
+                        "Game file not found in archives or game folder".into()
+                    );
+                    patch.changes.len()
+                ],
+                intents: vec![
+                    DryRunStatus::Skipped(
+                        "Game file not found in archives or game folder".into()
+                    );
+                    patch.fields.len()
+                ],
+                rebases: std::collections::HashMap::new(),
+            }
+        };
 
         let (ok, bad) = tally(patch_res.changes.iter().chain(&patch_res.intents));
         passed += ok;

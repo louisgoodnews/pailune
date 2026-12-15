@@ -33,7 +33,13 @@ fn test_format2_dry_run_success_and_mismatch() {
         fields: Vec::new(),
     };
 
-    let res = check_patch_data(&patch, None, &original_data, false);
+    let res = check_patch_data(
+        &patch,
+        None,
+        &original_data,
+        false,
+        &crate::tables::GameTables,
+    );
     assert_eq!(res.changes.len(), 2);
     assert_eq!(res.changes[0], DryRunStatus::Verified);
     assert!(matches!(res.changes[1], DryRunStatus::Failed(_)));
@@ -67,7 +73,13 @@ fn test_format2_dry_run_detects_overlap() {
         fields: Vec::new(),
     };
 
-    let res = check_patch_data(&patch, None, &original_data, false);
+    let res = check_patch_data(
+        &patch,
+        None,
+        &original_data,
+        false,
+        &crate::tables::GameTables,
+    );
     assert_eq!(res.changes.len(), 2);
     assert_eq!(res.changes[0], DryRunStatus::Verified);
     assert_eq!(

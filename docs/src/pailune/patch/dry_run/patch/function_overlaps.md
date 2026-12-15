@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `pailune`
-- **Source:** `src/patch/dry_run/patch.rs:67`
+- **Source:** `src/patch/dry_run/patch.rs:68`
 - **Visibility:** `pub(super)`
 
 ## Purpose

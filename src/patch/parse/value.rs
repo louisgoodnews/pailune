@@ -8,23 +8,6 @@ pub(super) fn invalid(what: String) -> PailuneError {
     PailuneError::Invalid(what)
 }
 
-/// Hex bytes, tolerating spaces and a `0x` prefix.
-pub fn hex_bytes(text: &str) -> Result<Vec<u8>> {
-    let clean: String = text
-        .trim()
-        .trim_start_matches("0x")
-        .chars()
-        .filter(|c| !c.is_whitespace())
-        .collect();
-    if !clean.len().is_multiple_of(2) || !clean.chars().all(|c| c.is_ascii_hexdigit()) {
-        return Err(invalid(format!("not a hex byte string: {text:?}")));
-    }
-    Ok((0..clean.len())
-        .step_by(2)
-        .map(|i| u8::from_str_radix(&clean[i..i + 2], 16).unwrap_or(0))
-        .collect())
-}
-
 /// Offsets: integers, `0x…` hex, decimal strings, or bare hex with a–f.
 pub fn offset(value: &Value) -> Result<u64> {
     let bad = || invalid(format!("not an offset: {value}"));

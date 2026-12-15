@@ -1,14 +1,14 @@
 //! Verifies one patch's intents and changes against the bytes of a game file.
 
 use super::super::apply::Frame;
-use super::super::{Anchor, Change, Edit, FilePatch};
 use super::DryRunStatus;
 use super::PatchDryRun;
 use super::RebaseSuggestion;
 use super::check_insert;
 use super::check_replace;
-use crate::tables::format3;
-use crate::tables::format3::Intent;
+use crate::formats::change::{Anchor, Change, Edit, FilePatch};
+use crate::formats::intent::Intent;
+use crate::formats::source::TableSource;
 
 /// The bytes a patch is checked against, and what the check needs to know about them.
 pub(super) struct Target<'a> {
@@ -30,6 +30,7 @@ pub fn check_patch_data(
     header: Option<&[u8]>,
     data: &[u8],
     is_table: bool,
+    source: &dyn TableSource,
 ) -> PatchDryRun {
     let target = Target {
         data,
@@ -40,7 +41,7 @@ pub fn check_patch_data(
     let intents: Vec<DryRunStatus> = patch
         .fields
         .iter()
-        .map(|intent| check_intent(patch, header, intent, data, &mut claims.occupied))
+        .map(|intent| check_intent(patch, header, intent, data, &mut claims.occupied, source))
         .collect();
 
     let frame = Frame::of(data, patch, header);
@@ -75,11 +76,12 @@ fn check_intent(
     intent: &Intent,
     data: &[u8],
     occupied: &mut Vec<(usize, usize)>,
+    source: &dyn TableSource,
 ) -> DryRunStatus {
     let Some(header_bytes) = header else {
         return DryRunStatus::Failed("Format-3 intent requires a staticinfo data table".into());
     };
-    let (changes, errs) = format3::resolve(
+    let (changes, errs) = source.resolve(
         &patch.game_file,
         header_bytes,
         data,

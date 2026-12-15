@@ -15,6 +15,7 @@ Verifies one patch against the bytes of its game file, given in memory. Each for
 - `header`: the table header, or `None` for a file that is not a data table.
 - `data`: the file bytes.
 - `is_table`: whether the file is a data table.
+- `source`: the game's tables, used to resolve format-3 intents (see `TableSource`).
 
 ## Returns
 

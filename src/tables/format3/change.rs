@@ -2,8 +2,8 @@
 
 use super::names::{parse_segments, same_name};
 use super::target::resolve_target_spans;
-use super::types::Intent;
-use crate::patch::{Anchor, Change, Edit};
+use crate::formats::change::{Anchor, Change, Edit};
+use crate::formats::intent::Intent;
 use crate::tables::{Record, Table, spans};
 use serde_json::Value;
 
@@ -27,8 +27,8 @@ pub(crate) fn change(
     };
     if let (Some(old), Value::String(new)) = (&i.old, &i.new) {
         let (old, new) = (
-            crate::patch::parse::hex_bytes(old).map_err(|e| e.to_string())?,
-            crate::patch::parse::hex_bytes(new).map_err(|e| e.to_string())?,
+            crate::formats::hex::hex_bytes(old).map_err(|e| e.to_string())?,
+            crate::formats::hex::hex_bytes(new).map_err(|e| e.to_string())?,
         );
         let hits: Vec<usize> = payload
             .windows(old.len().max(1))

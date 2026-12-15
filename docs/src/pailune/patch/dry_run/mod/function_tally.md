@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `pailune`
-- **Source:** `src/patch/dry_run/mod.rs:29`
+- **Source:** `src/patch/dry_run/mod.rs:30`
 - **Visibility:** private
 
 ## Purpose

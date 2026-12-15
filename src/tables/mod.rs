@@ -10,8 +10,8 @@
 
 pub mod browser;
 pub mod format3;
-mod format3_read;
 pub(crate) mod layout_report;
+mod source;
 pub mod value;
 
 mod records;
@@ -21,6 +21,8 @@ mod spans;
 #[cfg(test)]
 pub(crate) mod tests;
 mod verify;
+
+pub use source::GameTables;
 
 pub use records::{Record, records};
 pub use registry::table;
