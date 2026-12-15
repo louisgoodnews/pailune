@@ -3048,6 +3048,7 @@ dependencies = [
  "hmac 0.12.1",
  "lz4_flex",
  "md-5",
+ "pailune-core",
  "rfd",
  "roxmltree",
  "rusqlite",
@@ -3067,6 +3068,10 @@ dependencies = [
  "windows-sys 0.61.2",
  "zip",
 ]
+
+[[package]]
+name = "pailune-core"
+version = "0.1.0"
 
 [[package]]
 name = "parking"

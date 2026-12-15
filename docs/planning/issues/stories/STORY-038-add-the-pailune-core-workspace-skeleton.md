@@ -26,9 +26,9 @@ Add a `[workspace]` to Cargo.toml with an empty `crates/core` member named `pail
 
 ## Acceptance criteria
 
-- [ ] `crates/core` builds as a workspace member with `#![forbid(unsafe_code)]`.
-- [ ] The bin still builds and the full test suite passes.
-- [ ] `scripts/check.sh` exits 0; the source checker reads the crate name `pailune-core`.
+- [x] `crates/core` builds as a workspace member with `#![forbid(unsafe_code)]`.
+- [x] The bin still builds and the full test suite passes.
+- [x] `scripts/check.sh` exits 0; the source checker reads the crate name `pailune-core`.
 
 ## Resolution
 
