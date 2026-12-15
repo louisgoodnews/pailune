@@ -5,7 +5,6 @@ mod fetch;
 mod types;
 mod verify;
 
-use counting::Counting;
 pub use fetch::fetch;
 pub use types::DownloadJob;
 pub use types::Fetched;

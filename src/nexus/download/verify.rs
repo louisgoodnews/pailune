@@ -5,7 +5,7 @@ use super::DownloadJob;
 use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use std::fs;
-use std::io::{self};
+use std::io::{self, Read};
 use std::path::Path;
 
 /// How a download's content was checked against Nexus.
@@ -17,26 +17,28 @@ pub enum Integrity {
     Unverified,
 }
 
-/// Feeds written bytes into an MD5 hasher.
-struct Md5Writer(md5::Md5);
-
-impl io::Write for Md5Writer {
-    fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
-        md5::Digest::update(&mut self.0, buf);
-        Ok(buf.len())
-    }
-    fn flush(&mut self) -> io::Result<()> {
-        Ok(())
+/// Reads the next chunk of `file` into `buf`, retrying a read that was interrupted.
+fn read_chunk(file: &mut fs::File, buf: &mut [u8]) -> io::Result<usize> {
+    match file.read(buf) {
+        Err(err) if err.kind() == io::ErrorKind::Interrupted => read_chunk(file, buf),
+        other => other,
     }
 }
 
 /// MD5 of a file as lowercase hex.
 fn md5_hex(path: &Path) -> Result<String> {
     use md5::Digest;
-    let mut writer = Md5Writer(md5::Md5::new());
-    io::copy(&mut fs::File::open(path).at(path)?, &mut writer).at(path)?;
-    Ok(writer
-        .0
+    let mut file = fs::File::open(path).at(path)?;
+    let mut hasher = md5::Md5::new();
+    let mut buf = [0u8; 8 * 1024];
+    loop {
+        let n = read_chunk(&mut file, &mut buf).at(path)?;
+        if n == 0 {
+            break;
+        }
+        hasher.update(&buf[..n]);
+    }
+    Ok(hasher
         .finalize()
         .iter()
         .map(|b| format!("{b:02x}"))

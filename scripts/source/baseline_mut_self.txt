@@ -3,9 +3,6 @@
 src/cli/engine/model.rs: method run takes &mut self
 src/mcp/mod.rs: method call takes &mut self
 src/mcp/mod.rs: method handle takes &mut self
-src/nexus/download/counting.rs: method read takes &mut self
-src/nexus/download/verify.rs: method flush takes &mut self
-src/nexus/download/verify.rs: method write takes &mut self
 src/paz/pathc/edit.rs: method upsert takes &mut self
 src/paz/reader.rs: method bytes takes &mut self
 src/paz/reader.rs: method u16 takes &mut self
