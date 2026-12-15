@@ -38,5 +38,32 @@ class MethodTests(unittest.TestCase):
         self.assertEqual(found, [("run", 3)])
 
 
+class TraitImplTests(unittest.TestCase):
+    def test_trait_impl_mut_self_is_not_reported(self):
+        self.assertEqual(names("impl eframe::App for X { fn ui(&mut self, u: u8) {} }"), [])
+
+    def test_generic_io_trait_impl_mut_self_is_not_reported(self):
+        self.assertEqual(names("impl<W: Write> io::Write for Sink<W> { fn write(&mut self, b: &[u8]) {} }"), [])
+
+    def test_inherent_impl_mut_self_is_reported(self):
+        self.assertEqual(names("impl<T> S<T> { fn run(&mut self) {} }"), ["run"])
+
+    def test_renamed_receiver_is_not_matched(self):
+        # The token match is strict: only `self` counts, so `this: &mut Self` is outside the check.
+        self.assertEqual(names("impl S { fn run(this: &mut Self) {} }"), [])
+        self.assertEqual(names("impl T for S { fn run(this: &mut Self) {} }"), [])
+
+    def test_inherent_method_after_trait_impl_is_reported(self):
+        text = "impl T for S { fn ui(&mut self) {} }\nimpl S { fn run(&mut self) {} }"
+        self.assertEqual(names(text), ["run"])
+
+    def test_method_of_inherent_impl_nested_in_trait_impl_is_reported(self):
+        text = "impl T for S { fn ui(&mut self) { impl R { fn run(&mut self) {} } } }"
+        self.assertEqual(names(text), ["run"])
+
+    def test_for_in_where_clause_does_not_make_inherent_impl_a_trait_impl(self):
+        self.assertEqual(names("impl<F> S<F> where F: for<'a> Fn(&'a u8) { fn run(&mut self) {} }"), ["run"])
+
+
 if __name__ == "__main__":
     unittest.main()

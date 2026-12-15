@@ -45,7 +45,7 @@ Where a Rust rule and a core principle disagree, the principle wins.
 
 - Use traits for behaviour that varies, such as an I/O sink or a clock. Keep them small, with one purpose. *(review)*
 - Prefer generic functions with trait bounds over trait objects. Use `dyn Trait` only where the set of types is open at runtime. *(review)*
-- Trait implementations MUST NOT carry or mutate state. See principle 4. *(review)*
+- Trait implementations MUST NOT carry or mutate state. Exception: a `&mut self` method whose signature the trait fixes (`eframe::App`, `io::Read`, `io::Write`) is exempt, because the trait decides the signature. See principle 4. *(review)*
 
 ## Modules and tests
 

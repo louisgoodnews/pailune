@@ -5,6 +5,10 @@ A method whose first parameter is `&mut self` MUST NOT exist outside tests (prin
 that changes a struct is a free function that takes the data and returns the new data. Files in a
 directory named `tests` are skipped. The check reads the token stream from rust_tokens.py.
 
+Exemption: a `&mut self` method inside `impl <Trait> for <Type>` is not reported, because the trait
+fixes its signature (eframe::App, io::Write, io::Read). Inherent `impl <Type>` blocks stay strict,
+and the receiver must be spelled `self`.
+
 Known problems are listed in scripts/source/baseline_mut_self.txt; see known_problems.py.
 Standard library only.
 """
@@ -45,16 +49,58 @@ def takes_mut_self(tokens: list, j: int) -> bool:
     return value_at(tokens, j) == "mut" and value_at(tokens, j + 1) == "self"
 
 
+ITEM_STARTS = ("", "}", ";", "{", "]", "unsafe", "default")
+
+
+def impl_blocks(tokens: list) -> list:
+    """(open, close, is_trait) for each item-level `impl` block: the token indexes of its braces and
+    whether its header has `for` outside generics, which makes it `impl <Trait> for <Type>`."""
+    blocks = []
+    for i, (kind, value, _) in enumerate(tokens):
+        if kind != "ident" or value != "impl" or (i > 0 and tokens[i - 1][1] not in ITEM_STARTS):
+            continue
+        j, depth, is_trait, in_where = i + 1, 0, False, False
+        if value_at(tokens, j) == "<":
+            j = skip_generics(tokens, j)
+        while j < len(tokens) and tokens[j][1] not in ("{", ";"):
+            v = tokens[j][1]
+            if v == "where":
+                in_where = True
+            elif v in ("<", "(", "["):
+                depth += 1
+            elif v in (">", ")", "]"):
+                depth -= 1
+            elif v == "for" and depth == 0 and not in_where:
+                is_trait = True
+            j += 1
+        if value_at(tokens, j) != "{":
+            continue
+        level, close = 0, j
+        while close < len(tokens):
+            level += (tokens[close][1] == "{") - (tokens[close][1] == "}")
+            if level == 0:
+                break
+            close += 1
+        blocks.append((j, close, is_trait))
+    return blocks
+
+
+def in_trait_impl(blocks: list, i: int) -> bool:
+    """True when the innermost impl block that contains token `i` is a trait impl."""
+    inside = [b for b in blocks if b[0] < i < b[1]]
+    return bool(inside) and max(inside, key=lambda b: b[0])[2]
+
+
 def method_names(tokens: list) -> list:
-    """(name, line) for each `fn` whose first parameter is `&mut self`."""
-    found = []
+    """(name, line) for each `fn` whose first parameter is `&mut self`, except methods of trait impls."""
+    found, blocks = [], impl_blocks(tokens)
     for i, (kind, value, line) in enumerate(tokens):
         if kind != "ident" or value != "fn" or i + 1 >= len(tokens) or tokens[i + 1][0] != "ident":
             continue
         j = i + 2
         if value_at(tokens, j) == "<":
             j = skip_generics(tokens, j)
-        if value_at(tokens, j) == "(" and takes_mut_self(tokens, j + 1):
+        if value_at(tokens, j) == "(" and takes_mut_self(tokens, j + 1) and not in_trait_impl(blocks, i):
             found.append((tokens[i + 1][1], line))
     return found
 

@@ -25,7 +25,7 @@ test you can apply during review.
 
 - Structs are data containers. They hold fields and nothing else.
 - An `impl` block MAY contain constructors (`new`, `from_*`) and standard trait implementations (`Default`, `From`, `Display`). *(review)*
-- An `impl` block MUST NOT contain methods that hold, mutate or hide state, such as `&mut self` methods. *(review)*
+- An `impl` block MUST NOT contain methods that hold, mutate or hide state, such as `&mut self` methods. Exception: a trait impl (`impl Trait for Type`) whose signature the trait fixes, such as `eframe::App` or `io::Read`/`io::Write`, is exempt, because the trait, not the code, decides the signature. *(review)*
 - Behaviour that operates on a struct is a free function that takes it as an argument.
 - Traits MUST NOT be used as stateful object hierarchies or trait objects that carry state. *(review)*
 
