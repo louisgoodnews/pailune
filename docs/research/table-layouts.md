@@ -191,8 +191,9 @@ it decodes every record exactly, with no byte left over) or removed and recorded
   installed index: count width 2, key size 4, names stored in the index, and each body record is
   `key | u32 ordinal | payload`. Payloads are variable, 104 to 282 bytes. Only 103 of 15 421
   payloads fit the 2.3.2 model (14 + 64n bytes), so the model fits none of the records. No
-  consistent list count and entry size was found. Its fixture test is `#[ignore]`d
-  (`src/tables/tests/dropset.rs`) until the table is re-derived.
+  consistent list count and entry size was found. Its test
+  (`src/tables/tests/dropset.rs`) checks the refusal: no layout exists, and a format-3 edit is
+  refused with "no verified layout". It runs on in-memory fixtures, so it is not ignored.
 * `levelgimmicksceneobjectinfo` (251 records): the 2.3.2 `_levelName` string is not at byte 1
   (249 of 251 records fail there). The 28-field layout nests classes (`fixed:32` and list-of-struct
   entries) whose installed shapes are not resolved.
