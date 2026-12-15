@@ -38,6 +38,8 @@ pub enum Confirm {
     UninstallCollection(String),
     RestoreBackup(PathBuf),
     RestoreSaves(PathBuf),
+    /// Roll the game back to this in-place version (its files and archive links).
+    RollBackInplace(u32),
     /// Write the values typed into the save viewer (`n` changes).
     EditSave(usize),
     /// Replace the Creator graph with the project in this folder, discarding unsaved changes.

@@ -13,6 +13,7 @@ mod base;
 mod build;
 mod pack;
 mod plan;
+mod rollback;
 
 pub use base::ensure_base_backup;
 pub use base::revert;
@@ -21,3 +22,4 @@ use pack::group_candidates;
 use pack::pack_entries;
 use pack::verify_redirects;
 pub use plan::InPlacePlan;
+pub use rollback::rollback;

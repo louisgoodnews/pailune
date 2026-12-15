@@ -14,7 +14,7 @@ pub mod classify;
 pub mod store;
 
 #[allow(unused_imports)]
-pub use build::{InPlacePlan, build, ensure_base_backup, revert};
+pub use build::{InPlacePlan, build, ensure_base_backup, revert, rollback};
 pub use classify::is_inplace_candidate;
 pub use store::Store;
 

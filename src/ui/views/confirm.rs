@@ -13,6 +13,7 @@ fn describe(confirm: &Confirm) -> (String, String, Action, &'static str) {
         Confirm::DeleteMod(_) | Confirm::DeleteProfile(_) => "Delete",
         Confirm::UninstallCollection(_) => "Uninstall",
         Confirm::RestoreBackup(_) | Confirm::RestoreSaves(_) => "Restore",
+        Confirm::RollBackInplace(_) => "Roll back",
         Confirm::EditSave(_) => "Write to save",
         Confirm::OpenProject(_) => "Open",
         Confirm::ApplyCreator(_) => "Apply & Deploy",
@@ -64,6 +65,14 @@ fn details(confirm: &Confirm) -> (String, String, Action) {
              cloud conflict, keep the local files."
                 .into(),
             Action::Backup(crate::ui::BackupAction::RestoreSaves(path.clone())),
+        ),
+        Confirm::RollBackInplace(number) => (
+            format!("Roll back to in-place version {number}?"),
+            "The game's index files go back to that version and its archives are linked again. \
+             Mods must be unlinked first. The base backup and the version history are kept, so \
+             you can roll forward again or return to vanilla with Unlink all."
+                .into(),
+            Action::Deploy(crate::ui::DeployAction::RollBackInplace(*number)),
         ),
         Confirm::EditSave(count) => (
             format!("Write {count} change(s) to this save?"),

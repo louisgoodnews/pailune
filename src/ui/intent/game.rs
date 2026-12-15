@@ -10,6 +10,8 @@ pub enum DeployAction {
     CleanSlate,
     RestoreOverlays,
     RefreshBackup,
+    /// Roll back to this in-place version (after confirmation).
+    RollBackInplace(u32),
     Launch,
     /// Ask Steam to verify the game files (after a game update).
     VerifyGame,
