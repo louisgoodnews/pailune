@@ -26,9 +26,9 @@ Move `src/error.rs` into `crates/core`, re-export it from the bin's main.rs so `
 
 ## Acceptance criteria
 
-- [ ] `error` lives in `pailune-core` and the bin re-exports it.
-- [ ] Its docs page and baseline keys point at `docs/src/pailune_core/`.
-- [ ] `scripts/check.sh` exits 0.
+- [x] `error` lives in `pailune-core` and the bin re-exports it.
+- [x] Its docs page and baseline keys point at `docs/src/pailune_core/`.
+- [x] `scripts/check.sh` exits 0.
 
 ## Resolution
 

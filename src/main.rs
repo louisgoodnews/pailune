@@ -14,7 +14,6 @@ mod cli;
 mod config;
 mod db;
 mod doctor;
-mod error;
 mod fomod;
 // Wired into Apply once the JMM/DMM analysis settles the game-side details.
 #[allow(dead_code)]
@@ -40,6 +39,8 @@ mod symlink;
 mod tables;
 mod ui;
 pub mod visual;
+
+pub use pailune_core::error;
 
 /// Runs a command-line command, hands `nxm://` links to a running
 /// instance, or starts the GUI.

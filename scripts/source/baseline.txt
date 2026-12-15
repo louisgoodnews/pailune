@@ -116,9 +116,6 @@ src/db/profiles.rs: missing docs/src/pailune/db/profiles/function_save.md
 src/db/profiles.rs: missing docs/src/pailune/db/profiles/function_set_active.md
 src/db/schema.rs: missing docs/src/pailune/db/schema/const_MIGRATIONS.md
 src/db/schema.rs: missing docs/src/pailune/db/schema/function_migrate.md
-src/error.rs: missing docs/src/pailune/error/enum_PailuneError.md
-src/error.rs: missing docs/src/pailune/error/trait_IoContext.md
-src/error.rs: missing docs/src/pailune/error/type_Result.md
 src/fomod/load.rs: missing docs/src/pailune/fomod/load/function_config_path.md
 src/fomod/load.rs: missing docs/src/pailune/fomod/load/function_decode_text.md
 src/fomod/load.rs: missing docs/src/pailune/fomod/load/function_load.md
