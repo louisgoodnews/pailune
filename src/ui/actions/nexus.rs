@@ -1,11 +1,14 @@
 //! Nexus page actions; network work runs as background jobs.
 
+mod download;
+mod incoming;
+mod links;
+
 use crate::db;
-use crate::error::{PailuneError, Result};
+use crate::error::Result;
 use crate::jobs::JobKind;
-use crate::nexus::download::DownloadJob;
 use crate::nexus::{handler, key, nxm};
-use crate::ui::{Incoming, Level, NexusAction, PailuneApp, StatusLine};
+use crate::ui::{Level, NexusAction, PailuneApp, StatusLine};
 
 /// Key/value entry remembering the `nxm://` handler Pailune replaced.
 const PREVIOUS_HANDLER: &str = "previous_nxm_handler";
@@ -89,138 +92,5 @@ impl PailuneApp {
                 Ok(Some(StatusLine::new(Level::Success, text)))
             }
         }
-    }
-
-    /// Starts a direct (Premium) download of a file of the browsed mod.
-    fn download(&mut self, file_id: u64) -> Result<StatusLine> {
-        let (mod_info, _) = self
-            .nexus
-            .browsing
-            .clone()
-            .ok_or_else(|| PailuneError::Invalid("no mod selected".into()))?;
-        if self.nexus.user.as_ref().is_some_and(|u| !u.is_premium) {
-            return Err(PailuneError::Invalid(
-                "direct downloads need Nexus Premium — use \"Mod Manager Download\" on the website"
-                    .into(),
-            ));
-        }
-        let replace = self.nexus.replace_target.clone().filter(|name| {
-            self.registry.mods.iter().any(|m| {
-                &m.name == name
-                    && m.nexus
-                        .as_ref()
-                        .is_some_and(|n| n.mod_id == mod_info.mod_id)
-            })
-        });
-        self.submit(JobKind::Download(DownloadJob {
-            mod_id: mod_info.mod_id,
-            file_id,
-            nxm: None,
-            replace,
-            collection: None,
-        }));
-        Ok(StatusLine::new(Level::Info, "Download started…"))
-    }
-
-    /// Holds an `nxm://` link for confirmation and looks up its names.
-    pub(super) fn handle_nxm(&mut self, url: &str) -> StatusLine {
-        let domain = &self.config.nexus.domain;
-        let collection = nxm::parse_collection(url);
-        let foreign = nxm::parse(url).is_ok_and(|link| &link.domain != domain)
-            || collection.as_ref().is_some_and(|c| &c.domain != domain);
-        if foreign {
-            return self.forward_nxm(url);
-        }
-        // A collection link only fetches the list; installing needs a click.
-        if let Some(link) = collection {
-            self.submit(JobKind::FetchCollection {
-                slug: link.slug,
-                revision: link.revision,
-            });
-            self.focus_requested = true;
-            return StatusLine::new(
-                Level::Info,
-                "Collection link from the browser — review it in the dialog",
-            );
-        }
-        let checked = nxm::parse(url)
-            .and_then(|link| nxm::validate(&link, &self.config.nexus.domain).map(|()| link));
-        match checked {
-            // The user already chose this file by installing its collection.
-            Ok(link) if self.pending_member(&link).is_some() => {
-                let slug = self.pending_member(&link);
-                let job = DownloadJob {
-                    mod_id: link.mod_id,
-                    file_id: link.file_id,
-                    nxm: Some(link),
-                    replace: None,
-                    collection: slug,
-                };
-                self.submit(JobKind::Download(job));
-                StatusLine::new(Level::Info, "Downloading a collection member…")
-            }
-            Ok(link) => {
-                self.submit(JobKind::DescribeFile {
-                    mod_id: link.mod_id,
-                    file_id: link.file_id,
-                });
-                self.nexus.incoming.push(Incoming {
-                    link,
-                    summary: None,
-                });
-                self.focus_requested = true;
-                StatusLine::new(
-                    Level::Info,
-                    "Download request from the browser — confirm it in the dialog",
-                )
-            }
-            Err(err) => StatusLine::new(Level::Error, err.to_string()),
-        }
-    }
-
-    /// Hands a link for another game to the handler Pailune replaced.
-    fn forward_nxm(&self, url: &str) -> StatusLine {
-        let previous = db::get_value(&self.conn, PREVIOUS_HANDLER).ok().flatten();
-        match previous.map(|p| handler::forward(&p, url).map(|()| p)) {
-            Some(Ok(p)) => StatusLine::new(
-                Level::Info,
-                format!("Passed a link for another game to {p}"),
-            ),
-            Some(Err(err)) => StatusLine::new(Level::Error, err.to_string()),
-            None => StatusLine::new(
-                Level::Warning,
-                "Ignored an nxm link for another game (no other handler known)",
-            ),
-        }
-    }
-
-    /// Starts or drops a confirmed incoming download.
-    fn resolve_incoming(&mut self, index: usize, accept: bool) -> Result<Option<StatusLine>> {
-        if index >= self.nexus.incoming.len() {
-            return Ok(None);
-        }
-        let incoming = self.nexus.incoming.remove(index);
-        if !accept {
-            return Ok(Some(StatusLine::new(
-                Level::Info,
-                "Download request ignored",
-            )));
-        }
-        let link = incoming.link;
-        // "Update…" on a free account: the next file of that mod replaces it.
-        let replace = self.nexus.replace_target.clone().filter(|name| {
-            self.registry.mods.iter().any(|m| {
-                &m.name == name && m.nexus.as_ref().is_some_and(|n| n.mod_id == link.mod_id)
-            })
-        });
-        let job = DownloadJob {
-            mod_id: link.mod_id,
-            file_id: link.file_id,
-            nxm: Some(link),
-            replace,
-            collection: None,
-        };
-        self.submit(JobKind::Download(job));
-        Ok(Some(StatusLine::new(Level::Info, "Download started…")))
     }
 }
