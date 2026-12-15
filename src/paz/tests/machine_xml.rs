@@ -23,9 +23,8 @@ pub fn encrypted_xml(game: &Path, groups: &[String]) -> (String, String, Vec<u8>
                         && r.orig_size < 200_000
                 })
                 .find_map(|(p, r)| {
-                    let vpath = format!("{}.xml", p.rsplit_once(".#")?.0);
-                    let data = extract::extract(&dir, &vpath, r).ok()?;
-                    is_xml(&data).then_some((group.clone(), vpath, data))
+                    let data = extract::extract(&dir, p, r).ok()?;
+                    is_xml(&data).then_some((group.clone(), p.clone(), data))
                 })
         })
         .expect("an encrypted xml exists")
