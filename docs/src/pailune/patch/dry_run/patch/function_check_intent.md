@@ -1,0 +1,16 @@
+# `check_intent`
+
+- **Kind:** function
+- **Crate:** `pailune`
+- **Source:** `src/patch/dry_run/patch.rs:72`
+- **Visibility:** private
+
+## Purpose
+
+Verifies one format-3 field intent, and claims the spans its changes occupy.
+
+## Signature
+
+```rust
+fn check_intent(patch: &FilePatch, header: Option<&[u8]>, intent: &Intent, data: &[u8], occupied: &mut Vec<(usize, usize)>) -> DryRunStatus
+```

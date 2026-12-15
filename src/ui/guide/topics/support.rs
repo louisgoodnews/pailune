@@ -2,6 +2,7 @@
 
 use super::Topic;
 
+/// Guide topics on sharing, backups, saves, updates and troubleshooting.
 pub(super) const SUPPORT: &[Topic] = &[
     Topic {
         title: "Share or move my whole setup",

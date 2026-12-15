@@ -2,6 +2,7 @@
 
 use super::Topic;
 
+/// Guide topics for everyday mod and profile tasks.
 pub(super) const TASKS: &[Topic] = &[
     Topic {
         title: "Install a mod from a file",
