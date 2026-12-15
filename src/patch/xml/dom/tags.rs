@@ -51,12 +51,15 @@ pub(super) fn attributes(inner: &str, offset: usize) -> Vec<Attr> {
         while i < bytes.len() && bytes[i].is_ascii_whitespace() {
             i += 1;
         }
+        let skip = if name.is_empty() {
+            inner[i..].chars().next().map_or(1, char::len_utf8)
+        } else {
+            0
+        };
         if name.is_empty() || i >= bytes.len() || bytes[i] != b'=' {
             // A name without value: the next attribute starts here. Nothing
             // consumed: skip one whole character (never split a UTF-8 one).
-            if name.is_empty() {
-                i += inner[i..].chars().next().map_or(1, char::len_utf8);
-            }
+            i += skip;
             continue;
         }
         i += 1;

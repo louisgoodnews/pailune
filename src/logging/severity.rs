@@ -9,6 +9,11 @@ pub enum Severity {
 }
 
 impl Severity {
+    /// Severity of a JSON patch note: informational when the patch applied, a warning otherwise.
+    pub fn of_patch(ok: bool) -> Self {
+        if ok { Self::Info } else { Self::Warn }
+    }
+
     /// Name stored in the database.
     pub fn as_str(self) -> &'static str {
         match self {

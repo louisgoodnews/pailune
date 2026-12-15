@@ -14,6 +14,37 @@ pub(super) struct TargetSpan<'a> {
     pub(super) label: String,
 }
 
+/// The target inside the subfield named by the segment. The subfields are walked in order from
+/// `start`; the first one with the segment's name is resolved with the rest of the path.
+fn named_subfield<'a>(
+    field: &'a Field,
+    seg: &Segment,
+    segments: &[Segment],
+    payload: &[u8],
+    start: usize,
+    label: &str,
+) -> std::result::Result<Vec<TargetSpan<'a>>, String> {
+    let mut pos = start;
+    for sub in &field.subfields {
+        let sub_end = crate::tables::skip_field(sub, payload, pos)
+            .ok_or_else(|| format!("{}: failed to skip subfield in struct", sub.name))?;
+        if same_name(&sub.name, &seg.field_name) {
+            return resolve_target_spans(
+                sub,
+                (pos, sub_end),
+                payload,
+                &segments[1..],
+                &format!("{label}.{}", sub.name),
+            );
+        }
+        pos = sub_end;
+    }
+    Err(format!(
+        "{}: subfield not found in {}",
+        seg.field_name, field.name
+    ))
+}
+
 /// Finds the byte spans that a field path selects inside one field's span.
 pub(super) fn resolve_target_spans<'a>(
     field: &'a Field,
@@ -42,26 +73,7 @@ pub(super) fn resolve_target_spans<'a>(
                     label: format!("{label}.{}", field.name),
                 }]);
             }
-            // Navigate down into subfields
-            let mut pos = span.0;
-            for sub in &field.subfields {
-                let sub_end = crate::tables::skip_field(sub, payload, pos)
-                    .ok_or_else(|| format!("{}: failed to skip subfield in struct", sub.name))?;
-                if same_name(&sub.name, &seg.field_name) {
-                    return resolve_target_spans(
-                        sub,
-                        (pos, sub_end),
-                        payload,
-                        &segments[1..],
-                        &format!("{label}.{}", sub.name),
-                    );
-                }
-                pos = sub_end;
-            }
-            Err(format!(
-                "{}: subfield not found in {}",
-                seg.field_name, field.name
-            ))
+            named_subfield(field, seg, segments, payload, span.0, label)
         }
         Selector::Wildcard => wildcard_targets(field, span, payload, segments, label),
         Selector::Index(wanted_idx) => {

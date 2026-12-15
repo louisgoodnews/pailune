@@ -38,11 +38,11 @@ pub fn alternatives(mod_root: &Path) -> Vec<(String, String)> {
         }
     }
     for a in 0..files.len() {
-        for b in a + 1..files.len() {
-            if !files[a].1.places.is_disjoint(&files[b].1.places) {
-                let (ra, rb) = (root(&mut group, a), root(&mut group, b));
-                group[ra] = rb;
-            }
+        let overlapping =
+            (a + 1..files.len()).filter(|&b| !files[a].1.places.is_disjoint(&files[b].1.places));
+        for b in overlapping {
+            let (ra, rb) = (root(&mut group, a), root(&mut group, b));
+            group[ra] = rb;
         }
     }
     let mut sets: BTreeMap<usize, Vec<usize>> = BTreeMap::new();

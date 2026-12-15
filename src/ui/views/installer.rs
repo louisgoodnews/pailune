@@ -101,14 +101,14 @@ pub fn show(ui: &mut egui::Ui, entry: &ModEntry, details: &ModDetails) -> Vec<Ac
         ui.label(RichText::new("Using the installer's recommended choices.").color(muted()));
     }
     let mut next = None;
-    state.visible.iter().for_each(|&s| {
+    for &s in &state.visible {
         ui.label(RichText::new(&config.steps[s].name).strong());
-        (0..config.steps[s].groups.len()).for_each(|g| {
-            if let Some(picks) = group_ui(ui, config, &state.picks, &state.flags, (s, g)) {
-                next = Some(selection_of(config, &picks));
-            }
+        next = (0..config.steps[s].groups.len()).fold(next, |next, g| {
+            group_ui(ui, config, &state.picks, &state.flags, (s, g))
+                .map(|picks| selection_of(config, &picks))
+                .or(next)
         });
-    });
+    }
     if stored.is_some() && ui.small_button("Back to the installer's choices").clicked() {
         next = Some(default_selection(config));
     }

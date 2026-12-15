@@ -13,25 +13,14 @@ pub(super) fn find_list_in_object(
     obj: &body::walk::Object,
     list_at: usize,
 ) -> Option<&body::walk::Value> {
-    for (_, val) in &obj.fields {
-        match val {
-            val @ body::walk::Value::List { at, .. } if *at == list_at => return Some(val),
-            body::walk::Value::Object(child) => {
-                if let Some(found) = find_list_in_object(child, list_at) {
-                    return Some(found);
-                }
-            }
-            body::walk::Value::List { items, .. } => {
-                for item in items {
-                    if let Some(found) = find_list_in_object(item, list_at) {
-                        return Some(found);
-                    }
-                }
-            }
-            _ => {}
-        }
-    }
-    None
+    obj.fields.iter().find_map(|(_, val)| match val {
+        val @ body::walk::Value::List { at, .. } if *at == list_at => Some(val),
+        body::walk::Value::Object(child) => find_list_in_object(child, list_at),
+        body::walk::Value::List { items, .. } => items
+            .iter()
+            .find_map(|item| find_list_in_object(item, list_at)),
+        _ => None,
+    })
 }
 
 /// Generates the edits to delete item `item_index` from the list at `list_at`.

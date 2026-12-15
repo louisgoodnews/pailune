@@ -76,31 +76,37 @@ pub fn ensure_base_backup(
         }
     }
 
-    let mut archives = Vec::new();
-    for group in &vanilla.papgt.groups {
-        let group_dir = game_dir.join(&group.name);
-        if let Ok(entries) = fs::read_dir(&group_dir) {
-            for entry in entries.flatten() {
-                let path = entry.path();
-                if path.extension().is_some_and(|e| e == "paz") {
-                    let rel = format!("{}/{}", group.name, entry.file_name().to_string_lossy());
-                    let size = entry.metadata().map_or(0, |m| m.len());
-                    let sha256 = sha256_file(&path).unwrap_or_default();
-                    archives.push(Fingerprint { rel, size, sha256 });
-                }
-            }
-        }
-    }
-
     let snap = Snapshot {
         label: "vanilla base".into(),
         game_build,
         files: base_files,
-        archives,
+        archives: archive_fingerprints(game_dir, vanilla),
         links: Vec::new(),
     };
     store.save(true, snap, now)?;
     Ok(())
+}
+
+/// The fingerprint of every `.paz` archive in the group folders of the game. Folders that cannot be
+/// read are skipped, and a file whose hash cannot be read gets an empty hash.
+fn archive_fingerprints(game_dir: &Path, vanilla: &Vanilla) -> Vec<Fingerprint> {
+    let mut archives = Vec::new();
+    for group in &vanilla.papgt.groups {
+        let Ok(entries) = fs::read_dir(game_dir.join(&group.name)) else {
+            continue;
+        };
+        for entry in entries
+            .flatten()
+            .filter(|e| e.path().extension().is_some_and(|x| x == "paz"))
+        {
+            let path = entry.path();
+            let rel = format!("{}/{}", group.name, entry.file_name().to_string_lossy());
+            let size = entry.metadata().map_or(0, |m| m.len());
+            let sha256 = sha256_file(&path).unwrap_or_default();
+            archives.push(Fingerprint { rel, size, sha256 });
+        }
+    }
+    archives
 }
 
 /// Restores vanilla base index files if an in-place version was active.

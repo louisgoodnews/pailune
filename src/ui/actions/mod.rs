@@ -48,19 +48,9 @@ impl PailuneApp {
             Action::ModList(action) => self.modlist_action(action),
             Action::DataBrowser(action) => self.data_browser_action(action),
             Action::Creator(action) => self.creator_action(action),
-            Action::SwitchTab(tab) => {
-                self.tab = tab;
-                // The game writes saves while Pailune runs: read them fresh.
-                let fresh = match tab {
-                    super::Tab::Saves => self.reload(),
-                    super::Tab::DataBrowser if !self.data_browser.loaded => {
-                        self.load_data_browser_tables();
-                        Ok(())
-                    }
-                    _ => Ok(()),
-                };
-                fresh.and_then(|()| self.refresh_log()).map(|()| None)
-            }
+            Action::SwitchTab(tab) => switch_tab(self, tab)
+                .and_then(|()| self.refresh_log())
+                .map(|()| None),
             Action::BrowseGameDir => Ok(Some(self.browse_game_dir())),
             Action::SaveSettings => self.save_settings().map(Some),
             Action::RefreshLog => self.refresh_log().map(|()| None),
@@ -103,5 +93,19 @@ impl PailuneApp {
     fn ask(&mut self, confirm: Option<Confirm>) -> Option<StatusLine> {
         self.confirm = confirm;
         None
+    }
+}
+
+/// Makes `tab` the visible tab, reloading the data it shows.
+fn switch_tab(app: &mut PailuneApp, tab: super::Tab) -> Result<()> {
+    app.tab = tab;
+    // The game writes saves while Pailune runs: read them fresh.
+    match tab {
+        super::Tab::Saves => app.reload(),
+        super::Tab::DataBrowser if !app.data_browser.loaded => {
+            app.load_data_browser_tables();
+            Ok(())
+        }
+        _ => Ok(()),
     }
 }

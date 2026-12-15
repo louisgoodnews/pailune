@@ -48,19 +48,10 @@ pub(super) fn build_rust_asi(project_dir: &Path, name: &str, release: bool) -> R
         format!("{name}.asi"),
     ];
 
-    let mut found_binary = None;
-    for dir in &target_dirs {
-        for candidate in &candidates {
-            let p = dir.join(candidate);
-            if p.exists() {
-                found_binary = Some(p);
-                break;
-            }
-        }
-        if found_binary.is_some() {
-            break;
-        }
-    }
+    let found_binary = target_dirs
+        .iter()
+        .flat_map(|dir| candidates.iter().map(move |candidate| dir.join(candidate)))
+        .find(|p| p.exists());
 
     let binary_path = found_binary.ok_or_else(|| {
         PailuneError::Invalid(format!(

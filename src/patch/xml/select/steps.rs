@@ -37,11 +37,12 @@ pub(super) fn steps(path: &str) -> Vec<Step> {
 fn split_step(path: &str) -> (&str, &str) {
     let mut depth = 0;
     for (i, c) in path.char_indices() {
-        match c {
-            '[' => depth += 1,
-            ']' => depth -= 1,
-            '/' if depth == 0 => return (&path[..i], &path[i..]),
-            _ => {}
+        if c == '[' {
+            depth += 1;
+        } else if c == ']' {
+            depth -= 1;
+        } else if c == '/' && depth == 0 {
+            return (&path[..i], &path[i..]);
         }
     }
     (path, "")

@@ -1,7 +1,7 @@
 //! Review dialog for installing or updating a collection.
 
 use super::clicked;
-use crate::nexus::collection::Collection;
+use crate::nexus::collection::{Collection, Member};
 use crate::ui::theme::{self, accent, muted};
 use crate::ui::{Action, NexusAction};
 use eframe::egui::{self, RichText};
@@ -22,17 +22,17 @@ pub fn show(
         .filter(|m| m.selected)
         .map(|m| m.size)
         .sum();
+    let verb = match installed {
+        Some(old) if old.revision == c.revision => {
+            format!("installed (revision {})", c.revision)
+        }
+        Some(old) => format!("update revision {} to {}", old.revision, c.revision),
+        None => format!("revision {}", c.revision),
+    };
     egui::Modal::new(egui::Id::unique("pailune_collection"))
         .show(ctx, |ui| {
             ui.set_max_width(600.0);
             ui.heading(RichText::new(&c.name).color(accent()));
-            let verb = match installed {
-                Some(old) if old.revision == c.revision => {
-                    format!("installed (revision {})", c.revision)
-                }
-                Some(old) => format!("update revision {} to {}", old.revision, c.revision),
-                None => format!("revision {}", c.revision),
-            };
             ui.label(
                 RichText::new(format!(
                     "{verb} · {} mod(s) · {:.1} MB selected",
@@ -51,38 +51,16 @@ pub fn show(
             let mut actions: Vec<Action> = egui::ScrollArea::vertical()
                 .max_height(360.0)
                 .show(ui, |ui| {
-                    c.members
-                        .iter()
-                        .flat_map(|m| {
-                            ui.horizontal(|ui| {
-                                let mut selected = m.selected;
-                                let toggled = ui
-                                    .add_enabled(m.optional, egui::Checkbox::new(&mut selected, ""))
-                                    .changed();
-                                ui.label(
-                                    RichText::new(format!("{:>2}. {}", m.position + 1, m.title))
-                                        .small(),
-                                );
-                                if m.optional {
-                                    theme::badge(ui, "OPTIONAL", muted());
-                                }
-                                clicked([(
-                                    toggled,
-                                    Action::Nexus(NexusAction::ToggleMember(m.position)),
-                                )])
-                            })
-                            .inner
-                        })
-                        .collect()
+                    c.members.iter().flat_map(|m| member_row(ui, m)).collect()
                 })
                 .inner;
             ui.separator();
+            let label = if installed.is_some() {
+                "⬆ Update"
+            } else {
+                "⬇ Install"
+            };
             ui.horizontal(|ui| {
-                let label = if installed.is_some() {
-                    "⬆ Update"
-                } else {
-                    "⬇ Install"
-                };
                 actions.extend(clicked([
                     (
                         theme::filled_button(ui, label, accent()).clicked(),
@@ -97,4 +75,23 @@ pub fn show(
             actions
         })
         .inner
+}
+
+/// One member's row: its position, title, optional badge and enable toggle.
+fn member_row(ui: &mut egui::Ui, m: &Member) -> Vec<Action> {
+    ui.horizontal(|ui| {
+        let mut selected = m.selected;
+        let toggled = ui
+            .add_enabled(m.optional, egui::Checkbox::new(&mut selected, ""))
+            .changed();
+        ui.label(RichText::new(format!("{:>2}. {}", m.position + 1, m.title)).small());
+        if m.optional {
+            theme::badge(ui, "OPTIONAL", muted());
+        }
+        clicked([(
+            toggled,
+            Action::Nexus(NexusAction::ToggleMember(m.position)),
+        )])
+    })
+    .inner
 }

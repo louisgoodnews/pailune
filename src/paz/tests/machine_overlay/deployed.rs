@@ -28,26 +28,31 @@ fn deployed_overlay_against_vanilla() {
         let name = path.rsplit('/').next().unwrap();
         // Every vanilla group that holds a file with this name.
         for group in order.iter().filter(|g| *g != "0100") {
-            let dir = game.join(group);
-            let Ok(bytes) = fs::read(dir.join("0.pamt")) else {
-                continue;
-            };
-            let Ok(vanilla) = pamt::parse(group, &bytes) else {
-                continue;
-            };
-            for (vpath, vrec) in vanilla.files.iter().filter(|(p, _)| p.ends_with(name)) {
-                let theirs = extract::extract(&dir, vpath, vrec).unwrap();
-                let diffs: Vec<usize> = (0..ours.len().min(theirs.len()))
-                    .filter(|i| ours[*i] != theirs[*i])
-                    .collect();
-                println!(
-                    "  vanilla {group}/{vpath} {vrec:?}: len {} vs {}, {} differing bytes, first {:?}",
-                    theirs.len(),
-                    ours.len(),
-                    diffs.len(),
-                    diffs.iter().take(8).collect::<Vec<_>>()
-                );
-            }
+            compare_group(&game, group, name, &ours);
         }
+    }
+}
+
+/// Compares one overlay file with the vanilla files of one group that have the same name.
+fn compare_group(game: &std::path::Path, group: &str, name: &str, ours: &[u8]) {
+    let dir = game.join(group);
+    let Ok(bytes) = fs::read(dir.join("0.pamt")) else {
+        return;
+    };
+    let Ok(vanilla) = pamt::parse(group, &bytes) else {
+        return;
+    };
+    for (vpath, vrec) in vanilla.files.iter().filter(|(p, _)| p.ends_with(name)) {
+        let theirs = extract::extract(&dir, vpath, vrec).unwrap();
+        let diffs: Vec<usize> = (0..ours.len().min(theirs.len()))
+            .filter(|i| ours[*i] != theirs[*i])
+            .collect();
+        println!(
+            "  vanilla {group}/{vpath} {vrec:?}: len {} vs {}, {} differing bytes, first {:?}",
+            theirs.len(),
+            ours.len(),
+            diffs.len(),
+            diffs.iter().take(8).collect::<Vec<_>>()
+        );
     }
 }

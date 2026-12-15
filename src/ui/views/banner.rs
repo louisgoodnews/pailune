@@ -46,6 +46,12 @@ fn pending(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
 
 /// Recovery steps after the game changed under Pailune's backup.
 fn updated(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
+    let unlinked = app.deployed_links == 0;
+    let links = if unlinked {
+        "LINKS REMOVED"
+    } else {
+        "LINKS DEPLOYED"
+    };
     egui::Frame::new()
         .fill(warning().linear_multiply(0.12))
         .stroke(egui::Stroke::new(1.0, warning()))
@@ -63,7 +69,6 @@ fn updated(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
                  mod pages for new versions. Recover in three steps, then apply your mods again:",
             );
             ui.horizontal_wrapped(|ui| {
-                let unlinked = app.deployed_links == 0;
                 let unlink = ui
                     .add_enabled(!unlinked, egui::Button::new("1. Unlink all"))
                     .clicked();
@@ -72,15 +77,7 @@ fn updated(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
                     .add_enabled(unlinked, egui::Button::new("3. Refresh backup"))
                     .on_disabled_hover_text("Unlink all first")
                     .clicked();
-                theme::badge(
-                    ui,
-                    if unlinked {
-                        "LINKS REMOVED"
-                    } else {
-                        "LINKS DEPLOYED"
-                    },
-                    warning(),
-                );
+                theme::badge(ui, links, warning());
                 clicked([
                     (unlink, Action::Deploy(DeployAction::UnlinkAll)),
                     (verify, Action::Deploy(DeployAction::VerifyGame)),

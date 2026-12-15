@@ -14,11 +14,10 @@ pub(crate) fn wait_all(
     let start = Instant::now();
     let mut done = BTreeMap::new();
     while done.len() < ids.len() && start.elapsed() < Duration::from_secs(20) {
-        pool.poll().into_iter().for_each(|e| {
-            if let JobUpdate::Finished(result) = e.update {
-                done.insert(e.id, result);
-            }
-        });
+        done.extend(pool.poll().into_iter().filter_map(|e| match e.update {
+            JobUpdate::Finished(result) => Some((e.id, result)),
+            _ => None,
+        }));
         std::thread::sleep(Duration::from_millis(10));
     }
     ids.iter()

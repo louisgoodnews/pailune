@@ -118,21 +118,29 @@ pub fn show(ctx: &egui::Context, pending: Option<&Confirm>) -> Vec<Action> {
         ui.add_space(4.0);
         ui.label(RichText::new(body));
         ui.add_space(10.0);
-        ui.horizontal(|ui| {
-            let yes = theme::filled_button(ui, verb, danger()).clicked();
-            let no = ui.button("Cancel").clicked();
-            match (yes, no) {
-                (true, _) => Some(action.clone()),
-                (_, true) => Some(Action::Dismiss),
-                _ => None,
-            }
-        })
-        .inner
+        let (yes, no) = ui
+            .horizontal(|ui| {
+                (
+                    theme::filled_button(ui, verb, danger()).clicked(),
+                    ui.button("Cancel").clicked(),
+                )
+            })
+            .inner;
+        choice(yes, no, &action)
     });
     let close = response.should_close();
     match (response.inner, close) {
         (Some(chosen), _) => vec![chosen],
         (None, true) => vec![Action::Dismiss],
         (None, false) => Vec::new(),
+    }
+}
+
+/// The action chosen in the dialog: confirm, cancel, or nothing yet.
+fn choice(yes: bool, no: bool, action: &Action) -> Option<Action> {
+    match (yes, no) {
+        (true, _) => Some(action.clone()),
+        (_, true) => Some(Action::Dismiss),
+        _ => None,
     }
 }

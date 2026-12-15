@@ -19,13 +19,7 @@ fn content(ui: &mut egui::Ui, n: &Notification, with_time: bool) {
                 .color(theme::level_color(n.level)),
         );
         if with_time {
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                ui.label(
-                    RichText::new(format!("{} UTC", &timestamp(n.at)[11..16]))
-                        .small()
-                        .color(muted()),
-                );
-            });
+            time_label(ui, n);
         }
     });
     if !n.text.is_empty() {
@@ -49,23 +43,7 @@ pub fn toasts(ctx: &egui::Context, app: &PailuneApp) -> Vec<Action> {
         .anchor(egui::Align2::RIGHT_TOP, [-12.0, 100.0])
         .order(egui::Order::Foreground)
         .show(ctx, |ui| {
-            shown
-                .iter()
-                .filter_map(|n| {
-                    let frame = egui::Frame::popup(ui.style())
-                        .stroke(egui::Stroke::new(1.5, theme::level_color(n.level)))
-                        .show(ui, |ui| {
-                            ui.set_width(WIDTH);
-                            content(ui, n, false);
-                        });
-                    let click = frame.response.interact(egui::Sense::click());
-                    ui.add_space(6.0);
-                    click
-                        .on_hover_text("Click to close")
-                        .clicked()
-                        .then_some(Action::Notice(NoticeAction::Dismiss(n.id)))
-                })
-                .collect()
+            shown.iter().filter_map(|n| toast(ui, n)).collect()
         })
         .inner
 }
@@ -99,17 +77,47 @@ pub fn center(ctx: &egui::Context, app: &PailuneApp) -> Vec<Action> {
                 );
             }
             egui::ScrollArea::vertical().show(ui, |ui| {
-                items.iter().rev().for_each(|n| {
-                    ui.vertical(|ui| {
-                        ui.set_width(WIDTH);
-                        content(ui, n, true);
-                    });
-                    ui.separator();
-                });
+                items.iter().rev().for_each(|n| notice_row(ui, n));
             });
         });
     if !open {
         actions.push(Action::Notice(NoticeAction::ToggleCenter));
     }
     actions
+}
+
+/// The time of a notification, right-aligned in the center.
+fn time_label(ui: &mut egui::Ui, n: &Notification) {
+    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+        ui.label(
+            RichText::new(format!("{} UTC", &timestamp(n.at)[11..16]))
+                .small()
+                .color(muted()),
+        );
+    });
+}
+
+/// One toast; clicking it dismisses the notification.
+fn toast(ui: &mut egui::Ui, n: &Notification) -> Option<Action> {
+    let frame = egui::Frame::popup(ui.style())
+        .stroke(egui::Stroke::new(1.5, theme::level_color(n.level)))
+        .show(ui, |ui| {
+            ui.set_width(WIDTH);
+            content(ui, n, false);
+        });
+    let click = frame.response.interact(egui::Sense::click());
+    ui.add_space(6.0);
+    click
+        .on_hover_text("Click to close")
+        .clicked()
+        .then_some(Action::Notice(NoticeAction::Dismiss(n.id)))
+}
+
+/// One entry of the notification center, followed by a separator.
+fn notice_row(ui: &mut egui::Ui, n: &Notification) {
+    ui.vertical(|ui| {
+        ui.set_width(WIDTH);
+        content(ui, n, true);
+    });
+    ui.separator();
 }

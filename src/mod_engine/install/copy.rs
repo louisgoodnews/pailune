@@ -53,18 +53,16 @@ fn is_game_dir(path: &Path) -> bool {
 
 /// Strips redundant wrapper folders (`MyMod/MyMod-1.2/...`) common in archives.
 pub(super) fn hoist_wrapper_dirs(dest: &Path) -> Result<()> {
-    match sole_child_dir(dest)? {
-        Some(child) if !is_game_dir(&child) => {
-            let tmp = dest.join(".pailune-hoist");
-            fs::rename(&child, &tmp).at(&child)?;
-            fs::read_dir(&tmp).at(&tmp)?.try_for_each(|entry| {
-                let from = entry.at(&tmp)?.path();
-                let to = dest.join(from.file_name().unwrap_or_default());
-                fs::rename(&from, &to).at(&from)
-            })?;
-            fs::remove_dir(&tmp).at(&tmp)?;
-            hoist_wrapper_dirs(dest)
-        }
-        _ => Ok(()),
-    }
+    let Some(child) = sole_child_dir(dest)?.filter(|c| !is_game_dir(c)) else {
+        return Ok(());
+    };
+    let tmp = dest.join(".pailune-hoist");
+    fs::rename(&child, &tmp).at(&child)?;
+    fs::read_dir(&tmp).at(&tmp)?.try_for_each(|entry| {
+        let from = entry.at(&tmp)?.path();
+        let to = dest.join(from.file_name().unwrap_or_default());
+        fs::rename(&from, &to).at(&from)
+    })?;
+    fs::remove_dir(&tmp).at(&tmp)?;
+    hoist_wrapper_dirs(dest)
 }

@@ -16,19 +16,23 @@ fn row(ui: &mut egui::Ui, job: &JobView) {
         ui.label(&job.title);
         if let (JobState::Running, Some((done, total))) = (job.state, job.progress) {
             let fraction = total.map_or(0.0, |t| done as f32 / t.max(1) as f32);
-            let text = match total {
-                Some(t) if t > 10_000 => format!("{:.1} / {:.1} MiB", mib(done), mib(t)),
-                Some(t) => format!("{done} / {t}"),
-                None => format!("{:.1} MiB", mib(done)),
-            };
             ui.add(
                 egui::ProgressBar::new(fraction)
-                    .text(text)
+                    .text(progress_text(done, total))
                     .desired_width(220.0)
                     .animate(total.is_none()),
             );
         }
     });
+}
+
+/// The progress as text: "done / total" in bytes, or in MiB when large, or just done.
+fn progress_text(done: u64, total: Option<u64>) -> String {
+    match total {
+        Some(t) if t > 10_000 => format!("{:.1} / {:.1} MiB", mib(done), mib(t)),
+        Some(t) => format!("{done} / {t}"),
+        None => format!("{:.1} MiB", mib(done)),
+    }
 }
 
 /// Bytes as MiB with one decimal.

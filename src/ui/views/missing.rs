@@ -3,6 +3,7 @@
 
 use super::clicked;
 use crate::modlist::ListedMod;
+use crate::ui::state::ListImport;
 use crate::ui::theme::muted;
 use crate::ui::{Action, ModListAction, PailuneApp};
 use eframe::egui::{self, RichText};
@@ -54,14 +55,7 @@ pub fn show(ctx: &egui::Context, app: &PailuneApp) -> Vec<Action> {
                     egui::Grid::new("missing_mods")
                         .num_columns(3)
                         .striped(true)
-                        .show(ui, |ui| {
-                            import
-                                .missing
-                                .iter()
-                                .enumerate()
-                                .flat_map(|(i, m)| row(ui, i, m))
-                                .collect::<Vec<_>>()
-                        })
+                        .show(ui, |ui| missing_rows(ui, import))
                         .inner
                 })
                 .inner;
@@ -84,4 +78,14 @@ pub fn show(ctx: &egui::Context, app: &PailuneApp) -> Vec<Action> {
         Action::ModList(ModListAction::CloseMissing),
     )]));
     actions
+}
+
+/// The grid rows of every missing mod, in list order.
+fn missing_rows(ui: &mut egui::Ui, import: &ListImport) -> Vec<Action> {
+    import
+        .missing
+        .iter()
+        .enumerate()
+        .flat_map(|(i, m)| row(ui, i, m))
+        .collect()
 }

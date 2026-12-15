@@ -3,6 +3,7 @@
 
 use super::clicked;
 use crate::save_backup::SaveBackup;
+use crate::savefile::slots::Slot;
 use crate::ui::theme::muted;
 use crate::ui::{Action, BackupAction, Confirm, PailuneApp};
 use eframe::egui::{self, RichText};
@@ -46,30 +47,7 @@ fn slots(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
         .striped(true)
         .num_columns(2)
         .show(ui, |ui| {
-            app.save_slots.iter().for_each(|s| {
-                let open = app.save_view.as_ref().is_some_and(|v| v.dir == s.dir);
-                let title = super::save_view::slot_title(&s.name);
-                let clicked = ui
-                    .add(egui::Button::selectable(open, title))
-                    .on_hover_text("Open this save on the right")
-                    .clicked();
-                if clicked {
-                    actions.push(Action::Backup(BackupAction::InspectSave(s.dir.clone())));
-                }
-                ui.label(match (&s.error, &s.level) {
-                    // The summary is a separate file; the save itself may still open.
-                    (Some(err), _) => RichText::new(format!("no summary: {err}"))
-                        .color(crate::ui::theme::warning()),
-                    (None, level) => RichText::new(format!(
-                        "level {} · {} · {:.1} MB",
-                        level.as_deref().unwrap_or("?"),
-                        s.saved_at.map(super::log::timestamp).unwrap_or_default(),
-                        s.size as f64 / 1e6
-                    ))
-                    .color(muted()),
-                });
-                ui.end_row();
-            });
+            actions.extend(app.save_slots.iter().filter_map(|s| slot_row(ui, app, s)));
         });
     ui.add_space(6.0);
     actions
@@ -117,4 +95,34 @@ pub fn show(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
         }
     }
     actions
+}
+
+/// One save slot: a selectable title that opens it in the editor, and its summary.
+fn slot_row(ui: &mut egui::Ui, app: &PailuneApp, s: &Slot) -> Option<Action> {
+    let open = app.save_view.as_ref().is_some_and(|v| v.dir == s.dir);
+    let title = super::save_view::slot_title(&s.name);
+    let clicked = ui
+        .add(egui::Button::selectable(open, title))
+        .on_hover_text("Open this save on the right")
+        .clicked();
+    ui.label(slot_summary(s));
+    ui.end_row();
+    clicked.then(|| Action::Backup(BackupAction::InspectSave(s.dir.clone())))
+}
+
+/// The summary of a slot: its level, time and size, or why it has none.
+fn slot_summary(s: &Slot) -> RichText {
+    match (&s.error, &s.level) {
+        // The summary is a separate file; the save itself may still open.
+        (Some(err), _) => {
+            RichText::new(format!("no summary: {err}")).color(crate::ui::theme::warning())
+        }
+        (None, level) => RichText::new(format!(
+            "level {} · {} · {:.1} MB",
+            level.as_deref().unwrap_or("?"),
+            s.saved_at.map(super::log::timestamp).unwrap_or_default(),
+            s.size as f64 / 1e6
+        ))
+        .color(muted()),
+    }
 }

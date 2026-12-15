@@ -10,6 +10,46 @@ use super::reader::Reader;
 use crate::error::Result;
 use std::path::Path;
 
+/// The problem with one archive of a group, if any: unreadable, the wrong size, or a bad checksum.
+fn archive_problem(path: &Path, index: u32, size: u32, paz_crc: u32) -> Option<String> {
+    match std::fs::read(path) {
+        Ok(paz) if paz.len() as u64 != u64::from(size) => {
+            Some(format!("{index}.paz size {} ≠ {size}", paz.len()))
+        }
+        Ok(paz) if pa_hash(&paz) != paz_crc => Some(format!("{index}.paz checksum")),
+        Ok(_) => None,
+        Err(err) => Some(format!("{index}.paz: {err}")),
+    }
+}
+
+/// The problems with the files of one folder: their order by name, their alignment, and whether each
+/// fits in its archive. `files` holds the folder's records as (name, offset, stored size, archive).
+fn folder_file_problems<'a>(
+    folder: &str,
+    names: &[u8],
+    name_format: crate::paz::pamt::TrieFormat,
+    files: impl Iterator<Item = &'a (u32, u32, u32, u16)>,
+    sizes: &[u64],
+) -> Result<Vec<String>> {
+    let mut found = Vec::new();
+    let mut last_name: Option<String> = None;
+    for (name, offset, stored, paz) in files {
+        let file = resolve_name(names, name_format, *name)?;
+        if last_name.as_ref().is_some_and(|l| *l >= file) {
+            found.push(format!("{folder}/{file} out of order"));
+        }
+        if offset % 16 != 0 {
+            found.push(format!("{folder}/{file} offset not 16-aligned"));
+        }
+        let end = u64::from(*offset) + u64::from(*stored);
+        if sizes.get(usize::from(*paz)).is_none_or(|size| end > *size) {
+            found.push(format!("{folder}/{file} outside its archive"));
+        }
+        last_name = Some(file);
+    }
+    Ok(found)
+}
+
 /// The problems found in `data`, the `0.pamt` of the group in `dir`
 /// (empty when the index is sound).
 pub fn problems(data: &[u8], dir: &Path) -> Result<Vec<String>> {
@@ -25,14 +65,7 @@ pub fn problems(data: &[u8], dir: &Path) -> Result<Vec<String>> {
     for _ in 0..paz_count {
         let (index, paz_crc, size) = (r.u32()?, r.u32()?, r.u32()?);
         let path = dir.join(format!("{index}.paz"));
-        match std::fs::read(&path) {
-            Ok(paz) if paz.len() as u64 != u64::from(size) => {
-                found.push(format!("{index}.paz size {} ≠ {size}", paz.len()))
-            }
-            Ok(paz) if pa_hash(&paz) != paz_crc => found.push(format!("{index}.paz checksum")),
-            Ok(_) => {}
-            Err(err) => found.push(format!("{index}.paz: {err}")),
-        }
+        found.extend(archive_problem(&path, index, size, paz_crc));
         sizes.push(u64::from(size));
     }
     let dir_size = r.u32()? as usize;
@@ -72,21 +105,13 @@ pub fn problems(data: &[u8], dir: &Path) -> Result<Vec<String>> {
             ));
         }
         next = first + count;
-        let mut last_name: Option<String> = None;
-        for (name, offset, stored, paz) in files.iter().skip(*first).take(*count) {
-            let file = resolve_name(&names, name_format, *name)?;
-            if last_name.as_ref().is_some_and(|l| *l >= file) {
-                found.push(format!("{folder}/{file} out of order"));
-            }
-            if offset % 16 != 0 {
-                found.push(format!("{folder}/{file} offset not 16-aligned"));
-            }
-            let end = u64::from(*offset) + u64::from(*stored);
-            if sizes.get(usize::from(*paz)).is_none_or(|size| end > *size) {
-                found.push(format!("{folder}/{file} outside its archive"));
-            }
-            last_name = Some(file);
-        }
+        found.extend(folder_file_problems(
+            &folder,
+            &names,
+            name_format,
+            files.iter().skip(*first).take(*count),
+            &sizes,
+        )?);
         last_folder = Some(folder);
     }
     if next != files.len() {

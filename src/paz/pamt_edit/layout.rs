@@ -11,6 +11,14 @@ pub(super) fn bad(what: String) -> PailuneError {
     PailuneError::Archive(what)
 }
 
+/// The virtual path of a file: its name, prefixed by its folder when it has one.
+fn in_folder(folder: &str, base: String) -> String {
+    match folder.is_empty() {
+        true => base,
+        false => format!("{folder}/{base}"),
+    }
+}
+
 /// Byte position of every file record, by lowercase virtual path, and the
 /// position where the archive table ends.
 pub(super) fn layout(pamt: &[u8]) -> Result<(u32, usize, BTreeMap<String, usize>)> {
@@ -61,10 +69,7 @@ pub(super) fn layout(pamt: &[u8]) -> Result<(u32, usize, BTreeMap<String, usize>
                     .expect("4 bytes"),
             );
             let base = resolve_name(names, name_format, name_offset)?;
-            let path = match folder.is_empty() {
-                true => base,
-                false => format!("{folder}/{base}"),
-            };
+            let path = in_folder(&folder, base);
             records.insert(path.to_lowercase(), at);
         }
     }
