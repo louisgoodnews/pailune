@@ -8,6 +8,7 @@
 
 use crate::error::{PailuneError, Result};
 
+/// Length of a stored `.pac` header: magic, version, timestamp and eight section pairs.
 pub const HEADER_SIZE: usize = 80;
 
 /// Decodes a stored type-1 `.pac` mesh file into its standard uncompressed representation.
