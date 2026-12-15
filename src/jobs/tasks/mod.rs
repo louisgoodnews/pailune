@@ -44,7 +44,7 @@ pub fn run(ctx: &JobContext, kind: JobKind) -> Result<JobOutput> {
 }
 
 /// Fails unless the game directory is valid and the game is not running.
-fn require_game(info: &SteamInfo) -> Result<()> {
+pub(crate) fn require_game(info: &SteamInfo) -> Result<()> {
     match (locate::game_status(info), run::game_process()) {
         (_, GameProcess::Running) => Err(PailuneError::Invalid(
             "Crimson Desert is running — close it first".into(),

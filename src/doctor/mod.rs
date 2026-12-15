@@ -6,16 +6,17 @@
 //! `symlink::undeploy` and the snapshot rules of `backup`.
 
 mod describe;
+mod dry_run;
 mod finding;
-// Not yet called from the window or the command line: no job runs it yet.
-#[allow(dead_code)]
 mod repair;
 mod rules;
 mod scan;
 mod walk;
 
 pub use describe::{describe, to_json};
+pub use dry_run::plan;
 pub use finding::Finding;
+pub use repair::{PapgtOutcome, confirm, repair};
 pub use scan::scan;
 
 #[cfg(test)]

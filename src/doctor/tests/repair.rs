@@ -11,7 +11,7 @@ use std::path::{Path, PathBuf};
 
 /// A journal that remembers which links were reverted.
 #[derive(Default)]
-struct Reverted(Vec<PathBuf>);
+pub(super) struct Reverted(pub(super) Vec<PathBuf>);
 
 impl Journal for Reverted {
     fn link_planned(&mut self, _: &LinkRecord) -> Result<()> {
@@ -35,7 +35,7 @@ impl Journal for Reverted {
 /// An orphan link whose original was moved to `.bak`: the link points at a
 /// staged file that no longer exists. Returns the record that describes it.
 #[cfg(unix)]
-fn orphan_with_original(game_dir: &Path) -> LinkRecord {
+pub(super) fn orphan_with_original(game_dir: &Path) -> LinkRecord {
     let target = game_dir.join("bin64/winmm.dll");
     let backup = game_dir.join("bin64/winmm.dll.bak");
     fs::create_dir_all(game_dir.join("bin64")).unwrap();

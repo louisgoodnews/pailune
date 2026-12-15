@@ -20,6 +20,8 @@ pub enum Op {
     Backups,
     /// Read-only health check: orphan links, stale .bak files, 0.papgt.
     Doctor,
+    /// Repairs what `doctor` can repair; `false` only lists the steps.
+    DoctorRepair(bool),
     /// The game's save slots.
     Saves,
     /// Which shipped table layouts still match the installed game (read-only).
@@ -113,6 +115,7 @@ impl Op {
                 | Op::Log { .. }
                 | Op::Backups
                 | Op::Doctor
+                | Op::DoctorRepair(false)
                 | Op::Saves
                 | Op::LayoutReport
                 | Op::SaveShow { .. }

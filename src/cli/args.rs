@@ -12,7 +12,7 @@ pub struct Cli {
     /// Print machine-readable JSON.
     #[arg(long, global = true)]
     pub(super) json: bool,
-    /// Confirm an operation that cannot be undone (clean-slate, restore).
+    /// Confirm an operation that cannot be undone (clean-slate, restore, doctor --repair).
     #[arg(long, global = true)]
     pub(super) yes: bool,
 }
@@ -36,8 +36,12 @@ pub(super) enum Command {
     },
     /// Pailune and save-game backups.
     Backups,
-    /// Read-only health check: orphan links, stale .bak files, 0.papgt.
-    Doctor,
+    /// Health check: orphan links, stale .bak files, 0.papgt. Read-only; `--repair` plans the
+    /// repairs, and `--repair --yes` applies them.
+    Doctor {
+        #[arg(long)]
+        repair: bool,
+    },
     /// The game's save slots (level, time).
     Saves,
     /// Which shipped table layouts still match the installed game (read-only).

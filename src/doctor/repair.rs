@@ -8,7 +8,7 @@ use super::scan::index_crc;
 use crate::backup::MetaBackup;
 use crate::backup::reset::restore_files;
 use crate::backup::snapshot::meta_backup_state;
-use crate::error::Result;
+use crate::error::{PailuneError, Result};
 use crate::paz::papgt;
 use crate::steam::SteamInfo;
 use crate::symlink::journal::Journal;
@@ -22,6 +22,19 @@ use std::path::Path;
 /// repair can never run as a side effect of checking.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Confirmed;
+
+/// Turns the user's confirmation into a [`Confirmed`] value. Without it the
+/// repair is refused and nothing is changed.
+///
+/// Fails with `Invalid` when `confirmed` is false.
+pub fn confirm(confirmed: bool) -> Result<Confirmed> {
+    match confirmed {
+        true => Ok(Confirmed),
+        false => Err(PailuneError::Invalid(
+            "repairs change the game directory — repeat with --yes to confirm".into(),
+        )),
+    }
+}
 
 /// What happened to `meta/0.papgt`.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -2,7 +2,7 @@
 
 - **Kind:** struct
 - **Crate:** `pailune`
-- **Source:** `src/doctor/repair.rs:39`
+- **Source:** `src/doctor/repair.rs:52`
 - **Visibility:** `pub`
 
 ## Purpose

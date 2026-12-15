@@ -11,15 +11,16 @@ use crate::config::paths::DataPaths;
 use crate::error::{PailuneError, Result};
 use std::process::ExitCode;
 
-/// The operation a command stands for.
-pub(super) fn op(command: Command) -> Option<Op> {
+/// The operation a command stands for; `confirmed` is the global `--yes` flag.
+pub(super) fn op(command: Command, confirmed: bool) -> Option<Op> {
     Some(match command {
         Command::Status => Op::Status,
         Command::List => Op::List,
         Command::Profiles => Op::Profiles,
         Command::Log { mod_name, limit } => Op::Log { mod_name, limit },
         Command::Backups => Op::Backups,
-        Command::Doctor => Op::Doctor,
+        Command::Doctor { repair: false } => Op::Doctor,
+        Command::Doctor { repair: true } => Op::DoctorRepair(confirmed),
         Command::Saves => Op::Saves,
         Command::LayoutReport => Op::LayoutReport,
         Command::Save { slot, find } => Op::SaveShow { slot, find },
@@ -89,7 +90,7 @@ pub fn run(cli: Cli, paths: DataPaths, config: Config) -> ExitCode {
         eprintln!("pailune: a command is needed — see `pailune --help`");
         return ExitCode::from(2);
     };
-    let Some(op) = op(command) else {
+    let Some(op) = op(command, yes) else {
         return crate::mcp::serve(paths, config);
     };
     let outcome = match op.destructive() && !yes {
