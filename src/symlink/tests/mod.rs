@@ -14,19 +14,19 @@ mod crash;
 pub(crate) struct NullJournal;
 
 impl Journal for NullJournal {
-    fn link_planned(&mut self, _: &LinkRecord) -> Result<()> {
+    fn link_planned(&self, _: &LinkRecord) -> Result<()> {
         Ok(())
     }
-    fn link_stamped(&mut self, _: &Path, _: &FileStamp) -> Result<()> {
+    fn link_stamped(&self, _: &Path, _: &FileStamp) -> Result<()> {
         Ok(())
     }
-    fn link_reverted(&mut self, _: &Path) -> Result<()> {
+    fn link_reverted(&self, _: &Path) -> Result<()> {
         Ok(())
     }
-    fn dir_planned(&mut self, _: &Path) -> Result<()> {
+    fn dir_planned(&self, _: &Path) -> Result<()> {
         Ok(())
     }
-    fn dirs_cleared(&mut self) -> Result<()> {
+    fn dirs_cleared(&self) -> Result<()> {
         Ok(())
     }
 }

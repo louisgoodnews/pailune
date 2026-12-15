@@ -2,16 +2,15 @@
 
 use super::super::DownloadLink;
 use super::super::api::Client;
-use super::Counting;
 use super::DownloadJob;
 use super::Fetched;
 use super::Progress;
+use super::counting::copy_counted;
 use super::verify;
 use crate::error::IoContext;
 use crate::error::{PailuneError, Result};
 use crate::mod_engine::install;
 use std::fs;
-use std::io;
 use std::path::Path;
 
 /// Attempts per mirror; later attempts resume where the last one stopped.
@@ -23,21 +22,16 @@ fn attempt(client: &Client, uri: &str, part: &Path, progress: Progress, left: us
     let have = fs::metadata(part).map(|m| m.len()).unwrap_or(0);
     let copied = client
         .open_download(uri, have)
-        .and_then(|(remaining, partial, reader)| {
+        .and_then(|(remaining, partial, mut reader)| {
             let start = if partial { have } else { 0 };
             let mut file = match partial {
                 true => fs::OpenOptions::new().append(true).open(part).at(part)?,
                 false => fs::File::create(part).at(part)?,
             };
             let total = remaining.map(|r| r + start);
-            let mut counting = Counting {
-                inner: reader,
-                done: start,
-                reported: start,
-                total,
-                progress,
-            };
-            io::copy(&mut counting, &mut file).at(part).map(drop)
+            copy_counted(&mut reader, &mut file, start, total, progress)
+                .at(part)
+                .map(drop)
         });
     match (copied, left) {
         (Ok(()), _) => Ok(()),

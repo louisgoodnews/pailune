@@ -9,9 +9,9 @@ fn validates_and_resets() {
     assert_eq!(draft.to_config().unwrap().nexus.domain, "crimsondesert");
     draft.config.logging.level = "pailune=nonsense=x".into();
     assert!(draft.to_config().is_err());
-    draft.reset(SettingsPage::Advanced);
+    draft = draft.reset(SettingsPage::Advanced);
     draft.config.mods.trash_keep = 3;
-    draft.reset(SettingsPage::Mods);
+    draft = draft.reset(SettingsPage::Mods);
     assert_eq!(draft.config.mods, Default::default());
     assert!(draft.to_config().is_ok());
 }

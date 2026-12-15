@@ -6,28 +6,29 @@ use crate::doctor::repair::{Confirmed, PapgtOutcome, repair};
 use crate::error::Result;
 use crate::symlink::journal::Journal;
 use crate::symlink::{FileStamp, LinkRecord, Manifest};
+use std::cell::RefCell;
 use std::fs;
 use std::path::{Path, PathBuf};
 
 /// A journal that remembers which links were reverted.
 #[derive(Default)]
-pub(super) struct Reverted(pub(super) Vec<PathBuf>);
+pub(super) struct Reverted(pub(super) RefCell<Vec<PathBuf>>);
 
 impl Journal for Reverted {
-    fn link_planned(&mut self, _: &LinkRecord) -> Result<()> {
+    fn link_planned(&self, _: &LinkRecord) -> Result<()> {
         Ok(())
     }
-    fn link_stamped(&mut self, _: &Path, _: &FileStamp) -> Result<()> {
+    fn link_stamped(&self, _: &Path, _: &FileStamp) -> Result<()> {
         Ok(())
     }
-    fn link_reverted(&mut self, target: &Path) -> Result<()> {
-        self.0.push(target.to_path_buf());
+    fn link_reverted(&self, target: &Path) -> Result<()> {
+        self.0.borrow_mut().push(target.to_path_buf());
         Ok(())
     }
-    fn dir_planned(&mut self, _: &Path) -> Result<()> {
+    fn dir_planned(&self, _: &Path) -> Result<()> {
         Ok(())
     }
-    fn dirs_cleared(&mut self) -> Result<()> {
+    fn dirs_cleared(&self) -> Result<()> {
         Ok(())
     }
 }
@@ -62,7 +63,7 @@ fn repair_unlinks_an_orphan_and_restores_its_original_through_the_journal() {
     assert_eq!(outcome.links.backed_up, 1);
     assert_eq!(fs::read_to_string(&target).unwrap(), "original");
     assert!(links.links.is_empty());
-    assert_eq!(journal.0, vec![target]);
+    assert_eq!(*journal.0.borrow(), vec![target]);
     assert_eq!(outcome.papgt, PapgtOutcome::Untouched);
 }
 
@@ -83,7 +84,7 @@ fn repair_keeps_a_record_whose_source_is_present() {
     let mut journal = Reverted::default();
     repair(&fx.info, &mut links, &mut journal, &findings, Confirmed).unwrap();
     assert_eq!(links.links.len(), 1, "a healed link must stay recorded");
-    assert!(journal.0.is_empty());
+    assert!(journal.0.borrow().is_empty());
 }
 
 #[test]

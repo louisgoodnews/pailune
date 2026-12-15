@@ -9,6 +9,7 @@ pub mod guide;
 pub mod icon;
 mod intent;
 pub mod notify;
+mod reduce;
 mod shortcuts;
 mod startup;
 mod state;

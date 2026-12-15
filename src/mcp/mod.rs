@@ -38,7 +38,7 @@ impl Server {
     }
 
     /// Answers one message; `None` for notifications.
-    pub fn handle(&mut self, message: &Value) -> Option<Value> {
+    pub fn handle(&self, message: &Value) -> Option<Value> {
         let id = message.get("id").cloned()?;
         let method = message
             .get("method")
@@ -61,7 +61,7 @@ impl Server {
     }
 
     /// Runs a tool; failures are tool results with `isError`, as MCP asks.
-    fn call(&mut self, params: &Value) -> Value {
+    fn call(&self, params: &Value) -> Value {
         let name = params
             .get("name")
             .and_then(Value::as_str)
@@ -71,7 +71,7 @@ impl Server {
             let run = match op.read_only() {
                 true => read::run(&op, &self.paths, &self.config),
                 false => Engine::open(self.paths.clone(), self.config.clone())
-                    .and_then(|mut engine| engine.run(&op)),
+                    .and_then(|engine| engine.run(&op)),
             };
             run.map_err(|e| e.to_string())
         });
@@ -104,7 +104,7 @@ fn initialize(params: &Value) -> Value {
 
 /// Serves stdin/stdout until the client closes the connection.
 pub fn serve(paths: DataPaths, config: Config) -> ExitCode {
-    let mut server = Server::new(paths, config);
+    let server = Server::new(paths, config);
     let stdin = std::io::stdin();
     let mut stdout = std::io::stdout();
     for line in stdin.lock().lines().map_while(Result::ok) {

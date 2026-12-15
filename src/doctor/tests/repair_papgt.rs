@@ -12,23 +12,23 @@ use std::fs;
 struct Silent;
 
 impl Journal for Silent {
-    fn link_planned(&mut self, _: &crate::symlink::LinkRecord) -> crate::error::Result<()> {
+    fn link_planned(&self, _: &crate::symlink::LinkRecord) -> crate::error::Result<()> {
         Ok(())
     }
     fn link_stamped(
-        &mut self,
+        &self,
         _: &std::path::Path,
         _: &crate::symlink::FileStamp,
     ) -> crate::error::Result<()> {
         Ok(())
     }
-    fn link_reverted(&mut self, _: &std::path::Path) -> crate::error::Result<()> {
+    fn link_reverted(&self, _: &std::path::Path) -> crate::error::Result<()> {
         Ok(())
     }
-    fn dir_planned(&mut self, _: &std::path::Path) -> crate::error::Result<()> {
+    fn dir_planned(&self, _: &std::path::Path) -> crate::error::Result<()> {
         Ok(())
     }
-    fn dirs_cleared(&mut self) -> crate::error::Result<()> {
+    fn dirs_cleared(&self) -> crate::error::Result<()> {
         Ok(())
     }
 }

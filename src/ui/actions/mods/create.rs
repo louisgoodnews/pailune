@@ -49,10 +49,12 @@ impl PailuneApp {
         self.update_registry(|r| Ok(registry::merge(r, &scan, now)))?;
         crate::db::mods::record_install(&self.conn, &clean_name, "created", None, now)?;
         self.select(clean_name.clone())?;
-        self.notices.push(
+        self.notices = std::mem::take(&mut self.notices).push(
             Level::Success,
             "Mod created",
             &format!("Created '{clean_name}' with a format-3 JSON patch document"),
+            crate::db::now(),
+            std::time::Instant::now(),
         );
         Ok(Some(StatusLine::new(
             Level::Success,

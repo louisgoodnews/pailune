@@ -56,7 +56,7 @@ pub struct DbJournal<'a> {
 }
 
 impl crate::symlink::journal::Journal for DbJournal<'_> {
-    fn link_planned(&mut self, record: &LinkRecord) -> Result<()> {
+    fn link_planned(&self, record: &LinkRecord) -> Result<()> {
         let lossy = |p: &PathBuf| p.to_string_lossy().into_owned();
         self.conn.execute(
             "INSERT INTO links (target, source, backup) VALUES (?1, ?2, ?3)
@@ -71,7 +71,7 @@ impl crate::symlink::journal::Journal for DbJournal<'_> {
         Ok(())
     }
 
-    fn link_stamped(&mut self, target: &std::path::Path, stamp: &FileStamp) -> Result<()> {
+    fn link_stamped(&self, target: &std::path::Path, stamp: &FileStamp) -> Result<()> {
         self.conn.execute(
             "UPDATE links SET stamp_size = ?2, stamp_mtime = ?3 WHERE target = ?1",
             params![
@@ -83,7 +83,7 @@ impl crate::symlink::journal::Journal for DbJournal<'_> {
         Ok(())
     }
 
-    fn link_reverted(&mut self, target: &std::path::Path) -> Result<()> {
+    fn link_reverted(&self, target: &std::path::Path) -> Result<()> {
         self.conn.execute(
             "DELETE FROM links WHERE target = ?1",
             [target.to_string_lossy()],
@@ -91,7 +91,7 @@ impl crate::symlink::journal::Journal for DbJournal<'_> {
         Ok(())
     }
 
-    fn dir_planned(&mut self, dir: &std::path::Path) -> Result<()> {
+    fn dir_planned(&self, dir: &std::path::Path) -> Result<()> {
         self.conn.execute(
             "INSERT INTO created_dirs (path) VALUES (?1)",
             [dir.to_string_lossy()],
@@ -99,7 +99,7 @@ impl crate::symlink::journal::Journal for DbJournal<'_> {
         Ok(())
     }
 
-    fn dirs_cleared(&mut self) -> Result<()> {
+    fn dirs_cleared(&self) -> Result<()> {
         self.conn.execute("DELETE FROM created_dirs", [])?;
         Ok(())
     }

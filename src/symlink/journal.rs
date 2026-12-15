@@ -12,13 +12,13 @@ use std::path::Path;
 /// Receives manifest changes as they happen.
 pub trait Journal {
     /// A link is about to be created (its original may be moved to `.bak`).
-    fn link_planned(&mut self, record: &LinkRecord) -> Result<()>;
+    fn link_planned(&self, record: &LinkRecord) -> Result<()>;
     /// A hard link or copy was placed; its stamp proves ownership later.
-    fn link_stamped(&mut self, target: &Path, stamp: &super::FileStamp) -> Result<()>;
+    fn link_stamped(&self, target: &Path, stamp: &super::FileStamp) -> Result<()>;
     /// A link was reverted and no longer needs tracking.
-    fn link_reverted(&mut self, target: &Path) -> Result<()>;
+    fn link_reverted(&self, target: &Path) -> Result<()>;
     /// A directory is about to be created to host links.
-    fn dir_planned(&mut self, dir: &Path) -> Result<()>;
+    fn dir_planned(&self, dir: &Path) -> Result<()>;
     /// All created directories were cleaned up.
-    fn dirs_cleared(&mut self) -> Result<()>;
+    fn dirs_cleared(&self) -> Result<()>;
 }

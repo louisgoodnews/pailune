@@ -65,5 +65,5 @@ fn confirmed_repair_unlinks_the_orphan_found_by_scan() {
     assert_eq!(outcome.links.linked, 1);
     assert!(links.links.is_empty());
     assert_eq!(fs::read_to_string(&target).unwrap(), "original");
-    assert_eq!(journal.0, vec![target]);
+    assert_eq!(*journal.0.borrow(), vec![target]);
 }

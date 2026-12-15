@@ -67,10 +67,12 @@ impl PailuneApp {
             field_name.unwrap_or("field").to_string()
         };
 
-        self.notices.push(
+        self.notices = std::mem::take(&mut self.notices).push(
             Level::Success,
             "Change added to mod",
             &format!("Added change on {record_name} ({label}) to mod '{clean}'"),
+            crate::db::now(),
+            std::time::Instant::now(),
         );
 
         Ok(Some(StatusLine::new(

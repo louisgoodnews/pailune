@@ -416,7 +416,6 @@ src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/funct
 src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/struct_Collection.md
 src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/struct_Member.md
 src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/struct_UpdatePlan.md
-src/nexus/download/counting.rs: missing docs/src/pailune/nexus/download/counting/struct_Counting.md
 src/nexus/download/fetch.rs: missing docs/src/pailune/nexus/download/fetch/const_ATTEMPTS.md
 src/nexus/download/fetch.rs: missing docs/src/pailune/nexus/download/fetch/function_attempt.md
 src/nexus/download/fetch.rs: missing docs/src/pailune/nexus/download/fetch/function_check_expiry.md
@@ -429,7 +428,6 @@ src/nexus/download/types.rs: missing docs/src/pailune/nexus/download/types/type_
 src/nexus/download/verify.rs: missing docs/src/pailune/nexus/download/verify/enum_Integrity.md
 src/nexus/download/verify.rs: missing docs/src/pailune/nexus/download/verify/function_md5_hex.md
 src/nexus/download/verify.rs: missing docs/src/pailune/nexus/download/verify/function_verify.md
-src/nexus/download/verify.rs: missing docs/src/pailune/nexus/download/verify/struct_Md5Writer.md
 src/nexus/handler/desktop.rs: missing docs/src/pailune/nexus/handler/desktop/const_DESKTOP_FILE.md
 src/nexus/handler/desktop.rs: missing docs/src/pailune/nexus/handler/desktop/const_MIME.md
 src/nexus/handler/desktop.rs: missing docs/src/pailune/nexus/handler/desktop/function_applications_dir.md

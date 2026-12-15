@@ -49,10 +49,11 @@ impl SettingsDraft {
         self.config != *config || std::path::Path::new(self.game_dir.trim()) != config.game.dir
     }
 
-    /// Resets one category to its defaults (the game folder is kept).
-    pub fn reset(&mut self, page: SettingsPage) {
+    /// Resets one category to its defaults (the game folder is kept). Returns the new draft.
+    pub fn reset(&self, page: SettingsPage) -> Self {
         let defaults = Config::default();
-        let config = &mut self.config;
+        let mut next = self.clone();
+        let config = &mut next.config;
         match page {
             SettingsPage::Appearance => config.ui = defaults.ui,
             SettingsPage::Behavior => config.behavior = defaults.behavior,
@@ -69,6 +70,7 @@ impl SettingsDraft {
             }
             SettingsPage::Diagnostics => {}
         }
+        next
     }
 }
 

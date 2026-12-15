@@ -99,7 +99,7 @@ impl PailuneApp {
                 Ok(Some(StatusLine::new(Level::Info, "Cleared visual canvas")))
             }
             CreatorAction::DeleteNode(id) => {
-                self.creator.graph.remove_node(&id);
+                self.creator.graph = self.creator.graph.clone().remove_node(&id);
                 if self.creator.selected_node.as_deref() == Some(&id) {
                     self.creator.selected_node = None;
                 }
