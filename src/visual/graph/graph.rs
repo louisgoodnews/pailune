@@ -93,26 +93,7 @@ impl Graph {
         Ok(())
     }
 
-    pub fn disconnect(
-        &mut self,
-        from_node: &str,
-        from_socket: &str,
-        to_node: &str,
-        to_socket: &str,
-    ) {
-        self.connections.retain(|c| {
-            !(c.from_node == from_node
-                && c.from_socket == from_socket
-                && c.to_node == to_node
-                && c.to_socket == to_socket)
-        });
-    }
-
     pub fn find_node(&self, id: &str) -> Option<&Node> {
         self.nodes.iter().find(|n| n.id == id)
-    }
-
-    pub fn find_node_mut(&mut self, id: &str) -> Option<&mut Node> {
-        self.nodes.iter_mut().find(|n| n.id == id)
     }
 }
