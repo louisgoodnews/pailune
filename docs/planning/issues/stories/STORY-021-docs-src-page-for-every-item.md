@@ -2,7 +2,7 @@
 id: STORY-021
 type: story
 title: "Write a docs/src page for every top-level item"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: EPIC-018
@@ -36,7 +36,12 @@ updated: 2026-12-15
 
 ## Resolution
 
-Not started.
+In progress. 189 pages are added under `docs/src/pailune/` for the items the split exposed (148
+functions, 35 consts, 5 structs, 1 type), following `docs/templates/item-doc.md`. These are merged on
+`integrate/story-019`.
+
+Open: the pre-existing "missing docs/src" entries are still in `scripts/source/baseline.txt`. The
+story is done when a page exists for every top-level item and those entries are removed.
 
 ## Notes
 

@@ -2,7 +2,7 @@
 id: STORY-020
 type: story
 title: "Document every top-level item and file header"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-018
@@ -36,7 +36,14 @@ does line by line.
 
 ## Resolution
 
-Not started.
+In progress. The three items the split exposed are documented: `SUPPORT` and `TASKS` in
+`src/ui/guide/topics/`, and `change_row` in `src/ui/views/json_editor/changes/byte_row.rs`, where a
+plain `//` line had sat between the `///` block and the item. These are merged on
+`integrate/story-019`.
+
+Open: the 121 "has no /// doc comment" entries that predate the split are still in
+`scripts/source/baseline.txt`, and so are the 13 files without a `//!` header. The story is done when
+those are written and their baseline entries removed.
 
 ## Notes
 

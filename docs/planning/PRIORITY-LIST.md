@@ -12,10 +12,10 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 4 | [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) | Archive overlay and data tables | epic | high | - | ready | - |
 | 5 | [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) | Nexus Mods integration | epic | high | - | ready | - |
 | 6 | [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) | Nexus collections | epic | high | - | ready | - |
-| 7 | [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) | Code restructuring to comply with the coding rules | epic | high | - | backlog | - |
+| 7 | [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) | Code restructuring to comply with the coding rules | epic | high | - | in-progress | - |
 | 8 | [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) | Phase 20: data safety and usability | epic | high | - | backlog | - |
 | 9 | [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) | Split .rs files over 150 lines | story | high | - | in-progress | - |
-| 10 | [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) | Document every top-level item and file header | story | high | - | backlog | STORY-019 |
+| 10 | [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) | Document every top-level item and file header | story | high | - | in-progress | STORY-019 |
 | 11 | [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) | Move tests into each module's tests/ directory | story | high | - | in-progress | STORY-019 |
 | 12 | [STORY-024](issues/stories/STORY-024-reopen-and-save-creator-projects.md) | Reopen and save creator projects | story | high | - | backlog | - |
 | 13 | [STORY-025](issues/stories/STORY-025-dry-run-before-creator-apply.md) | Dry run before Creator Apply | story | high | - | backlog | - |
@@ -30,7 +30,7 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 22 | [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) | Nexus collection archive support | gap | medium | - | open | - |
 | 23 | [GAP-004](issues/gaps/GAP-004-docs-and-layout-table-counts-disagree.md) | Docs and table layouts disagree on the table count | gap | medium | - | open | - |
 | 24 | [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) | Platform agnosticism | story | medium | - | backlog | - |
-| 25 | [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) | Write a docs/src page for every top-level item | story | medium | - | backlog | STORY-019 |
+| 25 | [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) | Write a docs/src page for every top-level item | story | medium | - | in-progress | STORY-019 |
 | 26 | [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) | Remove stateful methods and enforce nesting depth | story | medium | - | backlog | STORY-019 |
 | 27 | [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) | MCP and CLI parity | story | medium | - | backlog | STORY-024, STORY-026 |
 | 28 | [STORY-029](issues/stories/STORY-029-mod-requirements-and-conflict-metadata.md) | Mod requirements and conflict metadata | story | medium | - | backlog | - |

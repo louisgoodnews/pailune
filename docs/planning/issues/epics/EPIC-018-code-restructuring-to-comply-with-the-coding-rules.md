@@ -2,7 +2,7 @@
 id: EPIC-018
 type: epic
 title: "Code restructuring to comply with the coding rules"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 milestone: null
@@ -51,7 +51,9 @@ The nesting count is an estimate. No checker measures nesting yet, so STORY-023 
 
 ## Resolution
 
-Not started. The gaps and their counts are recorded above; the stories carry the work.
+In progress. STORY-019 has its 150-line split merged; STORY-020 and STORY-021 have the items
+exposed by the split documented, and their pre-existing baseline entries are still open; STORY-022
+(test move) is in progress; STORY-023 is not started.
 
 ## Notes
 

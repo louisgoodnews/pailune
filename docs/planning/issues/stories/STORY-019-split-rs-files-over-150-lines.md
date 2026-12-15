@@ -41,11 +41,13 @@ In progress. The five split branches (group A, B, C1, C2, D) are merged on `inte
 and build. Clippy and the 187 tests pass. The 150-line limit is met: no `.rs` file is over 150
 lines, and the 104 "more than 150 lines" entries are gone from `scripts/source/baseline.txt`.
 
-Open: `scripts/check.sh` still fails at the source check with 231 documentation problems. The split
-made items visible that were nested in inline test modules or inline modules before, so they are
-now top-level items in files. Owner decision needed: write `///` and docs pages for them now, or
-record them as known problems until STORY-020, STORY-021 and STORY-022 move them.
-Recording them in the baseline was not done, because the baseline must not hide new problems.
+The split exposed 192 documentation problems that were not in the baseline. They are cleared by the
+STORY-020 and STORY-021 work (merged on `integrate/story-019`), so `scripts/source/check_source.py`
+passes with 1198 known problems in the baseline.
+
+Open: `scripts/check.sh` has not yet been run in full on the merged tree. The acceptance criterion
+stays open until it passes. It depends on STORY-022, whose remaining `#[cfg(test)]` cleanup is still
+in progress.
 
 ## Notes
 
