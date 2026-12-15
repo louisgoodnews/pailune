@@ -3,6 +3,8 @@
 
 use crate::tables::format3::Intent;
 
+pub(crate) use crate::tables::registry::layouts;
+
 mod dropset;
 mod fixtures;
 mod layouts;

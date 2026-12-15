@@ -1,5 +1,7 @@
 //! Tests of the index parser against the worked example in `docs/paz-format.md`.
 
+use super::types::PazInfo;
+
 use super::*;
 
 /// `0013/0.pamt`, transcribed from `docs/paz-format.md` §5.4.

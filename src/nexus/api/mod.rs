@@ -11,3 +11,6 @@ use agent::encode;
 use agent::explain;
 pub use client::Client;
 pub use client::DEFAULT_API;
+
+#[cfg(test)]
+mod tests;

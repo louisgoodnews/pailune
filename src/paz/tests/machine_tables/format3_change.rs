@@ -32,7 +32,7 @@ fn raw_field_change_on_the_real_item_table() {
         changes,
         fields: Vec::new(),
     };
-    let report = crate::patch::apply::apply(&mut patched, &patch, Some(&head), true, false);
+    let report = crate::patch::apply::tests::apply(&mut patched, &patch, Some(&head), true, false);
     assert!(
         report.failed.is_empty() && report.applied == 1,
         "{report:?}"

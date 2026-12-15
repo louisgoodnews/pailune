@@ -8,16 +8,8 @@ mod list;
 mod list_edits;
 mod parse;
 
-#[cfg(test)]
-use super::{body, decode, encode};
 pub use apply::apply;
-#[cfg(test)]
-pub use list::add_list_item;
-#[cfg(test)]
-pub use list::delete_list_item;
 pub use list::delete_list_item_edits;
-#[cfg(test)]
-pub use list::duplicate_list_item;
 use list::find_list_in_object;
 pub use list_edits::add_list_item_edits;
 pub use list_edits::duplicate_list_item_edits;

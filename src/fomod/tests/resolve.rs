@@ -1,5 +1,7 @@
 //! Tests for resolving an installer's choices into files.
 
+use crate::fomod::parse::parse;
+
 use super::super::resolve::default_selection;
 use super::super::*;
 use super::XML;

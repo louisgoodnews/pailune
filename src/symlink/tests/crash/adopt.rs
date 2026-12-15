@@ -17,7 +17,7 @@ fn orphan_links_from_older_runs_are_adopted() {
     write(&fx.sources.join("unused"), "");
     let link_plan = plan::build(&fx.config, &fx.staging, &enabled_registry(&fx)).unwrap();
     let mut manifest = Manifest::default();
-    let mut journal = crate::symlink::journal::NullJournal;
+    let mut journal = crate::symlink::tests::NullJournal;
     let report = deploy::deploy(
         &link_plan,
         &[fx.staging.as_path()],

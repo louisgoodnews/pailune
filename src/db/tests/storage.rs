@@ -1,8 +1,8 @@
 //! SQLite persistence.
 
+use crate::mod_engine::install;
 use crate::mod_engine::model::ModKind;
 use crate::mod_engine::tests::fixture;
-use crate::mod_engine::{install, registry};
 use crate::symlink::Manifest;
 
 #[test]
@@ -16,7 +16,10 @@ fn database_round_trips_state() {
     install::import(&fx.sources.join("Overlay"), &fx.staging).unwrap();
     let mut conn = db::open(&fx.staging.with_file_name("test.sqlite3")).unwrap();
     let staging = fx.staging.clone();
-    let reg = db::mods::update(&mut conn, |r| registry::sync(r, &staging, 5)).unwrap();
+    let reg = db::mods::update(&mut conn, |r| {
+        crate::mod_engine::tests::sync(r, &staging, 5)
+    })
+    .unwrap();
     assert_eq!(reg.mods[0].kind, ModKind::Asi);
     let origin = NexusRef {
         mod_id: 1,
@@ -43,7 +46,7 @@ fn database_round_trips_state() {
         }],
         created_dirs: vec!["/g/d".into()],
     };
-    db::links::save(&mut conn, &manifest).unwrap();
+    super::save(&mut conn, &manifest).unwrap();
     assert_eq!(db::links::load(&conn).unwrap(), manifest);
 
     let profile = Profile {

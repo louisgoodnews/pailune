@@ -2,7 +2,7 @@
 
 use crate::mod_engine::tests::{enabled_registry, fixture};
 use crate::mod_engine::{install, plan};
-use crate::symlink::journal::NullJournal;
+use crate::symlink::tests::NullJournal;
 use crate::symlink::{Manifest, deploy, undeploy};
 use std::fs;
 

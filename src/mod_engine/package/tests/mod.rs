@@ -1,5 +1,7 @@
 //! Unit tests for the `package` module.
 
+use std::fs;
+
 use super::*;
 
 /// Test bump version string.

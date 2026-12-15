@@ -1,7 +1,7 @@
 //! Read-only checks against the locally installed game
 //! (`cargo test -- --ignored`). Nothing is written.
 
-use super::{Encryption, extract, pamt, papgt, paver};
+use crate::paz::{Encryption, extract, pamt, papgt, paver};
 use std::fs;
 use std::path::PathBuf;
 
@@ -93,7 +93,7 @@ fn extract_for_inspection() {
 #[test]
 #[ignore = "reads the local game installation"]
 fn textures_match_the_pathc() {
-    use super::{Compression, dds, pathc};
+    use crate::paz::{Compression, dds, pathc};
     let game = game_dir();
     let raw_table = fs::read(game.join("meta/0.pathc")).unwrap();
     let table = pathc::parse(&raw_table).unwrap();
@@ -125,7 +125,7 @@ fn textures_match_the_pathc() {
                 .collect();
             assert_eq!(m.to_vec(), stamped, "{vpath} chunk sizes");
             let decoded = dds::decode(&stored, record.orig_size as usize).unwrap();
-            if dds::raw_chunk_sizes(&info) == m {
+            if dds::tests::raw_chunk_sizes(&info) == m {
                 let class = u32::from_le_bytes(stored[124..128].try_into().unwrap());
                 assert_eq!(
                     dds::encode_raw(&decoded, class).unwrap().0,

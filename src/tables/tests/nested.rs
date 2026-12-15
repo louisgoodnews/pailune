@@ -71,7 +71,7 @@ fn nested_fields_and_table_index_rewriting() {
 
     let layout_res: std::result::Result<&Table, String> = Ok(&table);
     let changes =
-        format3::change(&layout_res, &body, helm_record, &intent).expect("changes produced");
+        format3::tests::change(&layout_res, &body, helm_record, &intent).expect("changes produced");
     // Should produce 2 changes (one for elem 0, one for elem 1)
     assert_eq!(changes.len(), 2);
     // Elem 0 had tags len = 4 + 2*4 = 12 bytes; new is 4 bytes [0, 0, 0, 0] (delta = -8)

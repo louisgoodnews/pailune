@@ -1,5 +1,7 @@
 //! Unit tests for the `archive` module.
 
+use std::path::Path;
+
 use super::super::*;
 
 /// `tests/fixtures/sample.rar` (from the MIT/Apache `unrar` crate) holds `.gitignore`.

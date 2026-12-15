@@ -1,6 +1,7 @@
 //! Tests for the installer failures: broken XML and a broken installer.
 
-use super::super::*;
+use crate::fomod::parse::parse;
+
 use super::write_mod;
 use std::fs;
 

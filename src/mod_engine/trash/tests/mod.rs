@@ -1,5 +1,8 @@
 //! Unit tests for the `trash` module.
 
+use crate::mod_engine::model::{ModEntry, NexusRef};
+use std::fs;
+
 use super::*;
 use crate::mod_engine::model::ModKind;
 

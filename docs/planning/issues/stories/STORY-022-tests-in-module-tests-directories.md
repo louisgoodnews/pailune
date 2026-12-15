@@ -45,17 +45,21 @@ In progress. Done:
   `fixture`, `write` and `enabled_registry` in `mod_engine::tests`, `wait_all` in `jobs::tests`,
   `app` and `settle` in `ui::tests`, and the overlay and JSON fixtures in `overlay::tests` and
   `overlay::patches::tests`. Deployment, crash and screen tests keep their directory structure.
+- No `#[cfg(test)]` block remains outside a `tests/` directory. The 36 test-only `use` lines are
+  removed, and the test-only items (`save`, `sync`, `Client::new`, `TEST_LOCK`, `apply`,
+  `reencrypt`, `NullJournal`) moved into their module's `tests/`. The `machine` and `apply_safety`
+  modules moved to `paz/tests/`, `patch/tests/` and `overlay/tests/`. Each `mod tests;` declaration
+  points into a `tests/` directory. Private production items that tests need are re-exported from
+  the owning `tests` module with `pub(crate)`, never from production code.
 - Test count is unchanged: 187 passing, 26 ignored. Clippy is clean.
 
 Still open:
-- About 36 `use` lines and a few items are test-only but still sit in production files, gated with
-  `#[cfg(test)]`: for example `sync` in `mod_engine/registry/merge.rs`, the `TEST_LOCK` static in
-  `nexus/limits.rs`, and `new`/`save`/`reencrypt` helpers. Removing the gate breaks about 118 test
-  references, so these move in a separate change that rewrites the test imports.
 - `tests/` at the crate root holds only `fixtures/`. Integration tests are not checked yet.
+- `scripts/source/baseline.txt` still lists 27 problems that this change fixed. The checker reports
+  them as "fixed, remove from baseline.txt". They are left for the documentation change to remove.
 
 `scripts/check.sh` still fails on 192 documentation problems in non-test code (STORY-020 and
-STORY-021).
+STORY-021). This change adds none.
 
 ## Notes
 

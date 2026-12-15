@@ -25,13 +25,7 @@ pub mod vanilla;
 pub mod write;
 
 #[cfg(test)]
-mod machine;
-#[cfg(test)]
-mod machine_overlay;
-#[cfg(test)]
-mod machine_tables;
-#[cfg(test)]
-mod machine_validate;
+mod tests;
 
 /// Compression of an archive entry (flags bits 0–3).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -50,35 +50,6 @@ pub fn restamp_shared(conn: &Connection, source: &std::path::Path) -> Result<()>
         })
 }
 
-/// Replaces the stored manifest (tests; jobs use [`DbJournal`]).
-#[cfg(test)]
-pub fn save(conn: &mut Connection, manifest: &Manifest) -> Result<()> {
-    let lossy = |p: &PathBuf| p.to_string_lossy().into_owned();
-    let tx = conn.transaction()?;
-    tx.execute("DELETE FROM links", [])?;
-    tx.execute("DELETE FROM created_dirs", [])?;
-    manifest.links.iter().try_for_each(|r| {
-        tx.execute(
-            "INSERT INTO links (target, source, backup, stamp_size, stamp_mtime)
-             VALUES (?1, ?2, ?3, ?4, ?5)",
-            params![
-                lossy(&r.target),
-                lossy(&r.source),
-                r.backup.as_ref().map(lossy),
-                r.stamp.map(|s| s.size as i64),
-                r.stamp.map(|s| s.modified_ns)
-            ],
-        )
-        .map(|_| ())
-    })?;
-    manifest.created_dirs.iter().try_for_each(|dir| {
-        tx.execute("INSERT INTO created_dirs (path) VALUES (?1)", [lossy(dir)])
-            .map(|_| ())
-    })?;
-    tx.commit()?;
-    Ok(())
-}
-
 /// Persists manifest changes to the database as they happen.
 pub struct DbJournal<'a> {
     pub conn: &'a Connection,

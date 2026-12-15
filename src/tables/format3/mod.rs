@@ -12,11 +12,11 @@ mod matches;
 mod names;
 mod resolve;
 mod target;
+#[cfg(test)]
+pub(crate) mod tests;
 mod types;
 mod wildcard;
 
 pub use super::format3_read::{is_format3, parse};
-#[cfg(test)]
-pub(crate) use change::change;
 pub use resolve::{resolve, with_fields};
 pub use types::{FieldPatch, Intent};

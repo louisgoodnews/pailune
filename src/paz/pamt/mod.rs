@@ -9,5 +9,3 @@ mod types;
 pub(crate) use names::full_name;
 pub use parse::parse;
 pub use types::FileRecord;
-#[cfg(test)]
-pub use types::PazInfo;

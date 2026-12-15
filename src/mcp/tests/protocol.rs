@@ -24,7 +24,7 @@ fn speaks_mcp_and_manages_mods() {
         .unwrap();
     assert_eq!(
         listed["result"]["tools"].as_array().unwrap().len(),
-        tools::TOOLS.len()
+        crate::mcp::tools::tests::TOOLS.len()
     );
     let unknown = server
         .handle(&json!({"jsonrpc": "2.0", "id": 3, "method": "nope"}))

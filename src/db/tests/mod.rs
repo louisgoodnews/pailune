@@ -19,3 +19,6 @@ fn concurrent_first_open() {
 }
 
 mod storage;
+
+mod manifest;
+pub(crate) use manifest::save;

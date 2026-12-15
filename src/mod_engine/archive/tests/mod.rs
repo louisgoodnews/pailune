@@ -1,5 +1,8 @@
 //! Unit tests for the `archive` module.
 
+use std::fs;
+use std::path::Path;
+
 use super::*;
 
 /// Detects kinds and unsafe paths.

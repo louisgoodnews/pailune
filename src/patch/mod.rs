@@ -14,9 +14,7 @@ pub mod text;
 pub mod xml;
 
 #[cfg(test)]
-mod apply_safety;
-#[cfg(test)]
-mod machine;
+mod tests;
 
 /// Where a change applies.
 #[derive(Debug, Clone, PartialEq, Eq)]

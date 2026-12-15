@@ -2,7 +2,7 @@
 //! folder from the live (vanilla) metadata. Reads the game, writes nothing
 //! there. `PYLUNE_TEST_MOD=<raw mod folder> PYLUNE_OUT=<dir> cargo test -- --ignored`.
 
-use super::{OverlayInput, build};
+use crate::overlay::{OverlayInput, build};
 use crate::paz::{extract, pamt, papgt};
 use std::fs;
 use std::path::PathBuf;

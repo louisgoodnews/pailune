@@ -109,15 +109,5 @@ pub fn encode(template: &Header, body: &[u8], nonce: [u8; 16]) -> Result<Vec<u8>
     Ok(out)
 }
 
-/// Re-encrypts an unchanged compressed payload (same nonce): the exact
-/// original file, if the format is understood.
-#[cfg(test)]
-pub fn reencrypt(header: &Header, compressed: &[u8]) -> Result<Vec<u8>> {
-    let key = crypto::key(header.version).ok_or_else(|| invalid("unknown save version"))?;
-    let mut data = compressed.to_vec();
-    crypto::apply(&key, &header.nonce, &mut data);
-    Ok(header.raw.iter().copied().chain(data).collect())
-}
-
 #[cfg(test)]
 pub(crate) mod tests;

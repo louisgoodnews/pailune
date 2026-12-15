@@ -1,5 +1,7 @@
 //! Unit tests for the `parse` module.
 
+use crate::patch::{Anchor, Edit};
+
 use super::*;
 
 /// Parses the documented dialects.

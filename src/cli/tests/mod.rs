@@ -1,5 +1,8 @@
 //! Unit tests for the `cli` module.
 
+use crate::cli::dispatch::op;
+use crate::cli::ops::Op;
+
 use super::*;
 use clap::Parser;
 

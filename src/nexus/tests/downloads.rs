@@ -13,7 +13,7 @@ use std::sync::Arc;
 /// A download installs through the API, updates are found, and a bad key is reported.
 #[test]
 fn downloads_installs_and_finds_updates_through_the_api() {
-    let _serial = crate::nexus::limits::TEST_LOCK
+    let _serial = crate::nexus::limits::tests::TEST_LOCK
         .lock()
         .unwrap_or_else(|p| p.into_inner());
     let fx = fixture();
