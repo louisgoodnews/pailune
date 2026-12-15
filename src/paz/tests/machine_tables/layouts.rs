@@ -9,7 +9,7 @@ use std::fs;
 #[ignore = "reads the local game installation"]
 fn shipped_table_layouts_match_the_game() {
     let dir = game_dir().join("0008");
-    let index = pamt::parse(&fs::read(dir.join("0.pamt")).unwrap()).unwrap();
+    let index = pamt::parse("0008", &fs::read(dir.join("0.pamt")).unwrap()).unwrap();
     let layouts = crate::tables::tests::layouts();
     let mut failures = Vec::new();
     layouts.tables.iter().for_each(|(name, table)| {

@@ -9,7 +9,7 @@ use std::fs;
 #[ignore = "reads the local game installation"]
 fn raw_field_change_on_the_real_item_table() {
     let dir = game_dir().join("0008");
-    let index = pamt::parse(&fs::read(dir.join("0.pamt")).unwrap()).unwrap();
+    let index = pamt::parse("0008", &fs::read(dir.join("0.pamt")).unwrap()).unwrap();
     let read = |p: &str| extract::extract(&dir, p, &index.files[p]).unwrap();
     let body = read("gamedata/binarystaticinfo__/bin/iteminfo.staticinfobody");
     let head = read("gamedata/binarystaticinfo__/bin/iteminfo.staticinfoheader");

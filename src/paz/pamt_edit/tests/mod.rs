@@ -32,13 +32,13 @@ fn redirected_records_point_into_the_added_archive() {
     let redirects = BTreeMap::from([("gamedata/bin/b.body".to_string(), entry)]);
     let (index, number) = redirect(&vanilla.pamt, added, &redirects).unwrap();
     assert_eq!(number, 1);
-    let parsed = pamt::parse(&index).unwrap();
+    let parsed = pamt::parse("", &index).unwrap();
     let b = parsed.files["gamedata/bin/b.body"];
     assert_eq!(
         (b.paz_index, b.offset, b.stored_size, b.orig_size, b.flags),
         (1, 32, 7, 9, 2)
     );
-    let before = pamt::parse(&vanilla.pamt).unwrap();
+    let before = pamt::parse("", &vanilla.pamt).unwrap();
     assert_eq!(
         parsed.files["gamedata/bin/a.body"],
         before.files["gamedata/bin/a.body"]

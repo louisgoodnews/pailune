@@ -12,7 +12,7 @@ pub fn read_table_raw(game_dir: &Path, stem: &str) -> Result<(Vec<u8>, Vec<u8>)>
     let pamt_path = group_dir.join("0.pamt");
     let pamt_bytes = fs::read(&pamt_path)
         .map_err(|e| PailuneError::Invalid(format!("could not read 0.pamt: {e}")))?;
-    let index = pamt::parse(&pamt_bytes)?;
+    let index = pamt::parse("0008", &pamt_bytes)?;
 
     let body_path = format!("gamedata/binarystaticinfo__/bin/{stem}.staticinfobody");
     let header_path = format!("gamedata/binarystaticinfo__/bin/{stem}.staticinfoheader");

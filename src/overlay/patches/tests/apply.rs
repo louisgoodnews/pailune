@@ -95,7 +95,8 @@ fn json_patches_apply_in_load_order_and_revert() {
         .name
         .clone();
     let overlay =
-        crate::paz::pamt::parse(&fs::read(game.join(first).join("0.pamt")).unwrap()).unwrap();
+        crate::paz::pamt::parse(&first, &fs::read(game.join(&first).join("0.pamt")).unwrap())
+            .unwrap();
     assert!(overlay.files.contains_key(BODY) && overlay.files.contains_key(HEADER));
     let log = db::events::recent(&conn, 50, Some("C Broken")).unwrap();
     assert!(

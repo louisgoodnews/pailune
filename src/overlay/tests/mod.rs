@@ -31,7 +31,7 @@ pub(crate) fn game_lookup_bytes(game: &Path, vpath: &str) -> Option<Vec<u8>> {
     let table = papgt::parse(&fs::read(game.join("meta/0.papgt")).ok()?).ok()?;
     table.groups.iter().find_map(|g| {
         let dir = game.join(&g.name);
-        let index = pamt::parse(&fs::read(dir.join("0.pamt")).ok()?).ok()?;
+        let index = pamt::parse(&g.name, &fs::read(dir.join("0.pamt")).ok()?).ok()?;
         let record = index.files.get(vpath)?;
         extract::extract(&dir, vpath, record).ok()
     })

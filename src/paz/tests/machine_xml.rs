@@ -13,12 +13,12 @@ pub fn encrypted_xml(game: &Path, groups: &[String]) -> (String, String, Vec<u8>
         .iter()
         .find_map(|group| {
             let dir = game.join(group);
-            let index = pamt::parse(&fs::read(dir.join("0.pamt")).unwrap()).unwrap();
+            let index = pamt::parse(group, &fs::read(dir.join("0.pamt")).unwrap()).unwrap();
             index
                 .files
                 .iter()
                 .filter(|(p, r)| {
-                    p.contains(".#")
+                    p.ends_with(".xml")
                         && Encryption::from_flags(r.flags) == Encryption::ChaCha20
                         && r.orig_size < 200_000
                 })

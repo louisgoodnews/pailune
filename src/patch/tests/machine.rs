@@ -10,7 +10,7 @@ fn reads_the_item_table() {
     let game = crate::steam::library::find_game(crate::config::CRIMSON_DESERT_APP_ID)
         .expect("game installed");
     let group = game.join("0008");
-    let index = pamt::parse(&fs::read(group.join("0.pamt")).unwrap()).unwrap();
+    let index = pamt::parse("0008", &fs::read(group.join("0.pamt")).unwrap()).unwrap();
     let base = "gamedata/binarystaticinfo__/bin/iteminfo";
     let read = |ext: &str| {
         let vpath = format!("{base}.{ext}");

@@ -25,7 +25,11 @@ fn parses_the_installed_archives() {
     let total: usize = present
         .iter()
         .map(|g| {
-            let index = pamt::parse(&fs::read(game.join(&g.name).join("0.pamt")).unwrap()).unwrap();
+            let index = pamt::parse(
+                &g.name,
+                &fs::read(game.join(&g.name).join("0.pamt")).unwrap(),
+            )
+            .unwrap();
             assert_eq!(
                 index.crc, g.pamt_crc,
                 "group {} registered with a different checksum",
@@ -62,7 +66,7 @@ fn extract_for_inspection() {
     let table = papgt::parse(&fs::read(game.join("meta/0.papgt")).unwrap()).unwrap();
     let found = table.groups.iter().find_map(|g| {
         let dir = game.join(&g.name);
-        let index = pamt::parse(&fs::read(dir.join("0.pamt")).ok()?).ok()?;
+        let index = pamt::parse(&g.name, &fs::read(dir.join("0.pamt")).ok()?).ok()?;
         index.files.get(&vpath).map(|r| (dir.clone(), *r))
     });
     let (dir, record) = found.expect("file exists");
@@ -84,10 +88,9 @@ fn textures_match_the_pathc() {
     let raw_table = fs::read(game.join("meta/0.pathc")).unwrap();
     let table = pathc::parse(&raw_table).unwrap();
     assert_eq!(pathc::serialize(&table), raw_table, "PATHC round trip");
-    let index = pamt::parse(&fs::read(game.join("0012/0.pamt")).unwrap()).unwrap();
-    // Group 0012's extension ID 3 is `.dds`: all 25 850 of its records match a
-    // PATHC key as `stem.dds` (IDs are local to each group, see paz-format §5.2.1).
-    const DDS_ID: &str = ".#3";
+    // Group 0012 extension ID 3 is `.dds` (paz-format §5.2.1).
+    const DDS_ID: &str = ".dds";
+    let index = pamt::parse("0012", &fs::read(game.join("0012/0.pamt")).unwrap()).unwrap();
     let mut textures: Vec<_> = index
         .files
         .iter()

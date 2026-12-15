@@ -36,5 +36,10 @@ fn papgt_finding(info: &SteamInfo) -> Option<Finding> {
 /// The checksum recorded in the `0.pamt` of the group in `dir`, if it parses.
 pub(super) fn index_crc(dir: &Path) -> Option<u32> {
     let data = fs::read(dir.join("0.pamt")).ok()?;
-    pamt::parse(&data).ok().map(|index| index.crc)
+    pamt::parse(
+        dir.file_name().and_then(|n| n.to_str()).unwrap_or_default(),
+        &data,
+    )
+    .ok()
+    .map(|index| index.crc)
 }

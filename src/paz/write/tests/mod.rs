@@ -31,7 +31,7 @@ fn written_groups_parse_and_extract() {
         .collect();
     let group = build(files);
     assert_eq!(group.paz.len() % 16, 0);
-    let index = pamt::parse(&group.pamt).unwrap();
+    let index = pamt::parse("", &group.pamt).unwrap();
     assert_eq!(index.crc, group.pamt_crc);
     assert_eq!(index.pazs[0].crc, pa_hash(&group.paz));
     inputs.iter().for_each(|(vpath, data, _)| {

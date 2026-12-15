@@ -50,6 +50,27 @@ because the trailer is not understood.
 
 Done: the PAPGT header and the name-trie varint layout are read; the record extension is taken from flags bits 8 to 11. Against the installed game, table bodies are found and the layouts are checked. The layout report now reports every table as "index changed in this game build", which disables format-3 edits for those tables. That is the intended safe result, and the layouts need regenerating for the installed build.
 
-Fixed (paver and PATHC): `meta/0.paver` on build 2.7.1 is 28 bytes, with the checksum in its last four bytes (`pa_hash` of the bytes before it), so `parses_the_installed_archives` passes and the 10-byte layout still parses (`docs/paz-format.md` §3). `textures_match_the_pathc` passes: its reader was right, but the test picked textures by a `.dds` name that the current layout does not carry. It now uses group 0012's DDS extension ID (§5.2.1, §6.4); the assertions are unchanged.
+Still failing against the installed game: 0.paver checksum mismatch (`parses_the_installed_archives`), a missing output or overlay file (`deployed_overlay_against_vanilla`, `export_tables_for_layout_research`), the json dry run, `reads_the_item_table` ("index tiles"), `textures_match_the_pathc` (PATHC check), and the format-3 and layout tests that depend on the regenerated layouts.
 
-Still failing against the installed game, with the same messages on the base commit `f69a518`: `deployed_overlay_against_vanilla` (a missing overlay file), `json_dry_run_against_the_installed_game`, `reads_the_item_table` ("index tiles"), `raw_field_change_on_the_real_item_table` ("unreadable table index"), `shipped_table_layouts_match_the_game` (format-3 disabled for 23 indexes), and `export_tables_for_layout_research` (LZ4 error on `…base.#10`). The last one is probably the same cause as the texture case, a record whose name lacks its extension; that is UNVERIFIED. Extension IDs are local to each group (§5.2.1), so a fix needs a per-group table.
+Extension IDs (`docs/paz-format.md` §5.2.1, 2026-12-15): the ID is local to a pack group, so no
+global ID table is valid. The former global `8/9 = staticinfo` rule named every DDS texture of
+group 0000 `.staticinfoheader`. `extension::VERIFIED` now maps (group, ID) to a suffix for 22
+verified pairs (the two staticinfo files of group 0008, DDS pairs, and pairs that decrypt to exact
+LZ4 size). Other pairs keep the placeholder `.#N`. Encrypted entries with an unknown suffix still
+fail to extract (`export_tables_for_layout_research`).
+
+Game-test causes, installed build:
+- `reads_the_item_table` and `json_dry_run_against_the_installed_game` (`Option::unwrap` on
+  `None` at `src/overlay/tests/machine.rs:90`): `patch::table::parse_index` returns `None` for
+  every staticinfoheader in group 0008 (0 of 136 tile). The header is a name-bearing index
+  (`u16 count | key[ks] | name | body_offset | size`), not the u16 + pair layout the reader
+  assumes. Count 7 068 for `iteminfo`, expectation 6 816. The body holds no names, so the
+  name-anchored JSON path cannot resolve on this build. Not fixed: the reader change needs new
+  layouts and a decision on `entry` + `rel_offset` anchors, and a wrong guess would patch the
+  wrong bytes.
+- `raw_field_change_on_the_real_item_table`: fails on the same reader (`unreadable table index`).
+- `deployed_overlay_against_vanilla`: group `0100` is absent on this machine. The test now
+  skips with a message.
+- `export_tables_for_layout_research`: not `NotFound`. One encrypted entry,
+  `fieldreviveinfo_misc.base` (ID 10 in group 0008), has no suffix that decrypts it, so
+  extraction fails.
