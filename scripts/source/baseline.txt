@@ -88,7 +88,6 @@ src/db/events.rs: missing docs/src/pailune/db/events/function_recent.md
 src/db/events.rs: missing docs/src/pailune/db/events/function_trim.md
 src/db/links.rs: missing docs/src/pailune/db/links/function_load.md
 src/db/links.rs: missing docs/src/pailune/db/links/function_restamp_shared.md
-src/db/links.rs: missing docs/src/pailune/db/links/function_save.md
 src/db/links.rs: missing docs/src/pailune/db/links/struct_DbJournal.md
 src/db/mod.rs: missing docs/src/pailune/db/mod/function_get_value.md
 src/db/mod.rs: missing docs/src/pailune/db/mod/function_now.md
@@ -366,7 +365,6 @@ src/mod_engine/registry/arrange.rs: missing docs/src/pailune/mod_engine/registry
 src/mod_engine/registry/arrange.rs: missing docs/src/pailune/mod_engine/registry/arrange/function_map_named.md
 src/mod_engine/registry/arrange.rs: missing docs/src/pailune/mod_engine/registry/arrange/function_moved.md
 src/mod_engine/registry/merge.rs: missing docs/src/pailune/mod_engine/registry/merge/function_merge.md
-src/mod_engine/registry/merge.rs: missing docs/src/pailune/mod_engine/registry/merge/function_sync.md
 src/mod_engine/registry/scan.rs: missing docs/src/pailune/mod_engine/registry/scan/function_discovered.md
 src/mod_engine/registry/scan.rs: missing docs/src/pailune/mod_engine/registry/scan/function_scan.md
 src/mod_engine/registry/scan.rs: missing docs/src/pailune/mod_engine/registry/scan/function_scan_one.md
@@ -456,7 +454,6 @@ src/nexus/limits.rs: missing docs/src/pailune/nexus/limits/function_known.md
 src/nexus/limits.rs: missing docs/src/pailune/nexus/limits/function_record.md
 src/nexus/limits.rs: missing docs/src/pailune/nexus/limits/static_DAILY.md
 src/nexus/limits.rs: missing docs/src/pailune/nexus/limits/static_HOURLY.md
-src/nexus/limits.rs: missing docs/src/pailune/nexus/limits/static_TEST_LOCK.md
 src/nexus/limits.rs: missing docs/src/pailune/nexus/limits/struct_Limits.md
 src/nexus/mod.rs: missing docs/src/pailune/nexus/mod/struct_DownloadLink.md
 src/nexus/mod.rs: missing docs/src/pailune/nexus/mod/struct_FileList.md
@@ -498,9 +495,6 @@ src/overlay/groups.rs: missing docs/src/pailune/overlay/groups/const_TABLE.md
 src/overlay/groups.rs: missing docs/src/pailune/overlay/groups/function_split.md
 src/overlay/groups.rs: missing docs/src/pailune/overlay/groups/function_table_of.md
 src/overlay/groups.rs: missing docs/src/pailune/overlay/groups/function_write_group.md
-src/overlay/machine.rs: dry_run_against_the_installed_game has no /// doc comment
-src/overlay/machine.rs: missing docs/src/pailune/overlay/machine/function_dry_run_against_the_installed_game.md
-src/overlay/machine.rs: missing docs/src/pailune/overlay/machine/function_json_dry_run_against_the_installed_game.md
 src/overlay/mod.rs: missing docs/src/pailune/overlay/mod/struct_OverlayInput.md
 src/overlay/mod.rs: missing docs/src/pailune/overlay/mod/struct_OverlayPlan.md
 src/overlay/patches/apply.rs: missing docs/src/pailune/overlay/patches/apply/function_apply_all.md
@@ -524,7 +518,6 @@ src/patch/apply/frame.rs: missing docs/src/pailune/patch/apply/frame/function_de
 src/patch/apply/frame.rs: missing docs/src/pailune/patch/apply/frame/function_find.md
 src/patch/apply/frame.rs: missing docs/src/pailune/patch/apply/frame/struct_Frame.md
 src/patch/apply/frame.rs: missing docs/src/pailune/patch/apply/frame/struct_Resolved.md
-src/patch/apply/mod.rs: missing docs/src/pailune/patch/apply/mod/function_apply.md
 src/patch/apply/over.rs: missing docs/src/pailune/patch/apply/over/function_apply_over.md
 src/patch/apply/spans.rs: missing docs/src/pailune/patch/apply/spans/function_spans.md
 src/patch/css/ops.rs: missing docs/src/pailune/patch/css/ops/function_apply.md
@@ -564,8 +557,6 @@ src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/function_ma
 src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/function_select.md
 src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/function_walk.md
 src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/struct_Compound.md
-src/patch/machine.rs: missing docs/src/pailune/patch/machine/function_reads_the_item_table.md
-src/patch/machine.rs: reads_the_item_table has no /// doc comment
 src/patch/mod.rs: missing docs/src/pailune/patch/mod/enum_Anchor.md
 src/patch/mod.rs: missing docs/src/pailune/patch/mod/enum_Edit.md
 src/patch/mod.rs: missing docs/src/pailune/patch/mod/struct_ApplyReport.md
@@ -658,22 +649,6 @@ src/paz/hash.rs: missing docs/src/pailune/paz/hash/function_final_mix.md
 src/paz/hash.rs: missing docs/src/pailune/paz/hash/function_mix.md
 src/paz/hash.rs: missing docs/src/pailune/paz/hash/function_pa_hash.md
 src/paz/hash.rs: missing docs/src/pailune/paz/hash/function_words.md
-src/paz/machine.rs: missing docs/src/pailune/paz/machine/function_extract_for_inspection.md
-src/paz/machine.rs: missing docs/src/pailune/paz/machine/function_game_dir.md
-src/paz/machine.rs: missing docs/src/pailune/paz/machine/function_parses_the_installed_archives.md
-src/paz/machine.rs: missing docs/src/pailune/paz/machine/function_textures_match_the_pathc.md
-src/paz/machine.rs: parses_the_installed_archives has no /// doc comment
-src/paz/machine_overlay/conflicts.rs: missing docs/src/pailune/paz/machine_overlay/conflicts/function_json_value_conflicts_on_the_real_tables.md
-src/paz/machine_overlay/deployed.rs: missing docs/src/pailune/paz/machine_overlay/deployed/function_deployed_overlay_against_vanilla.md
-src/paz/machine_overlay/dry_run.rs: missing docs/src/pailune/paz/machine_overlay/dry_run/function_dry_run_a_mod_against_the_game.md
-src/paz/machine_overlay/pac_storage.rs: missing docs/src/pailune/paz/machine_overlay/pac_storage/function_vanilla_pac_storage.md
-src/paz/machine_tables/export.rs: missing docs/src/pailune/paz/machine_tables/export/function_export_tables_for_layout_research.md
-src/paz/machine_tables/format3_change.rs: missing docs/src/pailune/paz/machine_tables/format3_change/function_raw_field_change_on_the_real_item_table.md
-src/paz/machine_tables/layouts.rs: missing docs/src/pailune/paz/machine_tables/layouts/function_shipped_table_layouts_match_the_game.md
-src/paz/machine_tables/mod.rs: missing docs/src/pailune/paz/machine_tables/mod/function_game_dir.md
-src/paz/machine_tables/test_mods.rs: missing docs/src/pailune/paz/machine_tables/test_mods/function_test_mods_apply_to_the_real_tables.md
-src/paz/machine_validate.rs: missing docs/src/pailune/paz/machine_validate/function_strict_index_checks_of_vanilla_and_overlay.md
-src/paz/machine_validate.rs: strict_index_checks_of_vanilla_and_overlay has no /// doc comment
 src/paz/mod.rs: missing docs/src/pailune/paz/mod/enum_Compression.md
 src/paz/mod.rs: missing docs/src/pailune/paz/mod/enum_Encryption.md
 src/paz/pac.rs: HEADER_SIZE has no /// doc comment
@@ -820,7 +795,6 @@ src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/function_decode.md
 src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/function_encode.md
 src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/function_header.md
 src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/function_invalid.md
-src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/function_reencrypt.md
 src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/function_u32_at.md
 src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/struct_Header.md
 src/savefile/mod.rs: missing docs/src/pailune/savefile/mod/struct_SaveFile.md
@@ -894,7 +868,6 @@ src/symlink/deploy.rs: missing docs/src/pailune/symlink/deploy/function_deploy_w
 src/symlink/deploy.rs: missing docs/src/pailune/symlink/deploy/function_displacement.md
 src/symlink/deploy.rs: missing docs/src/pailune/symlink/deploy/function_missing_parents.md
 src/symlink/deploy.rs: missing docs/src/pailune/symlink/deploy/type_Linker.md
-src/symlink/journal.rs: missing docs/src/pailune/symlink/journal/struct_NullJournal.md
 src/symlink/journal.rs: missing docs/src/pailune/symlink/journal/trait_Journal.md
 src/symlink/mod.rs: missing docs/src/pailune/symlink/mod/const_BAK_SUFFIX.md
 src/symlink/mod.rs: missing docs/src/pailune/symlink/mod/enum_PathState.md

@@ -63,4 +63,4 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 ## Unscheduled epics
 
 - [EPIC-001](issues/epics/EPIC-001-align-with-agentic-starter-template.md) Align Pailune with the agentic-starter-for-rust template · in-progress · 0/0 stories closed
-- [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) Code restructuring to comply with the coding rules · in-progress · 0/5 stories closed
+- [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) Code restructuring to comply with the coding rules · in-progress · 2/5 stories closed

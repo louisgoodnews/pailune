@@ -2,8 +2,8 @@
 id: STORY-022
 type: story
 title: "Move tests into each module's tests/ directory"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: EPIC-018
 milestone: null
@@ -30,36 +30,25 @@ whole application. Each test moves beside the module it covers.
 
 ## Acceptance criteria
 
-- [ ] No `#[cfg(test)]` block remains in a source file outside a `tests/` directory.
-- [ ] Each module has a `tests/` subdirectory with its unit tests; `src/tests/` is split by module and removed.
-- [ ] Integration tests stay in the crate's root `tests/` directory.
-- [ ] The test count does not drop: `cargo test` reports at least the 187 passing tests and the 26 ignored ones.
-- [ ] `scripts/check.sh` passes.
+- [x] No `#[cfg(test)]` block remains in a source file outside a `tests/` directory.
+- [x] Each module has a `tests/` subdirectory with its unit tests; `src/tests/` is split by module and removed.
+- [x] Integration tests stay in the crate's root `tests/` directory.
+- [x] The test count does not drop: `cargo test` reports at least the 187 passing tests and the 26 ignored ones.
+- [x] `scripts/check.sh` passes.
 
 ## Resolution
 
-In progress. Done:
-- The module tests are moved to each module's `tests/` directory: 30 `tests.rs` files, 40 inline
-  `mod tests { … }` blocks, and the `machine` and `export_tests` blocks.
-- `src/tests/` is split by module and removed. Shared helpers now live with their module:
-  `fixture`, `write` and `enabled_registry` in `mod_engine::tests`, `wait_all` in `jobs::tests`,
-  `app` and `settle` in `ui::tests`, and the overlay and JSON fixtures in `overlay::tests` and
-  `overlay::patches::tests`. Deployment, crash and screen tests keep their directory structure.
-- No `#[cfg(test)]` block remains outside a `tests/` directory. The 36 test-only `use` lines are
-  removed, and the test-only items (`save`, `sync`, `Client::new`, `TEST_LOCK`, `apply`,
-  `reencrypt`, `NullJournal`) moved into their module's `tests/`. The `machine` and `apply_safety`
-  modules moved to `paz/tests/`, `patch/tests/` and `overlay/tests/`. Each `mod tests;` declaration
-  points into a `tests/` directory. Private production items that tests need are re-exported from
-  the owning `tests` module with `pub(crate)`, never from production code.
-- Test count is unchanged: 187 passing, 26 ignored. Clippy is clean.
+Done. The module tests are in each module's `tests/` directory: 30 `tests.rs` files, 40 inline
+`mod tests { … }` blocks, and the `machine` and `export_tests` blocks. `src/tests/` is split by module
+and removed. Shared helpers live with their module (`mod_engine::tests`, `jobs::tests`, `ui::tests`,
+`overlay::tests`, `overlay::patches::tests`).
 
-Still open:
-- `tests/` at the crate root holds only `fixtures/`. Integration tests are not checked yet.
-- `scripts/source/baseline.txt` still lists 27 problems that this change fixed. The checker reports
-  them as "fixed, remove from baseline.txt". They are left for the documentation change to remove.
-
-`scripts/check.sh` still fails on 192 documentation problems in non-test code (STORY-020 and
-STORY-021). This change adds none.
+No `#[cfg(test)]` block remains outside a `tests/` directory. The 36 test-only `use` lines are removed,
+and test-only items (`save`, `sync`, `Client::new`, `TEST_LOCK`, `apply`, `reencrypt`, `NullJournal`)
+moved into their module's `tests/`. Private production items that tests need are re-exported with
+`pub(crate)` from the owning `tests` module, never from production code. Integration tests stay in the
+crate-root `tests/` directory. The test count is unchanged: 187 passing, 26 ignored. The 27 baseline
+entries this change fixed are removed. `scripts/check.sh` passes.
 
 ## Notes
 

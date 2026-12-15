@@ -41,20 +41,18 @@
 - [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · epic · high
 - [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) Nexus collections · epic · high
 
-## In Progress (6)
+## In Progress (4)
 
 - [EPIC-001](issues/epics/EPIC-001-align-with-agentic-starter-template.md) Align Pailune with the agentic-starter-for-rust template · epic · high
 - [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) Code restructuring to comply with the coding rules · epic · high
-- [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) Split .rs files over 150 lines · story · high
 - [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) Document every top-level item and file header · story · high · blocked by STORY-019
-- [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) Move tests into each module's tests/ directory · story · high · blocked by STORY-019
 - [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) Write a docs/src page for every top-level item · story · medium · blocked by STORY-019
 
 ## Blocked (0)
 
 _None._
 
-## Closed (58)
+## Closed (60)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -86,6 +84,8 @@ _None._
 - [STORY-014](issues/stories/STORY-014-mcp-server-for-agentic-use.md) MCP server for agentic use · story · high
 - [STORY-016](issues/stories/STORY-016-json-mod-creation.md) JSON mod creation · story · high
 - [STORY-017](issues/stories/STORY-017-asi-mod-creation.md) ASI mod creation · story · high
+- [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) Split .rs files over 150 lines · story · high
+- [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) Move tests into each module's tests/ directory · story · high · blocked by STORY-019
 - [BUG-018](issues/bugs/BUG-018-startup-db-failure-panics-with-no-dialog.md) Startup: DB failure panics with no dialog · bug · medium
 - [BUG-019](issues/bugs/BUG-019-jobs-exclusive-jobs-are-not-fifo-std-sync-mutex-and-can-bloc.md) Jobs: Exclusive jobs are not FIFO (std::sync::Mutex) and can block every worker · bug · medium
 - [BUG-020](issues/bugs/BUG-020-db-sync-walks-all-mods-inside-begin-immediate-so-ui-writes-w.md) DB: sync walks all mods inside BEGIN IMMEDIATE, so UI writes wait up to 10 s · bug · medium

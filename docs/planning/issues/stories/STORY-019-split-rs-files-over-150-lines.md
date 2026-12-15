@@ -2,8 +2,8 @@
 id: STORY-019
 type: story
 title: "Split .rs files over 150 lines"
-status: in-progress
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: EPIC-018
 milestone: null
@@ -30,24 +30,18 @@ re-exports, so callers do not change.
 
 ## Acceptance criteria
 
-- [ ] No `.rs` file under `src/` or `tests/` is over 150 lines, including comments and tests.
-- [ ] The public API of each module is unchanged, or any change is listed in the change's notes.
-- [ ] The 104 "more than 150 lines" entries are removed from `scripts/source/baseline.txt`.
-- [ ] `scripts/check.sh` passes.
+- [x] No `.rs` file under `src/` or `tests/` is over 150 lines, including comments and tests.
+- [x] The public API of each module is unchanged, or any change is listed in the change's notes.
+- [x] The 104 "more than 150 lines" entries are removed from `scripts/source/baseline.txt`.
+- [x] `scripts/check.sh` passes.
 
 ## Resolution
 
-In progress. The five split branches (group A, B, C1, C2, D) are merged on `integrate/story-019`
-and build. Clippy and the 187 tests pass. The 150-line limit is met: no `.rs` file is over 150
-lines, and the 104 "more than 150 lines" entries are gone from `scripts/source/baseline.txt`.
-
-The split exposed 192 documentation problems that were not in the baseline. They are cleared by the
-STORY-020 and STORY-021 work (merged on `integrate/story-019`), so `scripts/source/check_source.py`
-passes with 1198 known problems in the baseline.
-
-Open: `scripts/check.sh` has not yet been run in full on the merged tree. The acceptance criterion
-stays open until it passes. It depends on STORY-022, whose remaining `#[cfg(test)]` cleanup is still
-in progress.
+Done. Every `.rs` file is at or under 150 lines. The five split branches (group A, B, C1, C2, D) are
+merged on `integrate/story-019`. The 104 "more than 150 lines" entries are gone from
+`scripts/source/baseline.txt`. The documentation problems the split exposed were cleared by the
+STORY-020 and STORY-021 work. `scripts/check.sh` passes: fmt, clippy, 187 passing and 26 ignored
+tests, planning, source, forum and agents lint.
 
 ## Notes
 
