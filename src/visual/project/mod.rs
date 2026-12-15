@@ -5,12 +5,15 @@
 
 mod guard;
 mod load;
+mod naming;
 mod save;
 
 #[cfg(test)]
 mod tests;
 
+pub use guard::ensure_outside_staging;
 pub use load::load_project;
+pub use naming::project_folder_name;
 pub use save::save_project;
 
 /// File name of the graph inside a project folder.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+- Visual Creator: Save Project writes the graph to a `projects` folder in Pailune's data folder,
+  and Open Project reopens a saved folder after a restart. Open asks before it replaces unsaved
+  changes, and refuses folders inside the staging folder.
+
 ### Mods in the game's archives
 - Pailune builds its own archive group and a rebuilt `meta/0.papgt` (listed first, verified in
   game on build 2.3.2), deployed as symlinks; vanilla archives are never modified.

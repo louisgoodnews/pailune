@@ -40,6 +40,8 @@ pub enum Confirm {
     RestoreSaves(PathBuf),
     /// Write the values typed into the save viewer (`n` changes).
     EditSave(usize),
+    /// Replace the Creator graph with the project in this folder, discarding unsaved changes.
+    OpenProject(PathBuf),
 }
 
 /// Every user intent the views can emit.

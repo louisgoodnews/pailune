@@ -28,6 +28,8 @@ pub struct DataPaths {
     pub game_backup: PathBuf,
     /// Packaged mod distribution archives ready for upload/sharing.
     pub exports: PathBuf,
+    /// Visual Creator projects, one folder per graph with a `graph.json`. Never inside `staging`.
+    pub projects: PathBuf,
     /// Rolling application log files.
     pub logs: PathBuf,
     /// One log file per mod.
@@ -54,6 +56,7 @@ impl DataPaths {
             save_backups: data.join("save-backups"),
             game_backup: data.join("game-backup"),
             exports: data.join("exports"),
+            projects: data.join("projects"),
             logs: data.join("logs"),
             mod_logs: data.join("logs").join("mods"),
             nexus_key: data.join("nexus_api_key"),

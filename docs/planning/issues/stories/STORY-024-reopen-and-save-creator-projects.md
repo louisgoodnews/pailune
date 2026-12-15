@@ -30,12 +30,15 @@ Work in the Visual Creator is lost on restart and cannot be edited later. Round-
 - [x] A saved graph reopens with the same nodes, connections and parameters.
 - [x] Saving never overwrites a staged mod.
 - [x] A test covers save, close and reopen.
+- [x] The Visual Creator has Save Project and Open Project actions that reopen a project after a restart.
 
 ## Resolution
 
 Added `src/visual/project/`. `save_project` writes the existing `Graph` serde model to `graph.json` in a project folder, and `load_project` reads it back, so no second model exists. `save_project` refuses a project folder that is the staging folder or inside it, and it never writes into a staged mod. Tests in `src/visual/project/tests/` cover save, close and reopen with nodes, connections and parameters, re-saving, and the staging guard.
 
-Left open: the Visual Creator UI has no Save or Open action yet, so a graph is not reopened from the app's own project folder after a restart. The library path is complete. Wiring the actions to a `projects` folder in `DataPaths` is a follow-up.
+The Visual Creator now has Save Project and Open Project buttons. Save Project writes the graph to `projects/<title>/graph.json` under `DataPaths::projects` by calling the existing `save_project`. Open Project picks a folder with the `rfd` file dialog that the app already uses, starting in `projects`. It checks the folder with `ensure_outside_staging`, asks before replacing a graph with unsaved changes, and then calls `load_project`, which refuses a folder inside staging as well. No new dependency was added. Both actions run synchronously, because a project is one small JSON file and the dialog already blocks. Tests are in `src/ui/tests/creator_project.rs` (save, restart and reopen, unsaved-change tracking, staging refusal) and `src/visual/project/tests/` (folder naming, staging guard on open).
+
+Left open: Save Project names the folder from the graph title, so two graphs with the same title share a folder and the second save replaces the first. There is no Save As. The dialog path is not covered by a test, because it needs a display. Save and Open are not in a job, so a very large graph would briefly block drawing.
 
 ## Notes
 

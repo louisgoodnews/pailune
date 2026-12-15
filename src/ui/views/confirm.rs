@@ -14,6 +14,7 @@ fn describe(confirm: &Confirm) -> (String, String, Action, &'static str) {
         Confirm::UninstallCollection(_) => "Uninstall",
         Confirm::RestoreBackup(_) | Confirm::RestoreSaves(_) => "Restore",
         Confirm::EditSave(_) => "Write to save",
+        Confirm::OpenProject(_) => "Open",
     };
     (title, body, action, verb)
 }
@@ -70,6 +71,14 @@ fn details(confirm: &Confirm) -> (String, String, Action) {
              the local files."
                 .into(),
             Action::Backup(crate::ui::BackupAction::WriteSaveEdits),
+        ),
+        Confirm::OpenProject(path) => (
+            "Replace the current graph?".into(),
+            format!(
+                "The Visual Creator's unsaved changes are lost. Save first to keep them.\n\n{}",
+                path.display()
+            ),
+            Action::Creator(crate::ui::CreatorAction::LoadProject(path.clone())),
         ),
         Confirm::DeleteProfile(name) => (
             format!("Delete profile '{name}'?"),

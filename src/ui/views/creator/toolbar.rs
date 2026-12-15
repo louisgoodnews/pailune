@@ -38,6 +38,14 @@ pub(super) fn render(ui: &mut egui::Ui, app: &mut PailuneApp, actions: &mut Vec<
             actions.push(Action::Creator(CreatorAction::ExportZip));
         }
 
+        // Project buttons: save to and reopen from the projects folder
+        if ui.button("💾 Save Project").clicked() {
+            actions.push(Action::Creator(CreatorAction::SaveProject));
+        }
+        if ui.button("📂 Open Project").clicked() {
+            actions.push(Action::Creator(CreatorAction::OpenProject));
+        }
+
         ui.checkbox(&mut app.creator.show_diff_preview, "Diff Preview");
         ui.label(RichText::new(format!("{:.0}%", app.creator.zoom * 100.0)).color(muted()));
 

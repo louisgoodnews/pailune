@@ -7,6 +7,8 @@ use crate::ui::intent::{CreatorAction, DeployAction};
 use crate::ui::{Level, PailuneApp, StatusLine};
 use crate::visual::{compiler, templates};
 
+mod project;
+
 impl PailuneApp {
     /// Dispatches visual creator actions.
     pub fn creator_action(&mut self, action: CreatorAction) -> Result<Option<StatusLine>> {
@@ -55,6 +57,9 @@ impl PailuneApp {
                 self.creator.status_feedback = Some((msg.clone(), Level::Success));
                 Ok(Some(StatusLine::new(Level::Success, msg)))
             }
+            CreatorAction::SaveProject => self.save_creator_project().map(Some),
+            CreatorAction::OpenProject => self.pick_creator_project(),
+            CreatorAction::LoadProject(dir) => self.load_creator_project(&dir).map(Some),
             CreatorAction::LoadTemplate(name) => {
                 let new_graph = match name.as_str() {
                     "mega_stacks" => templates::mega_stacks(999),

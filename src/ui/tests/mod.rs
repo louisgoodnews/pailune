@@ -1,5 +1,6 @@
 //! Tests for the `ui` module.
 
+mod creator_project;
 mod glyphs;
 
 mod window;

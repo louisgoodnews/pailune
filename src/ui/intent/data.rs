@@ -5,6 +5,12 @@
 pub enum CreatorAction {
     ApplyGraph,
     ExportZip,
+    /// Save the graph to its project folder under `projects`.
+    SaveProject,
+    /// Pick a project folder and open it, asking first when there are unsaved changes.
+    OpenProject,
+    /// Replace the graph with the project saved in this folder.
+    LoadProject(std::path::PathBuf),
     LoadTemplate(String),
     ClearGraph,
     DeleteNode(String),

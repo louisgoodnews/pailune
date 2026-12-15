@@ -11,6 +11,17 @@ pub struct CreatorState {
     pub connecting_socket: Option<(String, String, bool)>,
     pub show_diff_preview: bool,
     pub status_feedback: Option<(String, crate::ui::Level)>,
+    /// The graph as it was last saved or opened; `None` until the first save or open.
+    pub saved_graph: Option<crate::visual::Graph>,
+}
+
+impl CreatorState {
+    /// Returns true when the graph differs from the last saved or opened copy.
+    ///
+    /// A graph that was never saved or opened counts as changed.
+    pub fn has_unsaved_changes(&self) -> bool {
+        self.saved_graph.as_ref() != Some(&self.graph)
+    }
 }
 
 impl Default for CreatorState {
@@ -24,6 +35,7 @@ impl Default for CreatorState {
             connecting_socket: None,
             show_diff_preview: true,
             status_feedback: None,
+            saved_graph: None,
         }
     }
 }

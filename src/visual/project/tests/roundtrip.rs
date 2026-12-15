@@ -16,7 +16,7 @@ fn save_close_and_reopen_keeps_nodes_connections_and_parameters() {
     let expected = original.clone();
     drop(original);
 
-    let reopened = load_project(&project_dir).expect("reopened");
+    let reopened = load_project(&project_dir, &staging).expect("reopened");
     assert!(!reopened.nodes.is_empty());
     assert!(!reopened.connections.is_empty());
     assert_eq!(reopened, expected);
@@ -33,5 +33,8 @@ fn resaving_a_project_replaces_its_graph() {
     let newer = templates::crate_coin_rewards(250);
     save_project(&project_dir, &staging, &newer).expect("second");
 
-    assert_eq!(load_project(&project_dir).expect("reopened"), newer);
+    assert_eq!(
+        load_project(&project_dir, &staging).expect("reopened"),
+        newer
+    );
 }
