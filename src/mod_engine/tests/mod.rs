@@ -58,6 +58,8 @@ pub(crate) fn enabled_registry(fx: &Fixture) -> Registry {
     registry::with_all(&sync(&Registry::default(), &fx.staging, 0).unwrap(), true)
 }
 
+mod formats;
+
 mod staging;
 
 mod deployment;

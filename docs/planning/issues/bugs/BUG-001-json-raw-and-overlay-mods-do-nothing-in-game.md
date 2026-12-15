@@ -38,3 +38,15 @@ Open: data-table record inserts are not done (GAP-001). Format 2/3 patches, text
 ## Notes
 
 Legacy ID A-01 from docs/audit.md. Epic: EPIC-003.
+
+## Progress (2026-12-15, agent investigation)
+
+The audit's symptoms no longer reproduce in code:
+- RAW mods (`Wrapper/files/0012/...` + `manifest.json`) classify as RAW, not EMPTY. Covered by the new `mod_engine::tests::formats` probes (`src/mod_engine/tests/formats.rs`), together with flat RAW layout, JSON byte patch (JSON), and overlay group plus `meta/` (OVERLAY, nothing linked to `bin64`).
+- JSON byte patches are not linked into `bin64/mods`: `mod_engine/plan/paths.rs` returns no link target for `JsonPatch`; they go through `overlay/patches`.
+
+The live blocker on the installed game (Steam app 3321460, read-only probes):
+- `meta/0.papgt` is in the current layout (no checksum header, 64-byte trailer). `paz/papgt.rs` `serialize` refuses it (`0.papgt uses the current game layout ...`), and `overlay/build/build.rs:106` calls it. Every deploy with RAW, JSON or text-patch content therefore fails before anything is linked. The ignored dry runs `dry_run_against_the_installed_game` and `json_dry_run_against_the_installed_game` fail on this. This is the same root as BUG-034, which deliberately leaves the writer unfinished.
+- Writing the current layout needs the meaning of the 64-byte trailer and the current PAMT/PATHC forms, neither of which is known. Not implemented; not verified in-game.
+
+Status stays open. Next step: research and implement the current-layout PAPGT/PAMT writer (BUG-034 follow-up), then verify in-game.
