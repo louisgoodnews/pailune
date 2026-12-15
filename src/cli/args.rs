@@ -38,6 +38,8 @@ pub(super) enum Command {
     Backups,
     /// The game's save slots (level, time).
     Saves,
+    /// Which shipped table layouts still match the installed game (read-only).
+    LayoutReport,
     /// Everything a save slot contains, read-only (`--find` filters).
     Save {
         /// Slot name or number, e.g. `slot1` or `1`.

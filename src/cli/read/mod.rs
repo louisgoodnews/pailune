@@ -3,6 +3,7 @@
 
 mod dispatch;
 mod history;
+mod layouts;
 mod overview;
 
 pub use dispatch::run;

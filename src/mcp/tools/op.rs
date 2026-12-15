@@ -39,6 +39,7 @@ pub fn op(name: &str, args: &Value) -> Result<Op, String> {
         }),
         "list_backups" => Ok(Op::Backups),
         "list_saves" => Ok(Op::Saves),
+        "layout_report" => Ok(Op::LayoutReport),
         "read_save" => Ok(Op::SaveShow {
             slot: text("slot")?,
             find: text("find").ok(),
