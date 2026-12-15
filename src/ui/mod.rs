@@ -141,6 +141,8 @@ pub struct PailuneApp {
     pub guide: guide::GuideState,
     /// Version and pack groups of the installed archives.
     pub archives: crate::paz::status::ArchiveStatus,
+    /// Recorded in-place versions of the game index files, oldest first.
+    pub inplace_versions: Vec<crate::inplace::store::Manifest>,
 }
 
 #[cfg(test)]

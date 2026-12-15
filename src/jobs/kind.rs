@@ -33,6 +33,11 @@ pub enum JobKind {
     /// Restore a backup archive (needs nothing deployed).
     RestoreBackup(PathBuf),
     DeleteBackup(PathBuf),
+    /// Roll the game back to in-place version `number`; `confirmed` must be set by the UI.
+    RollBackInplace {
+        number: u32,
+        confirmed: bool,
+    },
     /// Back up the game's save files.
     BackupSaves,
     /// Replace the game's save files with a backup.
@@ -71,6 +76,7 @@ impl JobKind {
             | JobKind::Remove(_)
             | JobKind::CreateBackup { .. }
             | JobKind::RestoreBackup(_)
+            | JobKind::RollBackInplace { .. }
             | JobKind::EditSave { .. } => Access::Exclusive,
             _ => Access::Shared,
         }
@@ -102,6 +108,9 @@ impl JobKind {
             JobKind::DeleteBackup(_) => "Delete backup".into(),
             JobKind::BackupSaves => "Back up save games".into(),
             JobKind::RestoreSaves(_) => "Restore save games".into(),
+            JobKind::RollBackInplace { number, .. } => {
+                format!("Roll back to in-place version {number}")
+            }
             JobKind::EditSave { slot, .. } => format!("Edit save {}", file_name(slot)),
             JobKind::ValidateKey => "Validate Nexus key".into(),
             JobKind::FetchMod(id) => format!("Fetch Nexus mod {id}"),

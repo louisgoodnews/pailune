@@ -18,6 +18,10 @@ impl PailuneApp {
             db::mods::pending(&self.conn, &self.registry, self.deployed_links).unwrap_or(true);
         self.backup = snapshot::status(&self.info, &manifest);
         self.archives = crate::paz::status::inspect(&self.info.game_dir);
+        self.inplace_versions = crate::inplace::Store {
+            root: self.paths.game_backup.clone(),
+        }
+        .versions();
         self.plugins = crate::mod_engine::plugins::scan(
             &self.info.bin64_dir,
             &manifest.links,

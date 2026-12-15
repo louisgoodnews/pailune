@@ -3,7 +3,7 @@
 use crate::backup::MetaBackup;
 use crate::ui::theme::{self, danger, muted, success, warning};
 use crate::ui::views::clicked;
-use crate::ui::{Action, DeployAction, PailuneApp};
+use crate::ui::{Action, Confirm, DeployAction, PailuneApp};
 use eframe::egui::{self, RichText};
 
 /// Label and colour of the metadata backup state.
@@ -49,8 +49,29 @@ pub(super) fn backup_section(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action>
         .button("Refresh metadata backup")
         .on_hover_text("Re-snapshot meta/ to .bak, e.g. after a game update")
         .clicked();
-    clicked([
+    let mut actions = versions_section(ui, app);
+    actions.extend(clicked([
         (restore, Action::Deploy(DeployAction::RestoreOverlays)),
         (refresh, Action::Deploy(DeployAction::RefreshBackup)),
-    ])
+    ]));
+    actions
+}
+
+/// The recorded in-place versions, newest first, each with a rollback button.
+/// The base is not listed: it comes back when the mods are unlinked.
+fn versions_section(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
+    let mut actions = Vec::new();
+    if app.inplace_versions.is_empty() {
+        return actions;
+    }
+    ui.label(RichText::new("In-place versions").small().strong());
+    app.inplace_versions.iter().rev().for_each(|m| {
+        ui.horizontal(|ui| {
+            ui.label(RichText::new(format!("#{} · {}", m.number, m.label)).small());
+            if ui.small_button("Roll back…").clicked() {
+                actions.push(Action::Ask(Confirm::RollBackInplace(m.number)));
+            }
+        });
+    });
+    actions
 }

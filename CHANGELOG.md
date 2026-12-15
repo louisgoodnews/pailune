@@ -26,6 +26,8 @@
   window close, game-update recovery banner, case-insensitive game paths.
 - `pailune doctor` (read-only health check): finds orphan links, stale `.bak` files and a
   mismatched `0.papgt` without changing anything.
+- In-place versions can be rolled back from Settings › Diagnostics. The rollback asks first, runs
+  as an exclusive job, and keeps the base backup and the version history.
 - `pailune doctor --repair` lists the repairs it would make; `pailune doctor --repair --yes`
   unlinks orphan links (through the journal) and restores `0.papgt` from its snapshot when that is
   safe. Nothing is changed without `--yes`.

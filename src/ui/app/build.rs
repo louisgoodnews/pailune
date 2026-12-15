@@ -93,6 +93,7 @@ impl PailuneApp {
                 ..GuideState::default()
             },
             archives: Default::default(),
+            inplace_versions: Vec::new(),
             backups: Vec::new(),
             save_backups: Vec::new(),
             save_slots: Vec::new(),

@@ -30,6 +30,16 @@ impl PailuneApp {
             }
             DeployAction::RestoreOverlays => (JobKind::RestoreOverlays, "Restoring overlays…"),
             DeployAction::RefreshBackup => (JobKind::RefreshBackup, "Refreshing backup…"),
+            DeployAction::RollBackInplace(number) => {
+                self.confirm = None;
+                (
+                    JobKind::RollBackInplace {
+                        number,
+                        confirmed: true,
+                    },
+                    "Rolling back in-place version…",
+                )
+            }
         };
         self.submit(kind);
         Ok(Some(StatusLine::new(Level::Info, text)))
