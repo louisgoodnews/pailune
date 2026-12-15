@@ -43,6 +43,12 @@ must say which research, if any, led to it, so the reasoning can be found later.
 | [DEC-015](DEC-015-tooling-for-native-asi-plugin-development.md) | Tooling for native ASI plugin development | accepted |
 | [DEC-016](DEC-016-visual-node-based-mod-creator.md) | Visual node-based mod creator | accepted |
 | [DEC-017](DEC-017-adopt-agentic-starter-template.md) | Adopt the agentic-starter-for-rust template, with recorded deviations | accepted |
+| [DEC-018](DEC-018-shared-build-and-baseline-mapping-for-story-019.md) | Shared build directory and baseline mapping for the STORY-019 deployment | accepted |
+| [DEC-019](DEC-019-keep-overlay-question-open.md) | Keep the data-table overlay question open until an in-game repeat | accepted |
+| [DEC-020](DEC-020-conditional-nexus-write-actions.md) | Allow Nexus endorse and track only under conditions | accepted |
+| [DEC-021](DEC-021-additive-requires-in-modinfo.md) | Add an optional requires list to modinfo.json, warn only | accepted |
+| [DEC-022](DEC-022-next-table-families.md) | Order the next creator table families | accepted |
+| [DEC-023](DEC-023-keep-windows-macos-and-deck-deferred.md) | Keep Windows, macOS and Steam Deck deferred | accepted |
 
 The rules are in [documentation.md](../rules/documentation.md#decisions). The process is in
 [docs/agents/CONTRACT.md](../agents/CONTRACT.md).

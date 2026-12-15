@@ -1,7 +1,7 @@
 ---
 id: BUG-021
 type: bug
-title: "Nexus: No rate-limit handling (X-RL-* headers, 429 backoff)"
+title: "Nexus: API registration is not complete before public release"
 status: open
 resolution: null
 severity: minor
@@ -21,11 +21,11 @@ created: 2026-10-25
 updated: 2026-12-15
 ---
 
-# BUG-021: Nexus: No rate-limit handling (X-RL-* headers, 429 backoff)
+# BUG-021: Nexus: API registration is not complete before public release
 
 ## Summary
 
-No rate-limit handling (`X-RL-*` headers, 429 backoff); a public release needs registration under the Nexus API AUP.
+Rate-limit handling is done: `src/nexus/limits.rs` reads the `X-RL-*` headers and `src/nexus/api.rs` checks the budget before each call. Registration under the Nexus Mods API acceptable use policy is still open, and a public release needs it (DEC-020).
 
 ## Acceptance criteria
 
