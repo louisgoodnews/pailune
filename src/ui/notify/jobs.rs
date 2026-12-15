@@ -1,7 +1,8 @@
 //! The notification that a finished background job leaves behind.
 
-use super::{Level, PailuneApp};
+use super::Level;
 use crate::jobs::JobKind;
+use crate::ui::PailuneApp;
 
 /// The title of a finished job's notification; `None` for routine jobs.
 pub(super) fn job_title(kind: &JobKind, ok: bool) -> Option<&'static str> {

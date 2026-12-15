@@ -20,6 +20,7 @@ mod shared;
 pub use save_edit::changes as save_changes;
 mod settings;
 
+use super::reduce::apply_notice;
 use super::{Action, Confirm, Level, PailuneApp, StatusLine};
 use crate::error::Result;
 
@@ -44,7 +45,10 @@ impl PailuneApp {
             Action::Setup(action) => self.setup_action(action),
             Action::Backup(action) => self.backup_action(action),
             Action::Guide(action) => self.guide_action(action),
-            Action::Notice(action) => self.notice_action(action),
+            Action::Notice(action) => {
+                self.notices = apply_notice(std::mem::take(&mut self.notices), action);
+                Ok(None)
+            }
             Action::ModList(action) => self.modlist_action(action),
             Action::DataBrowser(action) => self.data_browser_action(action),
             Action::Creator(action) => self.creator_action(action),

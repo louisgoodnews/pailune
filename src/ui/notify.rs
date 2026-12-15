@@ -6,8 +6,7 @@ mod jobs;
 #[cfg(test)]
 pub(crate) mod tests;
 
-use super::{Level, PailuneApp, StatusLine};
-use crate::error::Result;
+use super::Level;
 use std::time::{Duration, Instant};
 
 /// How long a toast stays (errors stay until dismissed).
@@ -88,27 +87,5 @@ impl Notifications {
             .filter(|n| n.level == Level::Error || now.duration_since(n.arrived) < TOAST_TIME)
             .take(TOASTS)
             .collect()
-    }
-}
-
-impl PailuneApp {
-    /// Handles notification intents.
-    pub(super) fn notice_action(&mut self, action: NoticeAction) -> Result<Option<StatusLine>> {
-        let notes = &mut self.notices;
-        match action {
-            NoticeAction::ToggleCenter => {
-                notes.open = !notes.open;
-                if notes.open {
-                    notes.items.iter_mut().for_each(|n| n.read = true);
-                }
-            }
-            NoticeAction::Dismiss(id) => notes
-                .items
-                .iter_mut()
-                .filter(|n| n.id == id)
-                .for_each(|n| n.dismissed = true),
-            NoticeAction::Clear => notes.items.clear(),
-        }
-        Ok(None)
     }
 }
