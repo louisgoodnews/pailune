@@ -2,8 +2,8 @@
 id: STORY-029
 type: story
 title: "Mod requirements and conflict metadata"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-020
 milestone: MS-006
@@ -27,13 +27,22 @@ Users miss that a mod needs another, such as an ASI loader or a base mod. Add re
 
 ## Acceptance criteria
 
-- [ ] modinfo.json accepts requirements, additively.
-- [ ] A missing requirement warns and never blocks.
-- [ ] Existing mods still load unchanged.
+- [x] modinfo.json accepts requirements, additively.
+- [x] A missing requirement warns and never blocks.
+- [x] Existing mods still load unchanged.
 
 ## Resolution
 
-Not started.
+Delivered the requirements part only.
+
+- `modinfo.json` may list `requirements`: an array of mod names. Read by `src/mod_engine/requirements.rs`. Files without the key, or with a non-array value, load unchanged.
+- A requirement is met when a mod of that name (ignoring case) is in the mod list. The conflict analysis job records the missing ones; the mod list shows a warning badge with the names on hover. Nothing in deploy or apply reads them.
+- Tests in `src/mod_engine/tests/requirements.rs`, including an existing `modinfo.json` without the field loading unchanged.
+
+Open (not in the acceptance criteria):
+- Conflict metadata (declaring that a mod conflicts with another) is not implemented.
+- Version constraints in requirements, and a check that a required mod is enabled, are not implemented. A disabled mod counts as present.
+- The details panel does not list missing requirements; only the badge in the mod list shows them.
 
 ## Notes
 

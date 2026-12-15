@@ -62,6 +62,8 @@ mod staging;
 
 mod deployment;
 
+mod requirements;
+
 /// [`scan`] followed by [`merge`] (tests; production code scans before
 /// opening the write transaction).
 pub(crate) fn sync(registry: &Registry, staging: &Path, now: i64) -> Result<Registry> {

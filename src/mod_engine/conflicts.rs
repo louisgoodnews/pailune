@@ -26,6 +26,8 @@ pub struct ModConflicts {
     pub loses: Vec<Contest>,
     /// Files this mod overwrites from earlier mods.
     pub wins: Vec<Contest>,
+    /// Requirements declared in `modinfo.json` that no mod in the list provides.
+    pub missing: Vec<String>,
 }
 
 /// Conflicts for every enabled mod that has any.

@@ -13,6 +13,7 @@ pub mod placement;
 pub mod plan;
 pub mod plugins;
 pub mod registry;
+pub mod requirements;
 pub mod trash;
 pub mod variants;
 

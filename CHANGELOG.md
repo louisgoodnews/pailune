@@ -24,6 +24,8 @@
 - Steam library auto-detection and first-run setup; launches through the Steam Linux Runtime
   with wrapper and environment support; profiles with launch options and JSON export/import;
   mod search, keyboard shortcuts, drag-and-drop import; Log tab with per-mod logs.
+- `modinfo.json` may list `requirements` (mod names). A missing one shows a warning badge in the
+  mod list; it never blocks deploy or apply.
 
 ### Settings
 - Categorised settings page with explanations, Save/Discard, per-page reset to defaults.
