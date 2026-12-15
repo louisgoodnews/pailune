@@ -18,7 +18,6 @@
 - [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) Insert records into data tables · gap · medium
 - [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) Nexus collection archive support · gap · medium
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
-- [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
 - [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) MCP and CLI parity · story · medium · blocked by STORY-024, STORY-026
 - [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) Pre-Apply change preview for all mods · story · medium · blocked by STORY-025
 - [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) Non-Nexus update sources (URL feed) · story · medium · blocked by STORY-029
@@ -35,12 +34,13 @@
 - [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · epic · high
 - [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) Nexus collections · epic · high
 
-## In Progress (4)
+## In Progress (5)
 
 - [EPIC-001](issues/epics/EPIC-001-align-with-agentic-starter-template.md) Align Pailune with the agentic-starter-for-rust template · epic · high
 - [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) Code restructuring to comply with the coding rules · epic · high
 - [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) Document every top-level item and file header · story · high · blocked by STORY-019
 - [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) Write a docs/src page for every top-level item · story · medium · blocked by STORY-019
+- [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
 
 ## Blocked (0)
 

@@ -56,6 +56,8 @@ Invoke-Step -Label 'planning check' { & $python scripts/planning/planning.py che
 Invoke-Step -Label 'planning unit tests' { & $python -m unittest discover -s scripts/planning -p 'test_*.py' }
 
 Invoke-Step -Label 'source check' { & $python scripts/source/check_source.py }
+Invoke-Step -Label 'nesting check' { & $python scripts/source/check_nesting.py }
+Invoke-Step -Label 'stateful method check' { & $python scripts/source/check_mut_self.py }
 Invoke-Step -Label 'source unit tests' { & $python -m unittest discover -s scripts/source -p 'test_*.py' }
 
 Invoke-Step -Label 'agent script lint' { & $python scripts/agents/forum.py lint }
