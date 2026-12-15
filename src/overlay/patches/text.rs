@@ -1,0 +1,52 @@
+//! Applies one patch to a text file.
+
+use super::PatchNote;
+use super::vanilla_bytes;
+use crate::error::PailuneError;
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+/// Applies CSS and XML patch/merge files in load order on top of `files`
+/// (patched content), the mod's own shipped file, or vanilla.
+pub fn apply_text(
+    game_dir: &Path,
+    base: &Vanilla,
+    patches: &[(String, String, PathBuf)],
+    packed: &BTreeMap<String, PathBuf>,
+    files: &mut BTreeMap<String, Vec<u8>>,
+    notes: &mut Vec<PatchNote>,
+) {
+    patches.iter().for_each(|(mod_name, target, file)| {
+        let current = match (files.get(target), packed.get(target)) {
+            (Some(bytes), _) => Ok(bytes.clone()),
+            (None, Some(source)) => fs::read(source).at(source),
+            (None, None) => vanilla_bytes(game_dir, base, target),
+        };
+        let result = current.and_then(|base_bytes| {
+            let patch = fs::read_to_string(file).at(file)?;
+            // Never rewrite a file lossily: untouched bytes must stay as shipped.
+            let base_text = String::from_utf8(base_bytes).map_err(|_| {
+                PailuneError::Invalid("the game file is not UTF-8 text; not patched".into())
+            })?;
+            let name = file.file_name().unwrap_or_default().to_string_lossy();
+            patch::text::apply(target, &name, &base_text, &patch).map(|r| (r, base_text))
+        });
+        let (ok, message) = match result {
+            Ok(((text, what, all_found), before)) => {
+                let changed = text != before;
+                if changed {
+                    files.insert(target.clone(), text.into_bytes());
+                }
+                let note = if changed { "" } else { " — nothing changed" };
+                (all_found, format!("{target}: {what}{note}"))
+            }
+            Err(err) => (false, format!("{target}: {err}")),
+        };
+        notes.push(PatchNote {
+            mod_name: mod_name.clone(),
+            ok,
+            message,
+        });
+    });
+}
