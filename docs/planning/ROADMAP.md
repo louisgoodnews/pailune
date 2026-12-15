@@ -55,7 +55,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - Status: planned
 - Target: not set
 
-- [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · backlog · 0/4 stories closed
+- [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · backlog · 1/4 stories closed
 - [EPIC-020](issues/epics/EPIC-020-phase-21-mcp-parity-and-mod-metadata.md) Phase 21: MCP parity and mod metadata · backlog · 0/4 stories closed
 - [EPIC-021](issues/epics/EPIC-021-phase-22-nexus-write-actions-and-update-sources.md) Phase 22: Nexus write actions and update sources · backlog · 0/2 stories closed
 - [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) Phase 23: collection archive and more creator tables · backlog · 0/2 stories closed

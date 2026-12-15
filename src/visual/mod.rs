@@ -5,6 +5,7 @@
 
 pub mod compiler;
 pub mod graph;
+pub mod project;
 pub mod templates;
 #[cfg(test)]
 pub(crate) mod tests;
