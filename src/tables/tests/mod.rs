@@ -8,6 +8,7 @@ pub(crate) use crate::tables::registry::layouts;
 mod dropset;
 mod editable;
 mod fixtures;
+mod installed_records;
 mod layouts;
 mod match_predicate;
 mod nested;
