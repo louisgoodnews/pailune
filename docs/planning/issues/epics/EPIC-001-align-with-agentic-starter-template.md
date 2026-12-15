@@ -31,7 +31,7 @@ only shrink.
 ## Acceptance criteria
 
 - [x] Template folders exist: `docs/rules/`, `docs/agents/`, `docs/planning/`, `docs/decisions/`, `docs/adr/`, `docs/prompts/`, `docs/templates/`, `docs/guides/`, `scripts/`.
-- [x] `WELCOME.md` and `WORKFLOW.md` describe Pailune's process, with `master` as the default branch.
+- [x] `WELCOME.md` and `WORKFLOW.md` describe Pailune's process, with `main` as the default branch.
 - [x] `scripts/check.sh` runs format, clippy, tests, planning, source and agent checks.
 - [x] The source checker has a baseline. New violations fail; fixed ones must leave the baseline.
 - [x] Pailune's existing decisions (D-01 … D-16) are split into `docs/decisions/` files, and the old `docs/decisions.md` points there.
@@ -51,7 +51,7 @@ the source baseline in `scripts/source/baseline.txt`, which currently lists 1492
 ## Notes
 
 - Deviations from the template, recorded in DEC-017:
-  - Default branch is `master`, not `main`.
+  - Default branch is `main`. The repository used `master` until 2026-12-15, when it was renamed.
   - Pailune is one crate. `cli` and `logging` are modules (`src/cli/`, `src/logging/`).
   - The legacy plans keep their A-xx, B-xx and D-xx IDs as history. The planning items carry them as the legacy ID in their notes.
   - Board conflict: `docs/priority-list.md` says in-game tests 2–4 are pending, while `docs/board.md` marks batch 1 (tests 1–4) confirmed in game. The board is treated as current.

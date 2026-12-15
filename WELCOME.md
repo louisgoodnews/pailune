@@ -75,7 +75,7 @@ Then read the item you are working on, and its linked items.
 - Every decision is recorded in `docs/decisions/`. Do not decide silently.
 - The game folder is changed only through `symlink/` by exclusive jobs. Game archives are never edited in place.
 - Tests never touch a real installation. Never commit extracted game assets, save games or secrets.
-- Never force-push `master`.
+- Never force-push `main`.
 
 ## Checks
 

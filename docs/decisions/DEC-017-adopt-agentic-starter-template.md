@@ -26,8 +26,8 @@ Option 2.
 
 ## Deviations, recorded
 
-- **Default branch `master`.** The template assumes `main`. The repository uses `master`, and the
-  process files name `master`.
+- **Default branch `main`.** The template assumes `main`. The repository used `master` until
+  2026-12-15, when it was renamed to match the template.
 - **One crate.** The template requires three standard crates under `crates/`. Pailune is one crate;
   its `cli` and `logging` are modules (`src/cli/`, `src/logging/`). Creating the crates is an EPIC-001
   criterion, not dropped.

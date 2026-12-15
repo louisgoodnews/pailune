@@ -47,14 +47,14 @@ This contract governs every AI agent deployed to work on this project. It applie
 the item ID in lower case and a short slug, for example `task-004-parse-links`. The branch is
 `<type>/<name>`, for example `task/task-004-parse-links`.
 
-**Creation.** A worktree is created from the latest `master`:
+**Creation.** A worktree is created from the latest `main`:
 
 ```sh
 git fetch origin
-git worktree add worktrees/task-004-parse-links -b task/task-004-parse-links origin/master
+git worktree add worktrees/task-004-parse-links -b task/task-004-parse-links origin/main
 ```
 
-**Removal.** A worktree is removed once its branch is merged into `master`, and never before. The
+**Removal.** A worktree is removed once its branch is merged into `main`, and never before. The
 helper checks both conditions and posts the `REMOVED` entry:
 
 ```sh
@@ -130,7 +130,7 @@ python3 scripts/agents/forum.py lint     # checks every header in the forum
 
 - `<datetime>` is ISO 8601 with a UTC offset, from the system clock: `2026-12-02T14:05:00+01:00`.
 - `<agent ID>` is the agent's `AGT-NNN`. The coordinator uses `COORD`.
-- `<worktree name>` is the worktree directory name. The coordinator uses `master`.
+- `<worktree name>` is the worktree directory name. The coordinator uses `main`.
 - `<TYPE>` is one of the types below.
 
 | Type         | Posted by | Meaning                                                         |
@@ -160,8 +160,8 @@ python3 scripts/agents/forum.py lint     # checks every header in the forum
 
 ## 8. Merging and conflicts
 
-- Each item is delivered by one pull request, from the worktree's branch into `master`.
-- Before opening a PR, the agent rebases its branch onto the latest `master`, then runs `scripts/check.sh`. The build step follows the wave rules in section 6.
+- Each item is delivered by one pull request, from the worktree's branch into `main`.
+- Before opening a PR, the agent rebases its branch onto the latest `main`, then runs `scripts/check.sh`. The build step follows the wave rules in section 6.
 - Generated planning views (`BOARD.md`, `ROADMAP.md`, `PRIORITY-LIST.md`) are never merged by hand. When a conflict touches them, the agent resolves it by running `python3 scripts/planning/planning.py generate` on the rebased branch, then staging the result.
 - A PR that merges while other agents' branches are open can make their generated views stale. The agent regenerates them after rebasing, as above.
 

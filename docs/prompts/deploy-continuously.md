@@ -15,13 +15,13 @@ Please deploy agents continuously to work on the open work items from board, pri
 - **Work source.** Items come from `docs/planning/BOARD.md`, `PRIORITY-LIST.md` and `ROADMAP.md`. Take them in priority-list order, skipping any already claimed in the forum. There is no limit on how many agents run at once.
 - **Research instead of asking.** When a decision is needed, the coordinator deploys a research agent. The agent posts `RESEARCH` with options and a recommendation. The coordinator decides, records the decision, and posts `DECISION`. It does not stop to ask the human.
 - **Recording decisions.** Every decision goes to `docs/decisions/` as described in [documentation.md](../rules/documentation.md#decisions).
-- **Done means merged.** When an item's acceptance criteria are met, the work is committed, merged into `master` following [git.md](../rules/git.md) and [CONTRACT.md, section 8](../agents/CONTRACT.md#8-merging-and-conflicts), and its planning item is closed. The push is optional: it runs when a remote and credentials are available. If a push fails, record that in the forum and continue.
+- **Done means merged.** When an item's acceptance criteria are met, the work is committed, merged into `main` following [git.md](../rules/git.md) and [CONTRACT.md, section 8](../agents/CONTRACT.md#8-merging-and-conflicts), and its planning item is closed. The push is optional: it runs when a remote and credentials are available. If a push fails, record that in the forum and continue.
 
 ## What the prompt does not override
 
 The prompt grants permission to run the commands the work needs. It does not change the rules:
 
-- **No force-push to `master`**, and no rewriting of published history.
+- **No force-push to `main`**, and no rewriting of published history.
 - **No secrets** in the repository, in planning items or in the forum.
 - **No disabled checks.** A failing check is fixed, not skipped. See [agents.md](../rules/agents.md).
 - **Builds only in waves.** The coordinator opens each wave, as the contract requires.

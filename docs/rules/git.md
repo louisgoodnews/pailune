@@ -2,10 +2,10 @@
 
 ## Branches
 
-- `master` is protected. Changes MUST arrive through a pull request. *(review)*
+- `main` is protected. Changes MUST arrive through a pull request. *(review)*
 - Branch names SHOULD be `<type>/<short-description>`, for example `feat/milestone-templates`, `fix/parser-crash`. *(review)*
 - Branches SHOULD name the item they deliver, for example `task/TASK-004-parse-links`. *(review)*
-- Force-pushing to `master` MUST NOT happen. *(review)*
+- Force-pushing to `main` MUST NOT happen. *(review)*
 
 ## Commits
 
@@ -20,5 +20,5 @@
 - A PR MUST pass CI before merge. *(CI)*
 - A PR SHOULD be small enough to review in one sitting. Split large work into several PRs, one per task or subtask.
 - A PR that delivers a planning item MUST update that item's `status`, `resolution`, `commits` and `pull_requests`. *(review)*
-- PRs are merged with squash merge, so the PR title becomes the commit on `master`. *(review)*
+- PRs are merged with squash merge, so the PR title becomes the commit on `main`. *(review)*
 - Pull requests MUST NOT be opened unless asked for. A deployment under [CONTRACT.md](../agents/CONTRACT.md) counts as asking for the item's PR. *(review)*

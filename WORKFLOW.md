@@ -20,7 +20,7 @@ Your mode decides what git actions you may take. Check it before you change anyt
 | Mode | Who you are | You may | You MUST NOT |
 |------|-------------|---------|--------------|
 | **Session, no role** | You were asked for a change, with no deployment | Edit files. Create a branch and commit locally when the change is complete. | Push, open a PR or merge, unless the person asks. |
-| **Deployed agent** | A `DEPLOY` entry named your `AGT-NNN`, worktree and branch | Commit, push your branch, open a PR, for that item only. | Work on another item, merge into `master`, or touch another agent's worktree. |
+| **Deployed agent** | A `DEPLOY` entry named your `AGT-NNN`, worktree and branch | Commit, push your branch, open a PR, for that item only. | Work on another item, merge into `main`, or touch another agent's worktree. |
 | **Research agent** | Deployed for a decision | Read, analyse, post `RESEARCH`. | Commit, push or open a PR. |
 | **Coordinator** | Human owner, or an agent a prompt in `docs/prompts/` names | Merge PRs, record decisions, manage worktrees and waves. | Skip the checks to merge. |
 
@@ -29,21 +29,21 @@ only. Ask again before the next outward step.
 
 ## 2. Branches
 
-- **Never commit to `master`.** Create a branch first. *(rule: git.md)*
+- **Never commit to `main`.** Create a branch first. *(rule: git.md)*
 - Name the branch `<type>/<short-description>`, for example `feat/milestone-templates`.
   If the branch delivers a planning item, use `task/<ITEM-ID>-<slug>`, for example
   `task/task-004-parse-links`. Deployed agents use the branch the `DEPLOY` entry gives.
 - Use one branch per planning item. Do not mix two items on one branch.
 - If the session or person assigns a branch, use it and do not create another one.
-- Start every new branch from the latest `master`:
+- Start every new branch from the latest `main`:
 
   ```sh
   git fetch origin
-  git switch -c feat/short-description origin/master
+  git switch -c feat/short-description origin/main
   ```
 
-  If you are in a worktree, add `origin/master` as the start point instead:
-  `git worktree add worktrees/<name> -b <branch> origin/master`.
+  If you are in a worktree, add `origin/main` as the start point instead:
+  `git worktree add worktrees/<name> -b <branch> origin/main`.
 
 - Before you start, check that the branch does not already exist locally or on `origin`, and that
   no other agent has claimed the item (`docs/agents/CONTRACT.md`, section 4).
@@ -65,8 +65,8 @@ tidy. Before you switch branches, make sure `git status` shows nothing you do no
 **Rules:**
 
 - Name a worktree after its item, for example `task-004-parse-links`.
-- Create it from `origin/master` (section 2). Work only in your own worktree.
-- Do not remove a worktree until its branch is merged into `master` and it is clean. Use
+- Create it from `origin/main` (section 2). Work only in your own worktree.
+- Do not remove a worktree until its branch is merged into `main` and it is clean. Use
   `python3 scripts/agents/worktrees.py remove-merged --dry-run` to see what can go.
 - Never delete a worktree directory by hand with `rm -rf`. Never use `git worktree prune` to
   remove a directory.
@@ -114,10 +114,10 @@ they are not yet shared.
 ## 6. Pushing
 
 - Push with `git push -u origin <branch>`, the first time, so the upstream is set.
-- Push only the branch you were given. Never push to `master`.
+- Push only the branch you were given. Never push to `main`.
 - Retry network errors up to four times, with backoff.
 - **Never force-push** without the person's explicit ask. Use `--force-with-lease` only in that
-  case, and never on `master`.
+  case, and never on `main`.
 - If the push is rejected because the remote branch has commits you lack:
   - do not force-push and do not rebase;
   - run `git fetch origin <branch>` and `git merge --no-edit FETCH_HEAD`;
@@ -126,17 +126,17 @@ they are not yet shared.
 
 **Rebase before your first PR, merge after the first push.**
 
-- Before the branch is first pushed, you may rebase it onto `origin/master`. Then run
+- Before the branch is first pushed, you may rebase it onto `origin/main`. Then run
   `scripts/check.sh`.
-- After the branch is pushed, bring `master` in with `git merge origin/master`. Do not rebase a pushed
+- After the branch is pushed, bring `main` in with `git merge origin/main`. Do not rebase a pushed
   branch, because that rewrites history others may have fetched.
 
 ## 7. Merging
 
-- **Agents do not merge into `master`.** Merging is the coordinator's job. *(contract: section 9)*
-- Pull requests are squash-merged, so the PR title becomes the commit on `master`. Write the title
+- **Agents do not merge into `main`.** Merging is the coordinator's job. *(contract: section 9)*
+- Pull requests are squash-merged, so the PR title becomes the commit on `main`. Write the title
   as a good commit subject. *(rule: git.md)*
-- Merging `master` into your own branch is allowed, as section 6 describes. Run `scripts/check.sh`
+- Merging `main` into your own branch is allowed, as section 6 describes. Run `scripts/check.sh`
   after it.
 - **Conflicts in generated planning views** (`BOARD.md`, `ROADMAP.md`, `PRIORITY-LIST.md`) are
   never resolved by hand. Resolve other conflicts by reading both sides. Then run
@@ -161,7 +161,7 @@ Before you open a PR:
 **Opening it:**
 
 ```sh
-gh pr create --base master --head <branch> --title "<imperative subject>" --body-file <file>
+gh pr create --base main --head <branch> --title "<imperative subject>" --body-file <file>
 ```
 
 - **Title:** the subject of the squash commit.
@@ -182,7 +182,7 @@ gh pr create --base master --head <branch> --title "<imperative subject>" --body
 
 These need a clear, explicit instruction from the person, and most are never allowed:
 
-- Committing to, pushing to, force-pushing or deleting `master`.
+- Committing to, pushing to, force-pushing or deleting `main`.
 - Merging a PR, your own or another's.
 - Force-pushing a shared branch, or rewriting history that has been pushed.
 - Skipping hooks, checks or CI (`--no-verify`, disabled tests, weakened lints).
@@ -207,13 +207,13 @@ the session. Do not work around the problem.
 
 | Situation | Action |
 |-----------|--------|
-| Starting a task | Read the item, check the board and forum, branch from `origin/master`. |
-| Need isolation from other work | Create a worktree in `worktrees/<name>` from `origin/master`. |
+| Starting a task | Read the item, check the board and forum, branch from `origin/main`. |
+| Need isolation from other work | Create a worktree in `worktrees/<name>` from `origin/main`. |
 | One step is complete and tested | Stage its files by name and commit. |
 | Work is not yet a complete step | Keep it uncommitted. Do not commit to save it. |
 | About to push | Run `scripts/check.sh` on the tip. Then `git push -u origin <branch>`. |
 | Push rejected, remote has newer commits | Fetch, merge `FETCH_HEAD`, check, push. Never force. |
-| Branch already pushed, `master` moved on | Merge `origin/master`, check, push. Do not rebase. |
+| Branch already pushed, `main` moved on | Merge `origin/main`, check, push. Do not rebase. |
 | Asked to open a PR, or deployed to an item | Push, update the item, open the PR, post `DONE` if deployed. |
 | PR merged | Remove the worktree with `worktrees.py remove-merged`. |
 | Unsure, or a rule conflicts | Stop and ask. |
