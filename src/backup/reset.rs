@@ -19,16 +19,23 @@ fn restore_meta(info: &SteamInfo) -> Result<usize> {
                 .into(),
         )),
         MetaBackup::Missing => Ok(0),
-        MetaBackup::Current => META_FILES
-            .iter()
-            .map(|name| info.meta_dir.join(name))
-            .filter(|file| path_state(&bak_path(file)) == PathState::File)
-            // Never write through a symlink into a staged mod file.
-            .filter(|file| matches!(path_state(file), PathState::File | PathState::Missing))
-            .map(|file| fs::copy(bak_path(&file), &file).at(&file))
-            .collect::<Result<Vec<_>>>()
-            .map(|restored| restored.len()),
+        MetaBackup::Current => restore_files(info, &META_FILES),
     }
+}
+
+/// Copies the named `meta/` files back from their `.bak` copies (the copies are kept).
+///
+/// Files without a `.bak` are skipped. Returns how many files were restored.
+pub(crate) fn restore_files(info: &SteamInfo, names: &[&str]) -> Result<usize> {
+    names
+        .iter()
+        .map(|name| info.meta_dir.join(name))
+        .filter(|file| path_state(&bak_path(file)) == PathState::File)
+        // Never write through a symlink into a staged mod file.
+        .filter(|file| matches!(path_state(file), PathState::File | PathState::Missing))
+        .map(|file| fs::copy(bak_path(&file), &file).at(&file))
+        .collect::<Result<Vec<_>>>()
+        .map(|restored| restored.len())
 }
 
 /// Renames a directory to `<dir>.bak`, refusing to overwrite.

@@ -2,6 +2,7 @@
 //! while the window is open.
 
 mod dispatch;
+mod health;
 mod history;
 mod layouts;
 mod overview;

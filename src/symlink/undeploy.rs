@@ -88,13 +88,7 @@ fn revert(record: &LinkRecord) -> Result<Reverted> {
 /// interruption keeps the remaining records for the next attempt.
 /// Directories Pailune created are removed again if they ended up empty.
 pub fn undeploy(manifest: &mut Manifest, journal: &mut dyn Journal) -> Result<Report> {
-    let outcomes = std::iter::from_fn(|| manifest.links.pop())
-        .map(|record| {
-            let outcome = revert(&record)?;
-            journal.link_reverted(&record.target)?;
-            Ok(outcome)
-        })
-        .collect::<Result<Vec<_>>>()?;
+    let report = undeploy_links(&mut manifest.links, journal)?;
     manifest
         .created_dirs
         .iter()
@@ -102,6 +96,21 @@ pub fn undeploy(manifest: &mut Manifest, journal: &mut dyn Journal) -> Result<Re
         .for_each(|dir| drop(fs::remove_dir(dir)));
     manifest.created_dirs.clear();
     journal.dirs_cleared()?;
+    Ok(report)
+}
+
+/// Reverts the given records (newest first) and removes them from `links`.
+///
+/// Used by [`undeploy`] for every record, and by the health check for the
+/// records it repairs alone. Directories are left to the caller.
+pub fn undeploy_links(links: &mut Vec<LinkRecord>, journal: &mut dyn Journal) -> Result<Report> {
+    let outcomes = std::iter::from_fn(|| links.pop())
+        .map(|record| {
+            let outcome = revert(&record)?;
+            journal.link_reverted(&record.target)?;
+            Ok(outcome)
+        })
+        .collect::<Result<Vec<_>>>()?;
     Ok(outcomes
         .into_iter()
         .fold(Report::default(), |mut report, o| {
