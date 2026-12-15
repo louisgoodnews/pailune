@@ -60,13 +60,13 @@ game reveals and the method. Everything below was measured read-only on build 2.
   offset is *proven* when every exact layout agrees.
 * **Names**: fields of equal size can swap without breaking an exact fit, so a name is certain
   only if its shape is unique in the class (and `_isBlocked` at offset 0, seen in every table).
-* Shipped: **23 tables, 134 fields** (`data/table-layouts.json`, game 2.3.2), each
+* Shipped: **23 tables, 134 fields** at phase 1 (`data/table-layouts.json`, game 2.3.2; now **20 tables, 89 fields**, see STORY-037 below), each
   verified on every record of the installed game, also in Pailune's Rust decoder
   (`shipped_table_layouts_match_the_game`). The tool is in `tools/table-layouts/`.
 * **Editable fields** are defined in code by `Field::editable()` (`src/tables/schema.rs`), the gate
   that format-3 mods pass before a field may be changed by name. A field is editable when it is
   (a) `fixed:N` with a proven offset and a certain name, or (b) a `list:*` field with a proven or
-  inferred offset, or (c) a `struct` field. Counted from the shipped file: **48 editable**
+  inferred offset, or (c) a `struct` field. Counted from the shipped file at phase 1: **48 editable** (**44** after STORY-037)
   (29 by rule (a), 19 by rules (b) and (c); the two sets do not overlap).
 * The layout file's own `name_certain` flag is a different count: **42** fields. The export tool
   prints that count as "editable fields" (`tools/table-layouts/export.py`), but it is not the mod
@@ -152,6 +152,60 @@ Confirmed in game across animal hunting yields (`DropSet_Middle_Animal_Common`, 
 fishing drops, and container rewards (`DropSet_BoxBarrel_01`, `DropSet_Pot_01`). Shipped in `data/table-layouts.json`
 with nested `list:struct` format-3 resolution (`_dropInfoList[*]._dropRate`, `_dropInfoList[0]._minDropCount`,
 `_dropInfoList[0]._maxDropCount`).
+
+## STORY-037: layouts for the installed build
+
+The reader now reads the installed index form (`c5b6526`). Ten shipped layouts failed on the
+installed records. Each was re-derived against every installed record (a layout is kept only if
+it decodes every record exactly, with no byte left over) or removed and recorded here.
+
+**Re-derived and verified on every installed record** (7 tables):
+
+* `localstringinfo` (51 779 records): `_isBlocked u8, _isVisible u8, _gameString loc`. The
+  localised string now starts at byte 2, not byte 1.
+* `dyecolorgroupinfo` (10): `_isBlocked, _iconPath u32, _dyeColorDataList` (22-byte elements,
+  raw), `_dyeColorGroupName loc`. The element fields are not resolved.
+* `crafttoolgroupinfo` (12): `_isBlocked`, then two `u8` (`_craftToolType` int,
+  `_ignoreReduceMaterialCountBuff` bool), then two `u16` lists. The two `u8` offsets are
+  inferred: both orders fit, so they are not editable by name.
+* `npcactivitygroupinfo` (55): `_isBlocked`, `_useContentsOnly u8`, then two 4-byte scalars, then
+  the `u32` list. Four orders of the scalars fit; the order used is the one whose float values
+  are plausible (0 to 14) and whose int values are keys (about 1 000 000). The scalars are
+  inferred.
+* `skilltreegroupinfo` (18): `_isBlocked`, a 12-byte block, `_skillTreeInfoList` (`u32`
+  elements), two `loc` fields. The executable names three fields for the block
+  (`_uiTextureIconPath`, `_characterInfo`, `_factionNodeInfo`), but their split is not proven,
+  so the block is one raw field named `_headerBlock`, inferred and not editable.
+* `charactergroupinfo` (518): `_isBlocked`, `_groupName` (4 bytes, raw), `_stopAnimConstraintDead`
+  (1 byte), then ten lists. `_groupGenderList` is now a list of 4-byte elements, not strings. The
+  two scalars are inferred.
+* `gimmickeventtableinfo` (1 175): `_isBlocked`, then 7 bytes of scalars (a 4-byte, and two
+  1-byte fields in an order not proven, inferred), then `_descriptionText str` as the last field.
+
+**Kept disabled** (removed from `data/table-layouts.json`, so format-3 edits to them refuse with
+"no verified layout for this table yet"):
+
+* `dropsetinfo`: the installed table has 15 421 records (128 in game 2.3.2). Its records start
+  with different bytes, and the 2.3.2 model (14-byte header, 64-byte entries) fits none of them.
+  No consistent list count and entry size was found. Its fixture test is `#[ignore]`d
+  (`src/tables/tests/dropset.rs`) until the table is re-derived.
+* `levelgimmicksceneobjectinfo` (251 records): the 2.3.2 `_levelName` string is not at byte 1
+  (249 of 251 records fail there). The 28-field layout nests classes (`fixed:32` and list-of-struct
+  entries) whose installed shapes are not resolved.
+* `uitalktreeinfo` (175 records): payloads are 68, 76 or 78 bytes with no shared field order. In the
+  68-byte records the 2.3.2 children list at byte 5 reads a count of about 2.6 billion.
+
+**Found, not changed: `iteminfo` stack count.** On the installed build `_maxStackCount` is a `u64`
+at payload byte 3, not byte 1. Bytes 1 and 2 are `ff ff` in 6 946 of 7 068 records (other values
+in the rest, with stack 1 for `AbyssGear` items). The 7 051 records whose `u64` at byte 3 lies in
+1 to 1 000 include `Pyeonjeon_Arrow` (100). The shipped partial layout (`_maxStackCount` at byte 1)
+still passes `verify`, because a partial layout only checks that its leading sizes fit. The
+raw-change test `raw_field_change_on_the_real_item_table` therefore fails on the installed build
+with "old bytes not found". The layout is one of the 13 passing layouts, so it was not changed here.
+The offset needs a decision before any mod relies on it.
+
+Result: `shipped_table_layouts_match_the_game` checks 20 layouts and all pass. The shipped file
+has 89 fields and 44 editable fields.
 
 ## Order of work
 

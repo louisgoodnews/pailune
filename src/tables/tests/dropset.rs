@@ -5,6 +5,7 @@ use crate::tables::format3::{Intent, resolve};
 use crate::tables::*;
 
 #[test]
+#[ignore = "dropsetinfo layout is disabled for the installed build (docs/research/table-layouts.md)"]
 fn shipped_dropsetinfo_layout_resolves_and_modifies_rates_and_amounts() {
     let table =
         table("dropsetinfo").expect("dropsetinfo layout exists in shipped table-layouts.json");

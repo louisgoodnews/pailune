@@ -136,7 +136,7 @@ Move a line between columns when its status changes.
   (`tools/table-layouts/engine.py`).
 - [x] A-01 format 3, phase 1 (`src/tables/`, `data/table-layouts.json`, `tools/table-layouts/`):
   field names from the deserializer's messages in the executable; layouts inferred by exact fit +
-  minimum description length with per-field proof; 21 tables / 129 fields at phase 1 (now 23 tables / 134 fields,
+  minimum description length with per-field proof; 21 tables / 129 fields at phase 1 (23 tables / 134 fields at phase 1; 20 tables / 89 fields after STORY-037,
   48 editable under `Field::editable()`, see [table-layouts.md](research/table-layouts.md)), each verified
   on every record of the installed game (Rust test). Format-3 mods: `set` by field name (engine or
   snake_case names) and raw `old`/`new`, resolved into verified byte changes; the layout is
