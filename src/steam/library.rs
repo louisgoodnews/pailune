@@ -57,46 +57,4 @@ pub fn find_app(app_id: u32) -> Option<PathBuf> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn finds_the_game_in_a_secondary_library() {
-        let tmp = tempfile::tempdir().unwrap();
-        let root = tmp.path().join("Steam");
-        let lib = tmp.path().join("games");
-        fs::create_dir_all(root.join("steamapps")).unwrap();
-        fs::create_dir_all(lib.join("steamapps/common/Crimson Desert")).unwrap();
-        let folders = format!(
-            "\"libraryfolders\" {{ \"0\" {{ \"path\" \"{}\" }} \"1\" {{ \"path\" \"{}\" }} }}",
-            root.display(),
-            lib.display()
-        );
-        fs::write(root.join("steamapps/libraryfolders.vdf"), folders).unwrap();
-        fs::write(
-            lib.join("steamapps/appmanifest_3321460.acf"),
-            "\"AppState\" { \"appid\" \"3321460\" \"installdir\" \"Crimson Desert\" }",
-        )
-        .unwrap();
-        let found = libraries(&root)
-            .iter()
-            .find_map(|l| installed_in(l, 3_321_460));
-        assert_eq!(found, Some(lib.join("steamapps/common/Crimson Desert")));
-        assert_eq!(
-            libraries(&root).iter().find_map(|l| installed_in(l, 1)),
-            None
-        );
-    }
-}
-
-#[cfg(test)]
-mod machine {
-    /// Run with `cargo test -- --ignored` on a machine with the game installed.
-    #[test]
-    #[ignore = "depends on the local Steam installation"]
-    fn detects_the_installed_game() {
-        let found = super::find_game(crate::config::CRIMSON_DESERT_APP_ID);
-        println!("detected: {found:?}");
-        assert!(found.is_some_and(|dir| dir.join("bin64/CrimsonDesert.exe").is_file()));
-    }
-}
+mod tests;

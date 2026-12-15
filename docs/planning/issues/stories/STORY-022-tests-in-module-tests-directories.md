@@ -2,7 +2,7 @@
 id: STORY-022
 type: story
 title: "Move tests into each module's tests/ directory"
-status: backlog
+status: in-progress
 resolution: null
 priority: high
 epic: EPIC-018
@@ -38,7 +38,18 @@ whole application. Each test moves beside the module it covers.
 
 ## Resolution
 
-Not started.
+In progress. The module tests are moved: 30 `tests.rs` files became `tests/mod.rs`, and 40 inline
+`mod tests { … }` blocks (plus `machine` and `export_tests` blocks) became `tests/` directories.
+Test count is unchanged: 187 passing, 26 ignored.
+
+Still open:
+- `src/tests/` (60 files, about 3,600 lines) is not split by module and not removed.
+- Test-only code outside `tests/` remains: `sync` in `src/mod_engine/registry/merge.rs`, the
+  `TEST_LOCK` static in `src/nexus/limits.rs`, and `#[cfg(test)]` imports in a few production files.
+- `tests/` at the crate root holds only `fixtures/`. Integration tests are not checked against the
+  criterion yet.
+
+`scripts/check.sh` still fails on 192 documentation problems in non-test code (STORY-020 and STORY-021).
 
 ## Notes
 

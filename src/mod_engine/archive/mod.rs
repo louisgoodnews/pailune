@@ -21,6 +21,3 @@ use std::path::Path;
 
 #[cfg(test)]
 mod tests;
-
-#[cfg(test)]
-mod rar_tests;

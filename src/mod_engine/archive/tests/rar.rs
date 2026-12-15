@@ -1,6 +1,6 @@
 //! Unit tests for the `archive` module.
 
-use super::*;
+use super::super::*;
 
 /// `tests/fixtures/sample.rar` (from the MIT/Apache `unrar` crate) holds `.gitignore`.
 #[test]

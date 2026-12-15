@@ -371,12 +371,6 @@ src/mod_engine/registry/scan.rs: missing docs/src/pailune/mod_engine/registry/sc
 src/mod_engine/registry/scan.rs: missing docs/src/pailune/mod_engine/registry/scan/function_scan.md
 src/mod_engine/registry/scan.rs: missing docs/src/pailune/mod_engine/registry/scan/function_scan_one.md
 src/mod_engine/registry/scan.rs: missing docs/src/pailune/mod_engine/registry/scan/function_staged_names.md
-src/mod_engine/registry/tests.rs: missing docs/src/pailune/mod_engine/registry/tests/function_moves_and_flags.md
-src/mod_engine/registry/tests.rs: missing docs/src/pailune/mod_engine/registry/tests/function_order.md
-src/mod_engine/registry/tests.rs: missing docs/src/pailune/mod_engine/registry/tests/function_reg.md
-src/mod_engine/registry/tests.rs: moves_and_flags has no /// doc comment
-src/mod_engine/registry/tests.rs: order has no /// doc comment
-src/mod_engine/registry/tests.rs: reg has no /// doc comment
 src/mod_engine/registry/toggle.rs: missing docs/src/pailune/mod_engine/registry/toggle/function_with_all.md
 src/mod_engine/registry/toggle.rs: missing docs/src/pailune/mod_engine/registry/toggle/function_with_enabled.md
 src/mod_engine/registry/toggle.rs: missing docs/src/pailune/mod_engine/registry/toggle/function_with_variant.md
@@ -409,12 +403,6 @@ src/modlist/mod.rs: missing docs/src/pailune/modlist/mod/function_write.md
 src/modlist/mod.rs: missing docs/src/pailune/modlist/mod/struct_ListedMod.md
 src/modlist/mod.rs: missing docs/src/pailune/modlist/mod/struct_ListedNexus.md
 src/modlist/mod.rs: missing docs/src/pailune/modlist/mod/struct_ModList.md
-src/modlist/tests.rs: entry has no /// doc comment
-src/modlist/tests.rs: missing docs/src/pailune/modlist/tests/function_entry.md
-src/modlist/tests.rs: missing docs/src/pailune/modlist/tests/function_round_trips_and_applies_by_nexus_id_then_name.md
-src/modlist/tests.rs: missing docs/src/pailune/modlist/tests/function_several_files_of_one_nexus_mod_match_one_to_one.md
-src/modlist/tests.rs: round_trips_and_applies_by_nexus_id_then_name has no /// doc comment
-src/modlist/tests.rs: several_files_of_one_nexus_mod_match_one_to_one has no /// doc comment
 src/nexus/api/agent.rs: missing docs/src/pailune/nexus/api/agent/const_APP_NAME.md
 src/nexus/api/agent.rs: missing docs/src/pailune/nexus/api/agent/const_APP_VERSION.md
 src/nexus/api/agent.rs: missing docs/src/pailune/nexus/api/agent/function_agent.md
@@ -430,14 +418,6 @@ src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/funct
 src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/struct_Collection.md
 src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/struct_Member.md
 src/nexus/collection/mod.rs: missing docs/src/pailune/nexus/collection/mod/struct_UpdatePlan.md
-src/nexus/collection/tests.rs: collection has no /// doc comment
-src/nexus/collection/tests.rs: member has no /// doc comment
-src/nexus/collection/tests.rs: missing docs/src/pailune/nexus/collection/tests/function_collection.md
-src/nexus/collection/tests.rs: missing docs/src/pailune/nexus/collection/tests/function_member.md
-src/nexus/collection/tests.rs: missing docs/src/pailune/nexus/collection/tests/function_parses_graphql_and_slugs.md
-src/nexus/collection/tests.rs: missing docs/src/pailune/nexus/collection/tests/function_plans_revision_updates.md
-src/nexus/collection/tests.rs: parses_graphql_and_slugs has no /// doc comment
-src/nexus/collection/tests.rs: plans_revision_updates has no /// doc comment
 src/nexus/download/counting.rs: missing docs/src/pailune/nexus/download/counting/struct_Counting.md
 src/nexus/download/fetch.rs: missing docs/src/pailune/nexus/download/fetch/const_ATTEMPTS.md
 src/nexus/download/fetch.rs: missing docs/src/pailune/nexus/download/fetch/function_attempt.md
@@ -554,10 +534,6 @@ src/patch/css/split.rs: missing docs/src/pailune/patch/css/split/function_declar
 src/patch/css/split.rs: missing docs/src/pailune/patch/css/split/function_leading_ws.md
 src/patch/css/split.rs: missing docs/src/pailune/patch/css/split/function_normalise.md
 src/patch/css/split.rs: missing docs/src/pailune/patch/css/split/function_split.md
-src/patch/css/tests.rs: BASE has no /// doc comment
-src/patch/css/tests.rs: merges_replaces_adds_and_removes has no /// doc comment
-src/patch/css/tests.rs: missing docs/src/pailune/patch/css/tests/const_BASE.md
-src/patch/css/tests.rs: missing docs/src/pailune/patch/css/tests/function_merges_replaces_adds_and_removes.md
 src/patch/css/types.rs: missing docs/src/pailune/patch/css/types/enum_Mode.md
 src/patch/css/types.rs: missing docs/src/pailune/patch/css/types/enum_Op.md
 src/patch/css/types.rs: missing docs/src/pailune/patch/css/types/struct_Rule.md
@@ -588,12 +564,6 @@ src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/function_ma
 src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/function_select.md
 src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/function_walk.md
 src/patch/html/select.rs: missing docs/src/pailune/patch/html/select/struct_Compound.md
-src/patch/html/tests.rs: PAGE has no /// doc comment
-src/patch/html/tests.rs: element_and_comment_operations has no /// doc comment
-src/patch/html/tests.rs: missing docs/src/pailune/patch/html/tests/const_PAGE.md
-src/patch/html/tests.rs: missing docs/src/pailune/patch/html/tests/function_element_and_comment_operations.md
-src/patch/html/tests.rs: missing docs/src/pailune/patch/html/tests/function_void_elements_do_not_swallow_their_siblings.md
-src/patch/html/tests.rs: void_elements_do_not_swallow_their_siblings has no /// doc comment
 src/patch/machine.rs: missing docs/src/pailune/patch/machine/function_reads_the_item_table.md
 src/patch/machine.rs: reads_the_item_table has no /// doc comment
 src/patch/mod.rs: missing docs/src/pailune/patch/mod/enum_Anchor.md
@@ -679,11 +649,6 @@ src/paz/dds/layout.rs: missing docs/src/pailune/paz/dds/layout/function_raw_chun
 src/paz/dds/mod.rs: missing docs/src/pailune/paz/dds/mod/const_TEMPLATE_SIZE.md
 src/paz/dds/template.rs: missing docs/src/pailune/paz/dds/template/function_default_class.md
 src/paz/dds/template.rs: missing docs/src/pailune/paz/dds/template/function_template.md
-src/paz/dds/tests.rs: decodes_lz4_chunks has no /// doc comment
-src/paz/dds/tests.rs: mip_sizes_and_raw_round_trip has no /// doc comment
-src/paz/dds/tests.rs: missing docs/src/pailune/paz/dds/tests/function_decodes_lz4_chunks.md
-src/paz/dds/tests.rs: missing docs/src/pailune/paz/dds/tests/function_dxt5.md
-src/paz/dds/tests.rs: missing docs/src/pailune/paz/dds/tests/function_mip_sizes_and_raw_round_trip.md
 src/paz/encode.rs: missing docs/src/pailune/paz/encode/function_encode.md
 src/paz/extract.rs: missing docs/src/pailune/paz/extract/function_decode.md
 src/paz/extract.rs: missing docs/src/pailune/paz/extract/function_extract.md
@@ -813,12 +778,6 @@ src/save_backup/mod.rs: missing docs/src/pailune/save_backup/mod/struct_SaveBack
 src/save_backup/restore.rs: missing docs/src/pailune/save_backup/restore/const_BEFORE_RESTORE.md
 src/save_backup/restore.rs: missing docs/src/pailune/save_backup/restore/function_recover.md
 src/save_backup/restore.rs: missing docs/src/pailune/save_backup/restore/function_restore.md
-src/save_backup/tests.rs: backs_up_restores_and_prunes has no /// doc comment
-src/save_backup/tests.rs: interrupted_restores_are_recovered_and_empty_folders_do_not_block has no /// doc comment
-src/save_backup/tests.rs: missing docs/src/pailune/save_backup/tests/function_backs_up_restores_and_prunes.md
-src/save_backup/tests.rs: missing docs/src/pailune/save_backup/tests/function_interrupted_restores_are_recovered_and_empty_folders_do_not_block.md
-src/save_backup/tests.rs: missing docs/src/pailune/save_backup/tests/function_write.md
-src/save_backup/tests.rs: write has no /// doc comment
 src/savefile/body/mod.rs: missing docs/src/pailune/savefile/body/mod/const_MAGIC.md
 src/savefile/body/mod.rs: missing docs/src/pailune/savefile/body/mod/function_parse.md
 src/savefile/body/mod.rs: missing docs/src/pailune/savefile/body/mod/struct_Body.md
@@ -826,11 +785,6 @@ src/savefile/body/mod.rs: missing docs/src/pailune/savefile/body/mod/struct_Curs
 src/savefile/body/mod.rs: missing docs/src/pailune/savefile/body/mod/struct_FieldDef.md
 src/savefile/body/mod.rs: missing docs/src/pailune/savefile/body/mod/struct_TocEntry.md
 src/savefile/body/mod.rs: missing docs/src/pailune/savefile/body/mod/struct_TypeDef.md
-src/savefile/body/tests.rs: hostile_nesting_is_an_error_not_a_crash has no /// doc comment
-src/savefile/body/tests.rs: missing docs/src/pailune/savefile/body/tests/function_hostile_nesting_is_an_error_not_a_crash.md
-src/savefile/body/tests.rs: missing docs/src/pailune/savefile/body/tests/function_print_tree.md
-src/savefile/body/tests.rs: missing docs/src/pailune/savefile/body/tests/function_real_bodies_decode_exactly.md
-src/savefile/body/tests.rs: missing docs/src/pailune/savefile/body/tests/function_survey_types.md
 src/savefile/body/walk/embedded.rs: missing docs/src/pailune/savefile/body/walk/embedded/function_embedded.md
 src/savefile/body/walk/fields.rs: missing docs/src/pailune/savefile/body/walk/fields/function_fields.md
 src/savefile/body/walk/fields.rs: missing docs/src/pailune/savefile/body/walk/fields/function_present.md
@@ -875,11 +829,6 @@ src/savefile/slots.rs: missing docs/src/pailune/savefile/slots/function_inspect.
 src/savefile/slots.rs: missing docs/src/pailune/savefile/slots/function_slot.md
 src/savefile/slots.rs: missing docs/src/pailune/savefile/slots/function_slots.md
 src/savefile/slots.rs: missing docs/src/pailune/savefile/slots/struct_Slot.md
-src/savefile/tests.rs: encodes_decodes_and_detects_tampering has no /// doc comment
-src/savefile/tests.rs: missing docs/src/pailune/savefile/tests/function_encodes_decodes_and_detects_tampering.md
-src/savefile/tests.rs: missing docs/src/pailune/savefile/tests/function_real_saves_edit_in_memory.md
-src/savefile/tests.rs: missing docs/src/pailune/savefile/tests/function_real_saves_verify_and_round_trip.md
-src/savefile/tests.rs: missing docs/src/pailune/savefile/tests/function_sample.md
 src/savefile/view/scalar.rs: missing docs/src/pailune/savefile/view/scalar/function_items.md
 src/savefile/view/scalar.rs: missing docs/src/pailune/savefile/view/scalar/function_scalar.md
 src/savefile/view/tree.rs: missing docs/src/pailune/savefile/view/tree/function_find.md
@@ -910,16 +859,6 @@ src/sdk/project/tpl_asi_lib.rs: missing docs/src/pailune/sdk/project/tpl_asi_lib
 src/sdk/project/types.rs: missing docs/src/pailune/sdk/project/types/enum_ProjectType.md
 src/sdk/project/types.rs: missing docs/src/pailune/sdk/project/types/struct_ProjectConfig.md
 src/sdk/project/types.rs: missing docs/src/pailune/sdk/project/types/struct_ScaffoldReport.md
-src/sdk/tests.rs: missing docs/src/pailune/sdk/tests/function_test_export_scaffolded_project.md
-src/sdk/tests.rs: missing docs/src/pailune/sdk/tests/function_test_scaffold_asi_project.md
-src/sdk/tests.rs: missing docs/src/pailune/sdk/tests/function_test_scaffold_cpp_asi_project.md
-src/sdk/tests.rs: missing docs/src/pailune/sdk/tests/function_test_scaffold_json_project.md
-src/sdk/tests.rs: missing docs/src/pailune/sdk/tests/function_test_stage_built_project.md
-src/sdk/tests.rs: test_export_scaffolded_project has no /// doc comment
-src/sdk/tests.rs: test_scaffold_asi_project has no /// doc comment
-src/sdk/tests.rs: test_scaffold_cpp_asi_project has no /// doc comment
-src/sdk/tests.rs: test_scaffold_json_project has no /// doc comment
-src/sdk/tests.rs: test_stage_built_project has no /// doc comment
 src/steam/launch_config.rs: missing docs/src/pailune/steam/launch_config/function_enables.md
 src/steam/launch_config.rs: missing docs/src/pailune/steam/launch_config/function_find.md
 src/steam/launch_config.rs: missing docs/src/pailune/steam/launch_config/function_newest_config.md

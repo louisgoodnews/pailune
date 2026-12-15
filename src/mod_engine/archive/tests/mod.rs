@@ -63,3 +63,5 @@ fn sanitizes_restrictive_permissions() {
     // Verification that directory can be walked and file read
     assert_eq!(fs::read_to_string(&file).unwrap(), "hello");
 }
+
+mod rar;
