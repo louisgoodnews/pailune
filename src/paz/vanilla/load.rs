@@ -31,7 +31,7 @@ pub fn load(game_dir: &Path, papgt_bytes: &[u8], wanted: &Wanted) -> Result<Vani
             (Err(_), true) => return Ok(()),
             (Err(err), false) => return Err(err).at(&path),
         };
-        let index = pamt::parse(&data)?;
+        let index = pamt::parse(&group.name, &data)?;
         if index.crc != group.pamt_crc {
             return Err(PailuneError::Invalid(format!(
                 "the metadata backup does not match archive group {} — the game was probably \

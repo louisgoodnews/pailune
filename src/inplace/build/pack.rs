@@ -69,7 +69,7 @@ pub(super) fn verify_redirects(
     redirects: &BTreeMap<String, Entry>,
     archive_index: u32,
 ) -> Result<()> {
-    let parsed = pamt::parse(new_pamt)?;
+    let parsed = pamt::parse("", new_pamt)?;
     for (vpath, expected) in redirects {
         let record = parsed.files.get(vpath).ok_or_else(|| {
             PailuneError::Archive(format!("verification failed: {vpath} missing"))

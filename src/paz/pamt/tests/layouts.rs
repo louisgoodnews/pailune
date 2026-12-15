@@ -51,7 +51,7 @@ fn current_trie_index_parses_to_the_same_names() {
         &folders(child),
         &[0, second],
     );
-    let pamt = parse(&bytes).unwrap();
+    let pamt = parse("", &bytes).unwrap();
     let mut paths: Vec<&str> = pamt.files.keys().map(String::as_str).collect();
     paths.sort_unstable();
     // Records here carry extension ID 0, which has no known suffix yet, so
@@ -69,7 +69,7 @@ fn legacy_trie_index_still_parses_to_the_same_names() {
         &folders(child),
         &[0, second],
     );
-    let pamt = parse(&bytes).unwrap();
+    let pamt = parse("", &bytes).unwrap();
     let mut paths: Vec<&str> = pamt.files.keys().map(String::as_str).collect();
     paths.sort_unstable();
     assert_eq!(paths, ["ui/a.txt", "ui/xml/b.txt"]);
@@ -84,7 +84,7 @@ fn folder_hash_mismatch_falls_back_to_the_legacy_reader() {
     assert_eq!(format, TrieFormat::Legacy);
     let second = varint_node(0, "a.txt").len() as u32;
     let bytes = index(&current_dirs(), &current_names(), &wrong, &[0, second]);
-    let parsed = parse(&bytes).map(|p| p.files.keys().cloned().collect::<Vec<_>>());
+    let parsed = parse("", &bytes).map(|p| p.files.keys().cloned().collect::<Vec<_>>());
     assert_ne!(
         parsed.ok(),
         Some(vec!["ui/a.txt".to_string(), "ui/xml/b.txt".into()])

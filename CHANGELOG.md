@@ -26,6 +26,7 @@
 
 ### Safety and reliability
 - The game's current `0.papgt` and `0.pamt` name tries are read (the 2.3.2 layout still is). Pailune never writes the current layout and refuses to rewrite it.
+- Index extension IDs are read per pack group, so DDS textures in group 0000 are no longer named `.staticinfoheader`; verified suffixes for further groups (DDS, `.xml`, `.pami`, and others) are listed in `paz-format.md` §5.2.1.
 - Write-ahead link journal, single-instance lock, FIFO lane for game-folder jobs, guarded
   window close, game-update recovery banner, case-insensitive game paths.
 - `pailune doctor` (read-only health check): finds orphan links, stale `.bak` files and a

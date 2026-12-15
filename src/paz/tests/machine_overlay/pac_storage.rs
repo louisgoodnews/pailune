@@ -16,7 +16,7 @@ fn vanilla_pac_storage() {
         let dir = game.join(&group);
         let Ok(index) = fs::read(dir.join("0.pamt"))
             .map_err(|_| ())
-            .and_then(|b| pamt::parse(&b).map_err(|_| ()))
+            .and_then(|b| pamt::parse(&group, &b).map_err(|_| ()))
         else {
             continue;
         };

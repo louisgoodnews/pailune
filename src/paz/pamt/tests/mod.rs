@@ -27,7 +27,7 @@ fn sample() -> Vec<u8> {
 
 #[test]
 fn parses_the_documented_example() {
-    let pamt = parse(&sample()).unwrap();
+    let pamt = parse("0013", &sample()).unwrap();
     assert_eq!(
         pamt.pazs,
         vec![PazInfo {

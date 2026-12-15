@@ -50,7 +50,11 @@ fn dry_run_against_the_installed_game() {
             });
         let (group, record) = dir
             .filter_map(|d| {
-                let index = pamt::parse(&fs::read(d.join("0.pamt")).ok()?).ok()?;
+                let index = pamt::parse(
+                    d.file_name().and_then(|n| n.to_str()).unwrap_or_default(),
+                    &fs::read(d.join("0.pamt")).ok()?,
+                )
+                .ok()?;
                 index.files.get(vpath).map(|r| (d.clone(), *r))
             })
             .next()
@@ -83,7 +87,7 @@ fn json_dry_run_against_the_installed_game() {
     let info = crate::steam::locate::resolve(&config);
     let body_path = "gamedata/binarystaticinfo__/bin/iteminfo.staticinfobody";
     let group = info.game_dir.join("0008");
-    let index = pamt::parse(&fs::read(group.join("0.pamt")).unwrap()).unwrap();
+    let index = pamt::parse("0008", &fs::read(group.join("0.pamt")).unwrap()).unwrap();
     let read = |vpath: &str| extract::extract(&group, vpath, &index.files[vpath]).unwrap();
     let body = read(body_path);
     let header = read("gamedata/binarystaticinfo__/bin/iteminfo.staticinfoheader");
@@ -109,7 +113,7 @@ fn json_dry_run_against_the_installed_game() {
     println!("{:?}", plan.patch_notes);
     assert!(plan.patch_notes.iter().all(|n| n.ok));
     let ours = out.join("overlay").join(&plan.groups[0]);
-    let our_index = pamt::parse(&fs::read(ours.join("0.pamt")).unwrap()).unwrap();
+    let our_index = pamt::parse(&plan.groups[0], &fs::read(ours.join("0.pamt")).unwrap()).unwrap();
     let patched = extract::extract(&ours, body_path, &our_index.files[body_path]).unwrap();
     let diffs: Vec<usize> = (0..body.len())
         .filter(|i| body[*i] != patched[*i])

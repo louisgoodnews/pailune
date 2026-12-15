@@ -80,7 +80,13 @@ pub(super) fn write_file(path: &Path, bytes: &[u8]) -> Result<()> {
 /// Checksum of a prebuilt group's index (validated by parsing it).
 pub(super) fn prebuilt_crc(group: &Path) -> Result<u32> {
     let path = group.join("0.pamt");
-    pamt::parse(&fs::read(&path).at(&path)?)
-        .map(|index| index.crc)
-        .map_err(|err| PailuneError::Invalid(format!("{}: {err}", group.display())))
+    pamt::parse(
+        group
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or_default(),
+        &fs::read(&path).at(&path)?,
+    )
+    .map(|index| index.crc)
+    .map_err(|err| PailuneError::Invalid(format!("{}: {err}", group.display())))
 }

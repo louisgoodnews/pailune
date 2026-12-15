@@ -9,8 +9,10 @@ use crate::error::{PailuneError, Result};
 use crate::paz::hash::pa_hash;
 use crate::paz::reader::Reader;
 
-/// Parses an index and verifies its checksum.
-pub fn parse(data: &[u8]) -> Result<Pamt> {
+/// Parses the index of pack group `group` (its folder name, for example
+/// `0008`; empty when unknown) and verifies its checksum. The group decides
+/// the suffixes of extension IDs, which are local to each group.
+pub fn parse(group: &str, data: &[u8]) -> Result<Pamt> {
     let mut r = Reader::new(data);
     let crc = r.u32()?;
     if data.len() < 12 || pa_hash(&data[12..]) != crc {
@@ -76,7 +78,7 @@ pub fn parse(data: &[u8]) -> Result<Pamt> {
                 TrieFormat::Legacy => stem,
                 TrieFormat::Varint => format!(
                     "{stem}{}",
-                    extension::suffix(extension::id_of(record.flags))
+                    extension::suffix(group, extension::id_of(record.flags))
                 ),
             };
             let path = match folder.is_empty() {

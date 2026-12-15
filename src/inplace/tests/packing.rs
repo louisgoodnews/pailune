@@ -100,7 +100,7 @@ fn inplace_build_packs_archives_redirects_index_and_reverts_to_vanilla() {
     // Group index 0.pamt was updated
     let new_pamt_bytes = std::fs::read(g_dir.join("0.pamt")).unwrap();
     assert_ne!(new_pamt_bytes, vanilla_group.pamt);
-    let parsed_pamt = crate::paz::pamt::parse(&new_pamt_bytes).unwrap();
+    let parsed_pamt = crate::paz::pamt::parse("", &new_pamt_bytes).unwrap();
     let voice_rec = &parsed_pamt.files["sound/dialogue/en/voice.wem"];
     assert_eq!(voice_rec.paz_index, 1);
     let xml_rec = &parsed_pamt.files["gamedata/item/socket/gem.xml"];

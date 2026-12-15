@@ -13,7 +13,7 @@ pub fn list_tables(game_dir: &Path) -> Result<Vec<TableSummary>> {
     let pamt_path = group_dir.join("0.pamt");
     let pamt_bytes = fs::read(&pamt_path)
         .map_err(|e| PailuneError::Invalid(format!("could not read 0.pamt: {e}")))?;
-    let index = pamt::parse(&pamt_bytes)?;
+    let index = pamt::parse("0008", &pamt_bytes)?;
 
     let mut names = Vec::new();
     for path in index.files.keys() {

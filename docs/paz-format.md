@@ -394,14 +394,68 @@ UTF-8. For the folder block, every folder hash must also match. Otherwise the
 legacy encoding is used. Writers never produce the current encoding:
 `pamt_edit` refuses to rewrite an index that uses it.
 
-### 5.2.1 Extension IDs on the current layout, VERIFIED
+### 5.2.1 Extension IDs on the current layout, VERIFIED per entry
 
 On the current layout the name trie holds only the stem (for example `iteminfo`).
-The extension is the ID in bits 8 to 11 of the file record's `flags`. Evidence in
-group 0008: 136 stems appear with exactly IDs 8 and 9, and for `iteminfo` ID 8 is the
-5.8 MB body and ID 9 the 289 KB header. So 8 = `.staticinfobody` and 9 =
-`.staticinfoheader`. The other IDs (1 to 15) are not mapped yet; Pailune gives them the
-placeholder `.#N` so that paths stay distinct.
+The extension is the ID in bits 8 to 11 of the file record's `flags`.
+
+**The ID is local to a pack group.** The same ID names different kinds of files in
+different groups (census of the installed game, groups 0000 to 0035, 1 768 675 records;
+VERIFIED by folder counts):
+
+| ID | 0000 | 0008 | 0009 | 0014 |
+|---:|---|---|---|---|
+| 8 | `object/01_nature/wood` (61) | `gamedata/binarystaticinfo__/bin` body (136) | `character/bin__/prefab/...` (15 984) | `sequencer/pathbinary__/...` (3 694) |
+| 9 | `object/texture` (29 546, DDS) | `gamedata/binarystaticinfo__/bin` header (136) | `character/binary/customization/...` (1 641) | 10 |
+
+So a global ID table is wrong. Pailune's earlier global `8 = .staticinfobody`, `9 = .staticinfoheader`
+rule also named every DDS texture of group 0000 as `.staticinfoheader`. The current code keys
+every row by (group, ID) (see `extension::VERIFIED`). Other groups confirm the same locality: in
+0012 ID 3 is `.dds` (all 25 850 ID-3 records match a PATHC key as `stem.dds`), in 0009 the DDS
+ID is 7, in 0007 IDs 10 to 12 hold textures, and in 0000 it is 9.
+
+**Rows.** Each row is `(group, ID) -> suffix`; a pair not listed keeps the placeholder `.#N`.
+
+| Group | ID | Suffix | Status | Evidence |
+|---|---|---|---|---|
+| 0008 | 8 | `.staticinfobody` | VERIFIED | Folder holds only IDs 8 and 9 (136 pairs). Body is LZ4 and holds the record payloads (`iteminfo`: 5.8 MB). For 112 of 136 headers, the first 200 record keys sit at their tail `body_offset`. |
+| 0008 | 9 | `.staticinfoheader` | VERIFIED | Same pair. Header = u16 count, then per record `key[ks] | u32 name_len | name | u32 body_offset | u32 size`. The walk ends exactly at the file end and reaches the u16 count for 65 headers with `ks = 4`, 39 with `ks = 2` and 5 with `ks = 1`. The other 25 match no width tried. `iteminfo`: 7 068 records. |
+| 0000 | 9 | `.dds` | VERIFIED (magic) | Folder `object/texture`, 29 493 records; every sampled record has the `DDS |` header and `comp 1`. |
+| 0009 | 7 | `.dds` | VERIFIED (magic) | Folder `character/texture`; sampled records are `DDS |` with `comp 1`. |
+| 0012 | 3 | `.dds` | VERIFIED (PATHC) | All 25 850 ID-3 records match a PATHC key as `stem.dds` (reported by the PATHC check). |
+| 0000 | 3 | `.pami` | VERIFIED (decrypt) | 60 of 60 sampled of 25 512 records decrypt to exact LZ4 size with the name `stem.pami`. |
+| 0000 | 6 | `.xml` | VERIFIED (decrypt) | 60 of 60 of 731. |
+| 0001 | 4 | `.xml` | VERIFIED (decrypt) | 60 of 60 of 90 (all 90 names in one folder, `tree/displacement`). |
+| 0003 | 1 | `.material` | VERIFIED (decrypt) | 60 of 60 of 78, folder `material/dist`. |
+| 0003 | 2 | `.xml` | VERIFIED (decrypt) | 29 of 29 (all), folder `renderpass`. |
+| 0003 | 3 | `.technique` | VERIFIED (decrypt) | 5 of 5 (all), folder `technique`. |
+| 0007 | 1 | `.xml` | VERIFIED (decrypt) | 3 of 3 (all), folder `effect`. |
+| 0007 | 7 | `.pami` | VERIFIED (decrypt) | 10 of 10 (all), folder `effect/mesh`. |
+| 0008 | 1 | `.xml` | VERIFIED (decrypt) | 6 of 6 (all), `gamedata/preset`. |
+| 0009 | 13 | `.xml` | VERIFIED (decrypt) | 60 of 60 of 358, `character/descriptors`. |
+| 0010 | 8 | `.xml` | VERIFIED (decrypt) | 5 of 5 (all), `actionchart/xml/description`. |
+| 0011 | 1 | `.xml` | VERIFIED (decrypt) | 7 of 7 (all), `miscellaneous`. |
+| 0011 | 7 | `.spline` | VERIFIED (decrypt) | 19 of 19 (all), `miscellaneous/splinedata`. |
+| 0012 | 1 | `.xml` | VERIFIED (decrypt) | 60 of 60 of 75, `ui/xml`. |
+| 0012 | 4 | `.ani` | VERIFIED (decrypt) | 3 of 3 (all), `ui/cursor`. |
+| 0014 | 2 | `.uianiminit` | VERIFIED (decrypt) | 16 of 16 (all), `sequencer/03_ui_seq`. |
+| 0015 | 5 | `.pami` | VERIFIED (decrypt) | 60 of 60 of 10 339, `leveldata/rootlevel/sectorlevel/proxylod`. |
+| 0008 | 3 | unknown | UNVERIFIED | 14 222 records in `gamedata/binarygimmickchart__/bin`, all LZ4 and unencrypted. The first 400 start with the same 4 bytes (`cf9b0252`), so one kind of file. The suffix is not decoded. |
+| 0008 | 10 | unknown | UNVERIFIED | Five records in `.../binarystaticinfo__/bin/misc` (four) and `bin` (one, `fieldreviveinfo_misc.base`). No candidate suffix decrypts them. |
+| others | | unknown | UNVERIFIED | Encrypted entries with no candidate that decrypts: 0008/15, 0009/0, 0009/1, 0009/2, 0009/14, 0011/6, 0011/8, 0012/2, 0012/8 to 10, 0014/4, 0007/12. IDs 0 and 2 in other groups include stems with a leading dot (`.vce_meta`). |
+
+**Decrypt evidence.** The ChaCha20 key and nonce are derived from the lowercase
+basename with its real extension (`src/paz/crypto.rs`). A candidate suffix counts as
+verified when the decrypted block is valid LZ4 with exactly the index's `orig_size`. A
+wrong suffix did not produce that for any sampled record of these rows. A bare stem
+never decrypts; that is why a placeholder `.#N` breaks extraction of encrypted entries
+(`export_tables_for_layout_research`: `fieldreviveinfo_misc.base.#10`).
+
+**Wired.** The rows above, including the decrypt-verified ones, are `extension::VERIFIED`.
+`pamt::parse` takes the group name for this. Entries whose suffix is still unknown keep
+`.#N`, and encrypted ones among them fail to extract.
+
+The other IDs stay placeholders (`.#N`) so that paths stay distinct.
 
 ### 5.3 Ordering and invariants observed in vanilla, VERIFIED
 
@@ -820,12 +874,17 @@ overlay entries in Pailune (§9).
   update the user's install only has the new names (VERIFIED:
   `gamedata/binarystaticinfo__/bin/iteminfo.staticinfobody`). Without the
   alias every table mod silently does nothing.
-* **Table index (`.pabgh`/`.staticinfoheader`)**: `count` (u16 for most
+* **Table index, older build (`.pabgh`/`.staticinfoheader`)**: `count` (u16 for most
   tables, u32 for some, rarely u8), then `count × (key[key_size] + u32
   offset_into_body)`. Key size is usually 4 (VERIFIED for iteminfo: u16
   6 816, 8-byte rows); 2 for storeinfo/inventory-like tables, and 8 and 12
   also occur. Derive it by tiling: `len == cs + count·(ks+4)` with
   offsets starting at 0 and strictly increasing.
+  **Not the installed build (VERIFIED, 2026-12-15).** In the installed game (0008) the
+  header is `u16 count | count × (key[ks] | u32 name_len | name | u32 body_offset | u32 size)`
+  (see §5.2.1). The header carries the names and the body has none. `iteminfo` has 7 068
+  records and a 5 801 957-byte body, not 6 816 and 6 465 724, so the tiling rule above fails on
+  all 136 headers.
 * **Body record (`.pabgb`)**: `key[key_size] | u32 name_len | name bytes |
   (usually) 0x00 | payload`. Some tables (ItemInfo) have no NUL, and some
   (RegionInfo) have no name header.
@@ -1148,9 +1207,10 @@ directory was only read, and small meta files were copied to scratch first.
   m1..m4 == PAZ header reserved1 and template == header with reserved1 zeroed (40 of 40).
 * DDS type 1: the stored-size formula `hs + Σ m[0..n] + Σ raw[n..]` and
   `orig_size == hs + Σ raw` held for 1 600 of 1 600 sampled textures across 0000/0009/0012/0015.
-* Table index: `gamedata/binarystaticinfo__/bin/iteminfo.staticinfoheader` (0008) =
+* Table index (an older build, not the installed one): `gamedata/binarystaticinfo__/bin/iteminfo.staticinfoheader` =
   u16 count (6 816) + 6 816 × (u32 key, u32 offset); offsets fall inside the
-  6 465 724-byte LZ4-decompressed `iteminfo.staticinfobody`.
+  6 465 724-byte LZ4-decompressed `iteminfo.staticinfobody`. The installed game (2026-12-15)
+  has 7 068 records and a 5 801 957-byte body; see §5.2.1 and §10.1.
 * paver: `pa_hash(first 6 bytes) == last u32`.
 
 Not verified: anything that requires running the game (override order,

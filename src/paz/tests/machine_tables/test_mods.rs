@@ -13,7 +13,7 @@ fn test_mods_apply_to_the_real_tables() {
         return;
     };
     let group = game_dir().join("0008");
-    let index = pamt::parse(&fs::read(group.join("0.pamt")).unwrap()).unwrap();
+    let index = pamt::parse("0008", &fs::read(group.join("0.pamt")).unwrap()).unwrap();
     let read = |p: &str| extract::extract(&group, p, &index.files[p]).unwrap();
     // Mods offering alternative JSON files, as the details panel will.
     fs::read_dir(&dir)
