@@ -43,8 +43,8 @@ impl Engine {
     }
 
     /// Runs one changing operation to completion, including its jobs.
-    pub fn run(&mut self, op: &Op) -> Result<Report> {
-        let app = &mut self.app;
+    pub fn run(self, op: &Op) -> Result<Report> {
+        let mut app = self.app;
         let known = |name: &str| app.registry.mods.iter().any(|m| m.name == name);
         let unknown: Vec<&String> = match op {
             Op::SetEnabled { names, .. } => names.iter().filter(|n| !known(n)).collect(),
@@ -57,16 +57,16 @@ impl Engine {
             return Err(PailuneError::Invalid(format!("no mod named '{name}'")));
         }
         match op {
-            Op::ExportList { path } => return export(app, path),
-            Op::ImportList { path } => return import(app, path),
-            Op::DoctorRepair(confirmed) => return doctor_repair(app, *confirmed),
+            Op::ExportList { path } => return export(&app, path),
+            Op::ImportList { path } => return import(&mut app, path),
+            Op::DoctorRepair(confirmed) => return doctor_repair(&app, *confirmed),
             _ => {}
         }
         app.process = crate::launch::run::game_process();
         app.status = StatusLine::new(Level::Info, "");
         app.job_failures.clear();
         actions(op).into_iter().for_each(|a| app.dispatch(a));
-        settle(app);
+        settle(&mut app);
         let failures = std::mem::take(&mut app.job_failures);
         match (
             app.status.level,

@@ -71,7 +71,7 @@ impl Server {
             let run = match op.read_only() {
                 true => read::run(&op, &self.paths, &self.config),
                 false => Engine::open(self.paths.clone(), self.config.clone())
-                    .and_then(|mut engine| engine.run(&op)),
+                    .and_then(|engine| engine.run(&op)),
             };
             run.map_err(|e| e.to_string())
         });
