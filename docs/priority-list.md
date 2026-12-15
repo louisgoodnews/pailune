@@ -1,3 +1,5 @@
+> Legacy plan, imported into [docs/planning/](planning/README.md) on 2026-12-15 (see [EPIC-001](planning/issues/epics/EPIC-001-align-with-agentic-starter-template.md)). The planning items are the tracker now; this file is kept as the historical record of the same IDs (A-xx, B-xx, D-xx).
+
 # Pailune Priority List
 
 This document establishes the current order of execution for open work items from [board.md](board.md) and [roadmap.md](roadmap.md).

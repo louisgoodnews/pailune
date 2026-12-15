@@ -17,7 +17,10 @@
 | [research/asi-mods.md](research/asi-mods.md) | Contributors | ASI loader mechanisms, pattern scanning, MinGW/Rust cross-compilation. |
 | [research/table-layouts.md](research/table-layouts.md) | Contributors | Deriving the game's binary static info table layouts for format-3 mods. |
 | [research/script-bridge.md](research/script-bridge.md) | Contributors | Whether scripts can run inside the game. |
-| [audit.md](audit.md) · [roadmap.md](roadmap.md) · [board.md](board.md) · [priority-list.md](priority-list.md) | Maintainers | Findings, plan and status of every work item. |
+| [audit.md](audit.md) · [roadmap.md](roadmap.md) · [board.md](board.md) · [priority-list.md](priority-list.md) | Maintainers | Findings, plan and status of every work item (legacy IDs, being imported). |
+| [research/roadmap-expansion-phase-20-plus.md](research/roadmap-expansion-phase-20-plus.md) | Maintainers | Research input for phases 20 and later. |
+| [../WELCOME.md](../WELCOME.md) · [../WORKFLOW.md](../WORKFLOW.md) | Agents and contributors | Entry point and git procedure. |
+| [rules/](rules/README.md) · [agents/](agents/CONTRACT.md) · [planning/](planning/README.md) · [decisions/](decisions/README.md) · [adr/](adr/README.md) · [prompts/](prompts/README.md) · [guides/](guides/README.md) | Agents and contributors | The agentic-starter process ([ADR 0001](adr/0001-adopt-agentic-starter-process.md)). |
 
 API documentation of the code itself: `cargo doc --no-deps --document-private-items --open`.
 Every function and constant outside tests carries rustdoc.

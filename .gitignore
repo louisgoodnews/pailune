@@ -1,3 +1,5 @@
 /target
 /local/
 /.claude/
+/worktrees/
+/docs/agents/FORUM.md

@@ -32,10 +32,11 @@ cargo doc --no-deps --document-private-items --open
 
 ## What a change needs
 
-Read [docs/architecture.md](docs/architecture.md) and [docs/extending.md](docs/extending.md);
+First read [WELCOME.md](WELCOME.md) and [WORKFLOW.md](WORKFLOW.md), which hold the process and the rules
+of [docs/rules/](docs/rules/README.md). Then read [docs/architecture.md](docs/architecture.md) and [docs/extending.md](docs/extending.md);
 the latter has recipes (new setting, action, job, mod file type, migration) and the conventions:
 
-- Files stay **under 250 lines**; flat control flow (enums and `match`, early returns); data
+- Files stay **under 150 lines** (transition: [scripts/source/baseline.txt](scripts/source/baseline.txt) lists the files still over; see [DEC-017](docs/decisions/DEC-017-adopt-agentic-starter-template.md)); flat control flow (enums and `match`, early returns); data
   apart from logic; **rustdoc on every item**.
 - The game folder is changed **only** through `symlink/` by exclusive jobs, links journaled
   first. Game archives are never edited in place.
@@ -45,12 +46,10 @@ the latter has recipes (new setting, action, job, mod file type, migration) and 
 - New behaviour comes with a test; user-visible changes get a line in `CHANGELOG.md` and, if
   relevant, an update to the user guide or the in-app guide topics.
 
-Before pushing, all three must pass (CI runs them too):
+Before pushing, run the full local check, which CI also runs:
 
 ```sh
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
+scripts/check.sh   # format, clippy, tests, planning, source and agent checks
 ```
 
 ## Commits and pull requests

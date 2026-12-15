@@ -1,3 +1,5 @@
+> Legacy plan, imported into [docs/planning/](planning/README.md) on 2026-12-15 (see [EPIC-001](planning/issues/epics/EPIC-001-align-with-agentic-starter-template.md)). The planning items are the tracker now; this file is kept as the historical record of the same IDs (A-xx, B-xx, D-xx).
+
 # Pailune roadmap
 
 Derived from [audit.md](audit.md) (IDs `A-xx`, owner requests `B-xx`). Since 2026-10-25 work is

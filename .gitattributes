@@ -1,0 +1,4 @@
+# Keep line endings as LF in the repository and in every checkout, so generated files and
+# scripts compare equal on Windows, macOS and Linux.
+* text=auto eol=lf
+*.sh text eol=lf
