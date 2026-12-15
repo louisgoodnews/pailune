@@ -19,6 +19,7 @@ pub(super) fn op(command: Command) -> Option<Op> {
         Command::Profiles => Op::Profiles,
         Command::Log { mod_name, limit } => Op::Log { mod_name, limit },
         Command::Backups => Op::Backups,
+        Command::Doctor => Op::Doctor,
         Command::Saves => Op::Saves,
         Command::Save { slot, find } => Op::SaveShow { slot, find },
         Command::Enable { all: true, .. } => Op::SetAll(true),

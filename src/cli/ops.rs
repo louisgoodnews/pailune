@@ -18,6 +18,8 @@ pub enum Op {
     },
     /// Pailune and save-game backups.
     Backups,
+    /// Read-only health check: orphan links, stale .bak files, 0.papgt.
+    Doctor,
     /// The game's save slots.
     Saves,
     /// The contents of one save slot (read-only), optionally filtered.
@@ -108,6 +110,7 @@ impl Op {
                 | Op::Profiles
                 | Op::Log { .. }
                 | Op::Backups
+                | Op::Doctor
                 | Op::Saves
                 | Op::SaveShow { .. }
                 | Op::SpawnProject { .. }

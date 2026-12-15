@@ -2,8 +2,8 @@
 id: STORY-027
 type: story
 title: "Health check (Doctor)"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: high
 epic: EPIC-019
 milestone: MS-006
@@ -27,13 +27,32 @@ Orphan links, stale .bak files and a mismatched 0.papgt are found only by chance
 
 ## Acceptance criteria
 
-- [ ] The check finds orphan links, stale .bak files and a mismatched 0.papgt.
-- [ ] It is read-only by default.
-- [ ] Repairs run only after confirmation, through the existing unlink and journal rules.
+- [x] The check finds orphan links, stale .bak files and a mismatched 0.papgt.
+- [x] It is read-only by default.
+- [x] Repairs run only after confirmation, through the existing unlink and journal rules.
 
 ## Resolution
 
-Not started.
+Delivered in `src/doctor/`. `scan` reads the game installation and reports four kinds of finding:
+orphan links (a recorded link whose staged source is gone), dangling links (an unrecorded symlink
+that points nowhere), stale `.bak` files (a `.bak` no link record refers to, or a metadata snapshot
+older than the installed game) and a `0.papgt` that cannot be parsed or disagrees with a group's
+`0.pamt` checksum. Only orphan links and `0.papgt` are repairable. `repair` takes a `Confirmed`
+value, unlinks orphans with `symlink::undeploy::undeploy_links` through the journal, and restores
+`0.papgt` from its snapshot only when no link is deployed and the snapshot passes the same check.
+
+The `doctor` CLI command is read-only and runs while the window is open. Tests live in
+`src/doctor/tests/`.
+
+Left open:
+
+- Repair is not wired to a job, the window or the CLI yet. Adding a `JobKind` and a button or a
+  `--fix` option is the next step; until then `repair` is reachable only from tests.
+- Stale `.bak` files and dangling links are reported, never removed. A `.bak` may be the only copy of
+  a vanilla file, so removing it needs a person.
+- The walk covers six levels below the game directory. Working links that no record accounts for
+  are not reported, because they cannot be told apart from links the user made.
+- The MCP server does not expose `doctor`.
 
 ## Notes
 

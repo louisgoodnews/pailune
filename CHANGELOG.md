@@ -19,6 +19,8 @@
 ### Safety and reliability
 - Write-ahead link journal, single-instance lock, FIFO lane for game-folder jobs, guarded
   window close, game-update recovery banner, case-insensitive game paths.
+- `pailune doctor` (read-only health check): finds orphan links, stale `.bak` files and a
+  mismatched `0.papgt` without changing anything.
 
 ### Everyday use
 - Steam library auto-detection and first-run setup; launches through the Steam Linux Runtime

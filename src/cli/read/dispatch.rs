@@ -2,6 +2,7 @@
 
 use super::super::ops::{Op, Report};
 use super::backups;
+use super::health::health;
 use super::list;
 use super::log;
 use super::profiles;
@@ -18,6 +19,7 @@ pub fn run(op: &Op, paths: &DataPaths, config: &Config) -> Result<Report> {
         Op::Status => status(&conn, config),
         Op::List => list(&conn),
         Op::Profiles => profiles(&conn),
+        Op::Doctor => health(&conn, config),
         Op::Log { mod_name, limit } => log(&conn, mod_name.as_deref(), *limit),
         Op::Saves => super::super::saves::list(config),
         Op::SaveShow { slot, find } => super::super::saves::show(config, slot, find.as_deref()),

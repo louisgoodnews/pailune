@@ -36,6 +36,8 @@ pub(super) enum Command {
     },
     /// Pailune and save-game backups.
     Backups,
+    /// Read-only health check: orphan links, stale .bak files, 0.papgt.
+    Doctor,
     /// The game's save slots (level, time).
     Saves,
     /// Everything a save slot contains, read-only (`--find` filters).
