@@ -60,9 +60,22 @@ game reveals and the method. Everything below was measured read-only on build 2.
   offset is *proven* when every exact layout agrees.
 * **Names**: fields of equal size can swap without breaking an exact fit, so a name is certain
   only if its shape is unique in the class (and `_isBlocked` at offset 0, seen in every table).
-* Shipped: **21 tables, 129 fields, 38 editable** (`data/table-layouts.json`, game 2.3.2), each
+* Shipped: **23 tables, 134 fields** (`data/table-layouts.json`, game 2.3.2), each
   verified on every record of the installed game, also in Pailune's Rust decoder
   (`shipped_table_layouts_match_the_game`). The tool is in `tools/table-layouts/`.
+* **Editable fields** are defined in code by `Field::editable()` (`src/tables/schema.rs`), the gate
+  that format-3 mods pass before a field may be changed by name. A field is editable when it is
+  (a) `fixed:N` with a proven offset and a certain name, or (b) a `list:*` field with a proven or
+  inferred offset, or (c) a `struct` field. Counted from the shipped file: **48 editable**
+  (29 by rule (a), 19 by rules (b) and (c); the two sets do not overlap).
+* The layout file's own `name_certain` flag is a different count: **42** fields. The export tool
+  prints that count as "editable fields" (`tools/table-layouts/export.py`), but it is not the mod
+  gate. Use 48 when speaking of what mods may edit.
+* Drift cause: the counts above were written at phase 1 (commit `8be01b6`, 21 tables, 129 fields).
+  `iteminfo` was added later (`d21281f`, +1 table, +2 fields) and `dropsetinfo` in `7c018a8`
+  (+1 table, +3 fields), and neither commit updated the counts. At phase 1 the "38" was the export
+  tool's `name_certain` count (38 at that commit); the mod gate was narrower then (fixed fields only,
+  26) and gained the list and struct rules in `1b76823`.
 * Not solved yet: tables whose classes nest structures, optional blocks and other string forms —
   including `iteminfo` (the inference reaches field 47 of 113), `dropsetinfo`, `skill`,
   `storeinfo`, `buffinfo`, `characterinfo`.

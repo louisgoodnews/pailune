@@ -18,7 +18,7 @@ through the texts it carries (its localised messages, built-in help, and method 
 | Table index | `entry` + `rel_offset` resolved through the table index; `FixupPabghAfterInserts` | Same resolution; inserts into tables refused |
 | Inserts | `type: "insert"` (v9.8.7+), variable-length patches | Inserts only outside tables |
 | Encryption | Option "Encrypt overlay output" | Flags inherited from the replaced game file |
-| Format 3 ("Field JSON v3") | Supported (`apply-field-json`) with its own field knowledge | Own derived layouts (21 tables + item stack sizes) |
+| Format 3 ("Field JSON v3") | Supported (`apply-field-json`) with its own field knowledge | Own derived layouts (23 tables, some partial, incl. item stack sizes) |
 | **PAZ replacement mods** | Also writes into the game's own archives, with backups ("PAZ replacement backups", "Verify Integrity" advice when backups are missing) | Never modifies game archives (D-01 spirit, overlay only) |
 | ASI plugins | Copies ASI/DLL into `bin64/`, installs the loader | Links them, never installs a loader by itself |
 

@@ -4,7 +4,7 @@
 
 95 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (28)
+## Backlog (27)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
@@ -20,7 +20,6 @@
 - [EPIC-021](issues/epics/EPIC-021-phase-22-nexus-write-actions-and-update-sources.md) Phase 22: Nexus write actions and update sources · epic · medium
 - [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) Insert records into data tables · gap · medium
 - [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) Nexus collection archive support · gap · medium
-- [GAP-004](issues/gaps/GAP-004-docs-and-layout-table-counts-disagree.md) Docs and table layouts disagree on the table count · gap · medium
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
 - [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
 - [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) MCP and CLI parity · story · medium · blocked by STORY-024, STORY-026
@@ -52,7 +51,7 @@
 
 _None._
 
-## Closed (60)
+## Closed (61)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -95,6 +94,7 @@ _None._
 - [BUG-025](issues/bugs/BUG-025-instance-the-nxm-queue-can-lose-links-append-vs-rename-race.md) Instance: The nxm queue can lose links (append vs rename race) · bug · medium
 - [BUG-026](issues/bugs/BUG-026-config-jobs-keep-the-config-snapshot-from-submit-time-a-queu.md) Config: Jobs keep the config snapshot from submit time: a queued Apply can deploy into the… · bug · medium
 - [BUG-027](issues/bugs/BUG-027-launch-game-detection-is-case-sensitive-and-matches-any-argv.md) Launch: Game detection is case-sensitive and matches any argv (false positives when an editor… · bug · medium
+- [GAP-004](issues/gaps/GAP-004-docs-and-layout-table-counts-disagree.md) Docs and table layouts disagree on the table count · gap · medium
 - [STORY-001](issues/stories/STORY-001-backup-and-restore.md) Backup and restore · story · medium
 - [STORY-002](issues/stories/STORY-002-full-settings-menu.md) Full settings menu · story · medium
 - [STORY-003](issues/stories/STORY-003-onboarding-user-guide.md) Onboarding user guide · story · medium
