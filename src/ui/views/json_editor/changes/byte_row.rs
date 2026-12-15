@@ -10,9 +10,9 @@ use crate::ui::theme::accent;
 use eframe::egui::{self, RichText};
 use serde_json::Value;
 
+// Each argument is a separate piece of the row's state, and a struct would only carry them.
 /// One byte-patch row: what and where, the original value, the new value
 /// as a number (when the bytes are one) and as hex.
-// Each argument is a separate piece of the row's state, and a struct would only carry them.
 #[allow(clippy::too_many_arguments)]
 pub(super) fn change_row(
     ui: &mut egui::Ui,
