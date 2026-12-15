@@ -13,17 +13,26 @@ pub struct GameVersion {
     pub checksum: u32,
 }
 
-/// Parses and verifies the 10-byte version file.
+/// Parses and verifies the version file. The major, minor and patch numbers
+/// are the first three u16 values in both layouts. The last u32 is the
+/// `pa_hash` of every byte before it (10-byte legacy file, 28-byte build 2.7.1
+/// file; VERIFIED, see docs/paz-format.md §3). Bytes in between are opaque.
 pub fn parse(data: &[u8]) -> Result<GameVersion> {
+    let body = data
+        .len()
+        .checked_sub(4)
+        .filter(|len| *len >= 6)
+        .ok_or_else(|| PailuneError::Archive("truncated data: 0.paver".into()))?;
     let mut r = Reader::new(data);
-    let version = GameVersion {
-        major: r.u16()?,
-        minor: r.u16()?,
-        patch: r.u16()?,
-        checksum: r.u32()?,
-    };
-    match pa_hash(&data[..6]) == version.checksum {
-        true => Ok(version),
+    let (major, minor, patch) = (r.u16()?, r.u16()?, r.u16()?);
+    let checksum = Reader::at(data, body).u32()?;
+    match pa_hash(&data[..body]) == checksum {
+        true => Ok(GameVersion {
+            major,
+            minor,
+            patch,
+            checksum,
+        }),
         false => Err(PailuneError::Archive("0.paver checksum mismatch".into())),
     }
 }

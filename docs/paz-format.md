@@ -1,7 +1,7 @@
 # Crimson Desert archive formats and community mod formats: implementation spec for Pailune
 
 Status: research document, written 2026-10-25 against the game's installation
-(Crimson Desert Steam release, `meta/0.paver` = version **2.3.2**). It is meant to be enough to implement
+(Crimson Desert Steam release, `meta/0.paver` = version **2.3.2**; the installed build is **2.7.1**, see §3.2 and §6). It is meant to be enough to implement
 Pailune's own overlay archive group, so mods stop depending on loose files.
 The game ignores loose files.
 
@@ -116,7 +116,7 @@ above before using one.
   bin64/CrimsonDesert.exe
   meta/0.papgt      group table (VFS root)          679 B
   meta/0.pathc      texture header collection       7 094 584 B
-  meta/0.paver      game version + checksum         10 B
+  meta/0.paver      game version + checksum         28 B (2.7.1; 10 B in 2.3.2)
   meta/0.papk       32 opaque bytes (unknown; never touch)
   0000/0.pamt 0000/0.paz … 0000/35.paz             pack group 0000 (36 PAZ files)
   …
@@ -148,7 +148,13 @@ State of the user's install (VERIFIED):
 
 ---
 
-## 3. `meta/0.paver` (10 bytes), VERIFIED
+## 3. `meta/0.paver`, VERIFIED
+
+Two layouts are read. The rule that holds for both: the **last u32 of the file
+is `pa_hash(file[0 .. len-4])`**, and the first three u16 values are
+`major, minor, patch`.
+
+### 3.1 Legacy layout (10 bytes, build 2.3.2)
 
 | off | size | field     | current value |
 |-----|------|-----------|---------------|
@@ -156,6 +162,41 @@ State of the user's install (VERIFIED):
 | 2   | u16  | minor     | 3 |
 | 4   | u16  | patch     | 2 |
 | 6   | u32  | checksum  | `pa_hash(bytes[0..6])` = `0xCB19CCE3` |
+
+### 3.2 Build 2.7.1 layout (28 bytes), VERIFIED
+
+Installed game (Steam app 3321460), `meta/0.paver` and `meta/0.paver.bak`,
+identical, 28 bytes:
+
+```
+02 00 07 00 01 00 01 00 00 00 06 00 00 00 64 6c 63 5f 30 31 0e 00 00 00 7b f9 5c a3
+```
+
+| off | size | field                         | value |
+|-----|------|-------------------------------|-------|
+| 0   | u16  | major                         | 2 |
+| 2   | u16  | minor                         | 7 |
+| 4   | u16  | patch                         | 1 |
+| 6   | u16  | unknown (opaque)              | 1 |
+| 8   | u16  | unknown (opaque)              | 0 |
+| 10  | u16  | length of the string at 14 (inferred) | 6 |
+| 12  | u16  | unknown (opaque)              | 0 |
+| 14  | 6 B  | string `dlc_01`               | |
+| 20  | u32  | unknown (opaque), equals 14 = offset of the string | 14 |
+| 24  | u32  | checksum                      | `pa_hash(bytes[0..24])` = `0xA35CF97B` |
+
+Evidence: `pa_hash(bytes[0..24])` equals the stored `0xA35CF97B`. A search of
+every contiguous byte range of the file found exactly one range with that
+hash, `[0, 24)`. The u32 at 6 (`0x00010001`) is not a checksum: no byte range
+hashes to 1. `pa_hash` is the lookup3 of §1.1. The string and the u32 at 20
+are read only as far as the evidence shows; their meaning is not known.
+
+Pailune reads the version and verifies the checksum; the opaque bytes are
+never interpreted and never written (nothing writes this file). Tests:
+`src/paz/paver/tests/mod.rs` (synthetic bytes shaped like the installed file,
+plus a corrupted opaque byte that must fail).
+
+### 3.3 Use
 
 Pailune should **read it, never write it**. Use `(major, minor, patch,
 checksum)` as the "game build fingerprint" for invalidating caches and
@@ -403,6 +444,16 @@ group 0008: 136 stems appear with exactly IDs 8 and 9, and for `iteminfo` ID 8 i
 `.staticinfoheader`. The other IDs (1 to 15) are not mapped yet; Pailune gives them the
 placeholder `.#N` so that paths stay distinct.
 
+**The IDs are local to each group, not a global table** (VERIFIED, installed game 2.7.1).
+In `0012`, ID 3 is `.dds`: all 25 850 records with ID 3 match a PATHC key as `stem.dds`
+(§6), and all 21 798 partial-compression records with ID 3 start with `DDS `. The DDS ID
+differs elsewhere: `0009` uses 7, `0007` uses 10 to 12, `0000` uses 9. In `0003`, ID 2
+decrypts to XML (sampled, with `stem.xml`). So a global `3 = .dds` would be wrong for
+other groups. Names are exact only with the group's own table, or with a content check.
+The ChaCha20 key depends on the full basename (§7.2), so a wrong extension decrypts to
+garbage. The LZ4 error in `export_tables_for_layout_research` on `…base.#10` is this case
+(UNVERIFIED as the cause: the record was not decrypted with its true name).
+
 ### 5.3 Ordering and invariants observed in vanilla, VERIFIED
 
 * The folder table is sorted by **folder name** (byte order), not by hash.
@@ -491,6 +542,11 @@ Collision blob         B bytes, NUL-terminated full paths ("/ui/texture/…dds")
 EOF
 ```
 
+* **Build 2.7.1 (VERIFIED, installed game):** same layout. Header
+  `0, 0, 0x94, R = 666, H = 311 942, C = 16, B = 977`. `0x1C + R·148 + H·24 + C·24 + B`
+  equals the file size, 7 586 565 bytes, exactly. `serialize(parse(x)) == x` holds. The
+  reader is correct for this build. The texture test failed because of the PAMT extension
+  IDs (§5.2.1), not because of PATHC (see §6.4).
 * **Key** = `pa_hash(lowercase("/" + vpath))`, for example
   `pa_hash("/ui/texture/icon/itemicon_kebail_leather_armor_iii.dds")`.
   VERIFIED: 5000 of 5000 sampled `.dds` paths from `0000/0.pamt` are present.
@@ -535,6 +591,20 @@ rewrite header counts; serialize; no checksum to fix
 
 Keep the vanilla PATHC as the base for every rebuild and re-apply all of
 Pailune's textures. Never edit incrementally on top of an unknown live file.
+
+---
+
+### 6.4 Why `textures_match_the_pathc` failed, VERIFIED
+
+The PATHC reader and re-encoder were right. The test's expectation (more than 100
+checked textures, more than 10 raw-chunk re-encodes) was also right. The failure was
+the test's selection: it kept entries whose name ends in `.dds`. On the current layout
+the name has no extension, so group `0012` gave `.#3`, and no entry matched.
+
+Evidence: in `0012`, ID 3 is `.dds` (§5.2.1). With the test selecting ID 3 and
+naming the entry `stem.dds`, the same assertions pass on the installed game: 303
+textures checked, 244 raw-chunk textures re-encoded byte for byte. The assertion
+values were not changed. The test is in `src/paz/tests/machine.rs`.
 
 ---
 
@@ -1151,7 +1221,7 @@ directory was only read, and small meta files were copied to scratch first.
 * Table index: `gamedata/binarystaticinfo__/bin/iteminfo.staticinfoheader` (0008) =
   u16 count (6 816) + 6 816 × (u32 key, u32 offset); offsets fall inside the
   6 465 724-byte LZ4-decompressed `iteminfo.staticinfobody`.
-* paver: `pa_hash(first 6 bytes) == last u32`.
+* paver: `pa_hash(bytes before the last u32) == last u32`, both layouts (§3).
 
 Not verified: anything that requires running the game (override order,
 texture loading, lang gating, runtime PAZ CRC checks).

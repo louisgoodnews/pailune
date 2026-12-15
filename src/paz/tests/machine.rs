@@ -1,7 +1,7 @@
 //! Read-only checks against the locally installed game
 //! (`cargo test -- --ignored`). Nothing is written.
 
-use crate::paz::{Encryption, extract, pamt, papgt, paver};
+use crate::paz::{extract, pamt, papgt, paver};
 use std::fs;
 use std::path::PathBuf;
 
@@ -37,23 +37,9 @@ fn parses_the_installed_archives() {
     println!("{} groups present, {total} files indexed", present.len());
     assert!(present.iter().all(|g| !g.is_optional) || present.len() > 30);
 
-    // Decrypt and decompress one real encrypted XML.
-    let (group, vpath, record) = present
-        .iter()
-        .find_map(|g| {
-            let index = pamt::parse(&fs::read(game.join(&g.name).join("0.pamt")).unwrap()).unwrap();
-            index
-                .files
-                .iter()
-                .find(|(p, r)| {
-                    p.ends_with(".xml")
-                        && Encryption::from_flags(r.flags) == Encryption::ChaCha20
-                        && r.orig_size < 200_000
-                })
-                .map(|(p, r)| (g.name.clone(), p.clone(), *r))
-        })
-        .expect("an encrypted xml exists");
-    let data = extract::extract(&game.join(&group), &vpath, &record).unwrap();
+    // Decrypt and decompress one real encrypted XML (found by content, see machine_xml).
+    let names: Vec<String> = present.iter().map(|g| g.name.clone()).collect();
+    let (group, vpath, data) = super::machine_xml::encrypted_xml(&game, &names);
     let text = String::from_utf8_lossy(&data[..data.len().min(80)]).into_owned();
     println!("{group}/{vpath}: {} bytes, starts {text:?}", data.len());
     assert!(
@@ -99,14 +85,18 @@ fn textures_match_the_pathc() {
     let table = pathc::parse(&raw_table).unwrap();
     assert_eq!(pathc::serialize(&table), raw_table, "PATHC round trip");
     let index = pamt::parse(&fs::read(game.join("0012/0.pamt")).unwrap()).unwrap();
+    // Group 0012's extension ID 3 is `.dds`: all 25 850 of its records match a
+    // PATHC key as `stem.dds` (IDs are local to each group, see paz-format §5.2.1).
+    const DDS_ID: &str = ".#3";
     let mut textures: Vec<_> = index
         .files
         .iter()
         .filter(|(p, r)| {
-            p.ends_with(".dds") && Compression::from_flags(r.flags) == Compression::DdsPartial
+            p.ends_with(DDS_ID) && Compression::from_flags(r.flags) == Compression::DdsPartial
         })
+        .map(|(p, r)| (format!("{}.dds", p.trim_end_matches(DDS_ID)), *r))
         .collect();
-    textures.sort_by(|a, b| a.0.cmp(b.0));
+    textures.sort_by(|a, b| a.0.cmp(&b.0));
     let (mut checked, mut reencoded) = (0, 0);
     textures
         .iter()

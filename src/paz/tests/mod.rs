@@ -4,3 +4,4 @@ mod machine;
 mod machine_overlay;
 mod machine_tables;
 mod machine_validate;
+mod machine_xml;

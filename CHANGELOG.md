@@ -10,6 +10,11 @@
   lists every change with its check result and asks before deploying; a refused change blocks Apply
   with its reason, and the check only reads files.
 
+### Fixed
+- Game build 2.7.1: `meta/0.paver` (28 bytes) is read again. Its checksum is the last four bytes;
+  the 10-byte layout of earlier builds still reads. The texture check now selects the group's
+  DDS extension ID (test only). Both real-game tests pass (BUG-034).
+
 ### Mods in the game's archives
 - Pailune builds its own archive group and a rebuilt `meta/0.papgt` (listed first, verified in
   game on build 2.3.2), deployed as symlinks; vanilla archives are never modified.
