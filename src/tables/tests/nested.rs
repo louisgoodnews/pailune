@@ -100,7 +100,7 @@ fn nested_fields_and_table_index_rewriting() {
     assert!(report.rewritten_header.is_some());
 
     let new_header = report.rewritten_header.unwrap();
-    let new_idx = crate::patch::table::parse_index(&new_header).unwrap();
+    let new_idx = crate::patch::table::parse_index(&new_header, &patched_body).unwrap();
     assert_eq!(new_idx.offsets[0], 0);
     // Total reduction = 8 + 4 = 12 bytes
     assert_eq!(new_idx.offsets[1], r2_start_in_body - 12);

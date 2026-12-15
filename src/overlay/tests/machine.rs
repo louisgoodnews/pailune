@@ -91,7 +91,9 @@ fn json_dry_run_against_the_installed_game() {
     let read = |vpath: &str| extract::extract(&group, vpath, &index.files[vpath]).unwrap();
     let body = read(body_path);
     let header = read("gamedata/binarystaticinfo__/bin/iteminfo.staticinfoheader");
-    let anchors = table::parse_index(&header).unwrap().name_anchors(&body);
+    let anchors = table::parse_index(&header, &body)
+        .unwrap()
+        .name_anchors(&body);
     let (entry, at) = anchors
         .iter()
         .min_by_key(|(name, _)| name.as_str())

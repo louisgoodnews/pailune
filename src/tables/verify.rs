@@ -8,7 +8,7 @@ use crate::error::{PailuneError, Result};
 
 /// Whether `table` decodes every record of this body exactly.
 pub fn verify(table: &Table, header: &[u8], body: &[u8]) -> Result<()> {
-    let key_size = crate::patch::table::parse_index(header).map(|i| i.key_size);
+    let key_size = crate::patch::table::parse_index(header, body).map(|i| i.key_size);
     if key_size != Some(table.key_size) {
         return Err(PailuneError::Invalid(format!(
             "the index of {} changed in this game build; format-3 changes to it are disabled",

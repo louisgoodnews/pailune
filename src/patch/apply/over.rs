@@ -4,6 +4,7 @@ use super::super::{ApplyReport, Edit, FilePatch};
 use super::Frame;
 use super::Resolved;
 use super::describe;
+use super::header::rewritten_index;
 
 /// [`apply`] on data that earlier mods may have changed: an `original` that
 /// matches `reference` (the unmodded bytes, same length) also counts, so a
@@ -108,29 +109,28 @@ pub fn apply_over(
         };
     }
     // Highest offset first: size changes never move offsets still to apply.
-    let mut shifts: Vec<(usize, i64)> = Vec::new();
     valid.sort_by_key(|r| std::cmp::Reverse(r.at));
-    valid.iter().for_each(|r| match &r.change.edit {
-        Edit::Insert { bytes } => {
-            if is_table {
-                shifts.push((r.at, bytes.len() as i64));
-            }
-            drop(data.splice(r.at..r.at, bytes.iter().copied()))
+    // The index is rewritten before any edit lands, so a refusal leaves the body as it was.
+    let rewritten = match rewritten_index(header.filter(|_| is_table), data, &valid, is_table) {
+        Ok(rewritten) => rewritten,
+        Err(why) => {
+            report.failed.push(why);
+            return ApplyReport {
+                applied: 0,
+                ..report
+            };
         }
+    };
+    valid.iter().for_each(|r| match &r.change.edit {
+        Edit::Insert { bytes } => drop(data.splice(r.at..r.at, bytes.iter().copied())),
         Edit::Replace { original, patched } => {
             let span = original.as_ref().map_or(patched.len(), Vec::len);
-            if is_table && span != patched.len() {
-                shifts.push((r.at, patched.len() as i64 - span as i64));
-            }
             drop(data.splice(r.at..r.at + span, patched.iter().copied()));
         }
     });
-    if is_table
-        && !shifts.is_empty()
-        && let Some(h) = header
-    {
-        report.rewritten_header = super::super::table::rewrite_index(h, &shifts);
+    ApplyReport {
+        applied: valid.len(),
+        rewritten_header: rewritten,
+        ..report
     }
-    report.applied = valid.len();
-    report
 }

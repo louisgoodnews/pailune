@@ -1,6 +1,7 @@
 //! Applying a file patch to plaintext game data.
 
 mod frame;
+mod header;
 mod over;
 mod spans;
 

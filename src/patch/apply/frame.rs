@@ -40,7 +40,7 @@ impl Frame {
             None => 0,
         };
         let anchors = header
-            .and_then(super::super::table::parse_index)
+            .and_then(|h| super::super::table::parse_index(h, data))
             .map(|i: TableIndex| i.name_anchors(data));
         Some(Self { base, anchors })
     }

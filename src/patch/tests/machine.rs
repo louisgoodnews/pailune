@@ -17,7 +17,7 @@ fn reads_the_item_table() {
         extract::extract(&group, &vpath, &index.files[&vpath]).unwrap()
     };
     let (header, body) = (read("staticinfoheader"), read("staticinfobody"));
-    let table = table::parse_index(&header).expect("index tiles");
+    let table = table::parse_index(&header, &body).expect("index tiles");
     let anchors = table.name_anchors(&body);
     println!(
         "key size {}, {} records, {} names, e.g. {:?}",
@@ -26,7 +26,8 @@ fn reads_the_item_table() {
         anchors.len(),
         anchors.keys().take(3).collect::<Vec<_>>()
     );
-    assert_eq!((table.key_size, table.offsets.len()), (4, 6816));
+    // The installed build has 7,068 iteminfo records (6,816 was the 2.3.2 count).
+    assert_eq!((table.key_size, table.offsets.len()), (4, 7068));
     assert!(
         anchors.len() > 6000,
         "nearly every record has a readable name"
