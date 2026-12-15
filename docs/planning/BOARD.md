@@ -2,13 +2,14 @@
 
 # Board
 
-96 work items. Closed items stay in the Closed column so their resolution is visible.
+97 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (20)
+## Backlog (21)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
 - [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · epic · high
+- [STORY-037](issues/stories/STORY-037-regenerate-table-layouts-for-the-installed-build.md) Regenerate table layouts for the installed build · story · high · blocked by BUG-034
 - [BUG-021](issues/bugs/BUG-021-nexus-api-registration-is-not-complete-before-public-release.md) Nexus: API registration is not complete before public release · bug · medium
 - [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) Platform agnosticism (Windows and macOS) · epic · medium
 - [EPIC-017](issues/epics/EPIC-017-general-public-release.md) General public release · epic · medium

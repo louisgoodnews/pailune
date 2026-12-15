@@ -19,7 +19,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - Status: active
 - Target: not set
 
-- [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) Archive overlay and data tables · ready · 0/0 stories closed
+- [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) Archive overlay and data tables · ready · 0/1 stories closed
 - [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) Nexus collections · ready · 0/0 stories closed
 - [EPIC-008](issues/epics/EPIC-008-backups-settings-and-onboarding.md) Backups, settings and onboarding · done · 6/6 stories closed
 - [EPIC-009](issues/epics/EPIC-009-documentation-and-community-files.md) Documentation and community files · done · 4/4 stories closed

@@ -10,7 +10,7 @@ story: null
 task: null
 milestone: MS-001
 blocked_by: []
-blocks: []
+blocks: [STORY-037]
 relates_to: []
 duplicate_of: null
 references: [docs/paz-format.md]
@@ -48,9 +48,22 @@ because the trailer is not understood.
 
 ## Progress (2026-12-15)
 
-Done: the PAPGT header and the name-trie varint layout are read; the record extension is taken from flags bits 8 to 11. Against the installed game, table bodies are found and the layouts are checked. The layout report now reports every table as "index changed in this game build", which disables format-3 edits for those tables. That is the intended safe result, and the layouts need regenerating for the installed build.
+Done: the PAPGT header and the name-trie varint layout are read; the record extension comes from
+flags bits 8 to 11, mapped per pack group. The installed index form (names in the header, body
+records `key | u32 ordinal | payload`) is read by `patch::table::parse_index` when it validates
+against the body (commit `c5b6526`). A size change whose index cannot be rewritten is refused
+before the body changes.
 
-Still failing against the installed game: 0.paver checksum mismatch (`parses_the_installed_archives`), a missing output or overlay file (`deployed_overlay_against_vanilla`, `export_tables_for_layout_research`), the json dry run, `reads_the_item_table` ("index tiles"), `textures_match_the_pathc` (PATHC check), and the format-3 and layout tests that depend on the regenerated layouts.
+Against the installed game (ignored tests, group 0008 and the others):
+- Passing: `reads_the_item_table` (7,068 records), `json_dry_run_against_the_installed_game`,
+  `parses_the_installed_archives`, `export_tables_for_layout_research`, `textures_match_the_pathc`,
+  the deployed overlay (skips when group 0100 is absent), and 13 of the 23 shipped layouts.
+- Still failing:
+  - `shipped_table_layouts_match_the_game`: 10 layouts still differ from the installed records
+    (tracked in STORY-037). Their format-3 edits stay disabled.
+  - `raw_field_change_on_the_real_item_table`: the test assumes the `iteminfo` stack count is at
+    payload+1. The installed build has the value 100 there in no record (it is at payload+3 in
+    420). The test premise is wrong; the offset needs verifying before the test changes.
 
 Extension IDs (`docs/paz-format.md` §5.2.1, 2026-12-15): the ID is local to a pack group, so no
 global ID table is valid. The former global `8/9 = staticinfo` rule named every DDS texture of
