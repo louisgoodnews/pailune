@@ -65,13 +65,19 @@ fn versions_section(ui: &mut egui::Ui, app: &PailuneApp) -> Vec<Action> {
         return actions;
     }
     ui.label(RichText::new("In-place versions").small().strong());
-    app.inplace_versions.iter().rev().for_each(|m| {
-        ui.horizontal(|ui| {
-            ui.label(RichText::new(format!("#{} · {}", m.number, m.label)).small());
-            if ui.small_button("Roll back…").clicked() {
-                actions.push(Action::Ask(Confirm::RollBackInplace(m.number)));
-            }
-        });
-    });
+    for m in app.inplace_versions.iter().rev() {
+        if version_row(ui, m) {
+            actions.push(Action::Ask(Confirm::RollBackInplace(m.number)));
+        }
+    }
     actions
+}
+
+/// One version line; true when its rollback button was clicked.
+fn version_row(ui: &mut egui::Ui, m: &crate::inplace::store::Manifest) -> bool {
+    ui.horizontal(|ui| {
+        ui.label(RichText::new(format!("#{} · {}", m.number, m.label)).small());
+        ui.small_button("Roll back…").clicked()
+    })
+    .inner
 }
