@@ -4,14 +4,13 @@
 
 95 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (27)
+## Backlog (23)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
 - [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · epic · high
 - [STORY-025](issues/stories/STORY-025-dry-run-before-creator-apply.md) Dry run before Creator Apply · story · high
 - [STORY-026](issues/stories/STORY-026-in-place-version-rollback-ui.md) In-place version rollback UI · story · high
-- [STORY-027](issues/stories/STORY-027-health-check-doctor.md) Health check (Doctor) · story · high
 - [BUG-021](issues/bugs/BUG-021-nexus-api-registration-is-not-complete-before-public-release.md) Nexus: API registration is not complete before public release · bug · medium
 - [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) Platform agnosticism (Windows and macOS) · epic · medium
 - [EPIC-017](issues/epics/EPIC-017-general-public-release.md) General public release · epic · medium
@@ -22,7 +21,6 @@
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
 - [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
 - [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) MCP and CLI parity · story · medium · blocked by STORY-024, STORY-026
-- [STORY-030](issues/stories/STORY-030-game-update-layout-report.md) Game-update layout report · story · medium
 - [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) Pre-Apply change preview for all mods · story · medium · blocked by STORY-025
 - [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) Non-Nexus update sources (URL feed) · story · medium · blocked by STORY-029
 - [STORY-033](issues/stories/STORY-033-nexus-endorse-and-track-write-actions.md) Nexus endorse and track (write actions) · story · medium · blocked by BUG-021
@@ -49,7 +47,7 @@
 
 _None._
 
-## Closed (61)
+## Closed (65)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -84,6 +82,7 @@ _None._
 - [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) Split .rs files over 150 lines · story · high
 - [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) Move tests into each module's tests/ directory · story · high · blocked by STORY-019
 - [STORY-024](issues/stories/STORY-024-reopen-and-save-creator-projects.md) Reopen and save creator projects · story · high
+- [STORY-027](issues/stories/STORY-027-health-check-doctor.md) Health check (Doctor) · story · high
 - [BUG-018](issues/bugs/BUG-018-startup-db-failure-panics-with-no-dialog.md) Startup: DB failure panics with no dialog · bug · medium
 - [BUG-019](issues/bugs/BUG-019-jobs-exclusive-jobs-are-not-fifo-std-sync-mutex-and-can-bloc.md) Jobs: Exclusive jobs are not FIFO (std::sync::Mutex) and can block every worker · bug · medium
 - [BUG-020](issues/bugs/BUG-020-db-sync-walks-all-mods-inside-begin-immediate-so-ui-writes-w.md) DB: sync walks all mods inside BEGIN IMMEDIATE, so UI writes wait up to 10 s · bug · medium
@@ -108,6 +107,7 @@ _None._
 - [STORY-015](issues/stories/STORY-015-move-to-position.md) Move to position · story · medium
 - [STORY-018](issues/stories/STORY-018-pailune-modding-sdk.md) Pailune Modding SDK · story · medium
 - [STORY-029](issues/stories/STORY-029-mod-requirements-and-conflict-metadata.md) Mod requirements and conflict metadata · story · medium
+- [STORY-030](issues/stories/STORY-030-game-update-layout-report.md) Game-update layout report · story · medium
 - [BUG-028](issues/bugs/BUG-028-missing-manager-features-search-filter-drag-and-drop-order-a.md) Missing manager features: search/filter, drag-and-drop (order and import), keyboard… · bug · low
 - [BUG-029](issues/bugs/BUG-029-packaging-no-license-changelog-ci-window-icon-launcher-deskt.md) Packaging: no LICENSE, CHANGELOG, CI, window icon, launcher .desktop, release profile,… · bug · low
 - [BUG-030](issues/bugs/BUG-030-unbounded-growth-daily-log-files-per-mod-logs-survive-deleti.md) Unbounded growth: daily log files, per-mod logs survive deletion, events table. · bug · low
