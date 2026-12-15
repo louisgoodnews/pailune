@@ -22,7 +22,6 @@
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
 - [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
 - [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) MCP and CLI parity · story · medium · blocked by STORY-024, STORY-026
-- [STORY-029](issues/stories/STORY-029-mod-requirements-and-conflict-metadata.md) Mod requirements and conflict metadata · story · medium
 - [STORY-030](issues/stories/STORY-030-game-update-layout-report.md) Game-update layout report · story · medium
 - [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) Pre-Apply change preview for all mods · story · medium · blocked by STORY-025
 - [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) Non-Nexus update sources (URL feed) · story · medium · blocked by STORY-029
@@ -108,6 +107,7 @@ _None._
 - [STORY-013](issues/stories/STORY-013-script-bridge.md) Script bridge · story · medium
 - [STORY-015](issues/stories/STORY-015-move-to-position.md) Move to position · story · medium
 - [STORY-018](issues/stories/STORY-018-pailune-modding-sdk.md) Pailune Modding SDK · story · medium
+- [STORY-029](issues/stories/STORY-029-mod-requirements-and-conflict-metadata.md) Mod requirements and conflict metadata · story · medium
 - [BUG-028](issues/bugs/BUG-028-missing-manager-features-search-filter-drag-and-drop-order-a.md) Missing manager features: search/filter, drag-and-drop (order and import), keyboard… · bug · low
 - [BUG-029](issues/bugs/BUG-029-packaging-no-license-changelog-ci-window-icon-launcher-deskt.md) Packaging: no LICENSE, CHANGELOG, CI, window icon, launcher .desktop, release profile,… · bug · low
 - [BUG-030](issues/bugs/BUG-030-unbounded-growth-daily-log-files-per-mod-logs-survive-deleti.md) Unbounded growth: daily log files, per-mod logs survive deletion, events table. · bug · low
