@@ -2,7 +2,8 @@
 //! checking the index checksum.
 
 use super::detect::{detect_folder_format, detect_name_format};
-use super::names::resolve_name;
+use super::extension;
+use super::names::{TrieFormat, resolve_name};
 use super::types::{FileRecord, Pamt, PazInfo};
 use crate::error::{PailuneError, Result};
 use crate::paz::hash::pa_hash;
@@ -70,7 +71,14 @@ pub fn parse(data: &[u8]) -> Result<Pamt> {
             let (name, record) = records
                 .get(i)
                 .ok_or_else(|| PailuneError::Archive("pamt file range out of bounds".into()))?;
-            let base = resolve_name(names, name_format, *name)?;
+            let stem = resolve_name(names, name_format, *name)?;
+            let base = match name_format {
+                TrieFormat::Legacy => stem,
+                TrieFormat::Varint => format!(
+                    "{stem}{}",
+                    extension::suffix(extension::id_of(record.flags))
+                ),
+            };
             let path = match folder.is_empty() {
                 true => base,
                 false => format!("{folder}/{base}"),

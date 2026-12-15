@@ -54,7 +54,9 @@ fn current_trie_index_parses_to_the_same_names() {
     let pamt = parse(&bytes).unwrap();
     let mut paths: Vec<&str> = pamt.files.keys().map(String::as_str).collect();
     paths.sort_unstable();
-    assert_eq!(paths, ["ui/a.txt", "ui/xml/b.txt"]);
+    // Records here carry extension ID 0, which has no known suffix yet, so
+    // the placeholder `.#0` is appended to the stem.
+    assert_eq!(paths, ["ui/a.txt.#0", "ui/xml/b.txt.#0"]);
 }
 
 #[test]

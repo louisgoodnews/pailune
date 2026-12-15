@@ -1,6 +1,7 @@
 //! `NNNN/0.pamt`: a pack group's index (`docs/paz-format.md` §5).
 
 mod detect;
+mod extension;
 mod names;
 mod parse;
 #[cfg(test)]

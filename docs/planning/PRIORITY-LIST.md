@@ -8,29 +8,30 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 |---|----|-------|------|----------|----------|--------|------------|
 | 1 | [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) | JSON, RAW and overlay mods do nothing in-game | bug | critical | critical | open | - |
 | 2 | [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) | Collections: Nexus collections are not supported. | bug | high | major | open | - |
-| 3 | [EPIC-001](issues/epics/EPIC-001-align-with-agentic-starter-template.md) | Align Pailune with the agentic-starter-for-rust template | epic | high | - | in-progress | - |
-| 4 | [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) | Archive overlay and data tables | epic | high | - | ready | - |
-| 5 | [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) | Nexus Mods integration | epic | high | - | ready | - |
-| 6 | [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) | Nexus collections | epic | high | - | ready | - |
-| 7 | [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) | Code restructuring to comply with the coding rules | epic | high | - | in-progress | - |
-| 8 | [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) | Phase 20: data safety and usability | epic | high | - | backlog | - |
-| 9 | [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) | Document every top-level item and file header | story | high | - | in-progress | STORY-019 |
-| 10 | [BUG-021](issues/bugs/BUG-021-nexus-api-registration-is-not-complete-before-public-release.md) | Nexus: API registration is not complete before public release | bug | medium | minor | open | - |
-| 11 | [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) | Platform agnosticism (Windows and macOS) | epic | medium | - | backlog | - |
-| 12 | [EPIC-017](issues/epics/EPIC-017-general-public-release.md) | General public release | epic | medium | - | backlog | - |
-| 13 | [EPIC-020](issues/epics/EPIC-020-phase-21-mcp-parity-and-mod-metadata.md) | Phase 21: MCP parity and mod metadata | epic | medium | - | backlog | - |
-| 14 | [EPIC-021](issues/epics/EPIC-021-phase-22-nexus-write-actions-and-update-sources.md) | Phase 22: Nexus write actions and update sources | epic | medium | - | backlog | - |
-| 15 | [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) | Insert records into data tables | gap | medium | - | open | - |
-| 16 | [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) | Nexus collection archive support | gap | medium | - | open | - |
-| 17 | [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) | Platform agnosticism | story | medium | - | backlog | - |
-| 18 | [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) | Write a docs/src page for every top-level item | story | medium | - | in-progress | STORY-019 |
-| 19 | [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) | Remove stateful methods and enforce nesting depth | story | medium | - | in-progress | STORY-019 |
-| 20 | [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) | MCP and CLI parity | story | medium | - | backlog | STORY-024, STORY-026 |
-| 21 | [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) | Pre-Apply change preview for all mods | story | medium | - | backlog | STORY-025 |
-| 22 | [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) | Non-Nexus update sources (URL feed) | story | medium | - | backlog | STORY-029 |
-| 23 | [STORY-033](issues/stories/STORY-033-nexus-endorse-and-track-write-actions.md) | Nexus endorse and track (write actions) | story | medium | - | backlog | BUG-021 |
-| 24 | [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) | Phase 23: collection archive and more creator tables | epic | low | - | backlog | - |
-| 25 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |
-| 26 | [STORY-034](issues/stories/STORY-034-collection-archive-support.md) | Collection archive support | story | low | - | backlog | GAP-002, BUG-021, STORY-029 |
-| 27 | [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) | More creator node types, one verified table at a time | story | low | - | backlog | STORY-030 |
-| 28 | [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) | State the CI matrix and Deck status in the docs | story | low | - | backlog | - |
+| 3 | [BUG-034](issues/bugs/BUG-034-game-index-format-changed-papgt-and-name-tries-do-not-parse.md) | Game index format changed: PAPGT and name tries do not parse | bug | high | major | in-progress | - |
+| 4 | [EPIC-001](issues/epics/EPIC-001-align-with-agentic-starter-template.md) | Align Pailune with the agentic-starter-for-rust template | epic | high | - | in-progress | - |
+| 5 | [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) | Archive overlay and data tables | epic | high | - | ready | - |
+| 6 | [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) | Nexus Mods integration | epic | high | - | ready | - |
+| 7 | [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) | Nexus collections | epic | high | - | ready | - |
+| 8 | [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) | Code restructuring to comply with the coding rules | epic | high | - | in-progress | - |
+| 9 | [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) | Phase 20: data safety and usability | epic | high | - | backlog | - |
+| 10 | [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) | Document every top-level item and file header | story | high | - | in-progress | STORY-019 |
+| 11 | [BUG-021](issues/bugs/BUG-021-nexus-api-registration-is-not-complete-before-public-release.md) | Nexus: API registration is not complete before public release | bug | medium | minor | open | - |
+| 12 | [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) | Platform agnosticism (Windows and macOS) | epic | medium | - | backlog | - |
+| 13 | [EPIC-017](issues/epics/EPIC-017-general-public-release.md) | General public release | epic | medium | - | backlog | - |
+| 14 | [EPIC-020](issues/epics/EPIC-020-phase-21-mcp-parity-and-mod-metadata.md) | Phase 21: MCP parity and mod metadata | epic | medium | - | backlog | - |
+| 15 | [EPIC-021](issues/epics/EPIC-021-phase-22-nexus-write-actions-and-update-sources.md) | Phase 22: Nexus write actions and update sources | epic | medium | - | backlog | - |
+| 16 | [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) | Insert records into data tables | gap | medium | - | open | - |
+| 17 | [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) | Nexus collection archive support | gap | medium | - | open | - |
+| 18 | [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) | Platform agnosticism | story | medium | - | backlog | - |
+| 19 | [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) | Write a docs/src page for every top-level item | story | medium | - | in-progress | STORY-019 |
+| 20 | [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) | Remove stateful methods and enforce nesting depth | story | medium | - | in-progress | STORY-019 |
+| 21 | [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) | MCP and CLI parity | story | medium | - | backlog | STORY-024, STORY-026 |
+| 22 | [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) | Pre-Apply change preview for all mods | story | medium | - | backlog | STORY-025 |
+| 23 | [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) | Non-Nexus update sources (URL feed) | story | medium | - | backlog | STORY-029 |
+| 24 | [STORY-033](issues/stories/STORY-033-nexus-endorse-and-track-write-actions.md) | Nexus endorse and track (write actions) | story | medium | - | backlog | BUG-021 |
+| 25 | [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) | Phase 23: collection archive and more creator tables | epic | low | - | backlog | - |
+| 26 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |
+| 27 | [STORY-034](issues/stories/STORY-034-collection-archive-support.md) | Collection archive support | story | low | - | backlog | GAP-002, BUG-021, STORY-029 |
+| 28 | [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) | More creator node types, one verified table at a time | story | low | - | backlog | STORY-030 |
+| 29 | [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) | State the CI matrix and Deck status in the docs | story | low | - | backlog | - |

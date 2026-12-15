@@ -394,6 +394,15 @@ UTF-8. For the folder block, every folder hash must also match. Otherwise the
 legacy encoding is used. Writers never produce the current encoding:
 `pamt_edit` refuses to rewrite an index that uses it.
 
+### 5.2.1 Extension IDs on the current layout, VERIFIED
+
+On the current layout the name trie holds only the stem (for example `iteminfo`).
+The extension is the ID in bits 8 to 11 of the file record's `flags`. Evidence in
+group 0008: 136 stems appear with exactly IDs 8 and 9, and for `iteminfo` ID 8 is the
+5.8 MB body and ID 9 the 289 KB header. So 8 = `.staticinfobody` and 9 =
+`.staticinfoheader`. The other IDs (1 to 15) are not mapped yet; Pailune gives them the
+placeholder `.#N` so that paths stay distinct.
+
 ### 5.3 Ordering and invariants observed in vanilla, VERIFIED
 
 * The folder table is sorted by **folder name** (byte order), not by hash.
