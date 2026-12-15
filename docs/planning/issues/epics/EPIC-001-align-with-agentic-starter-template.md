@@ -8,7 +8,7 @@ priority: high
 milestone: null
 blocked_by: []
 blocks: []
-relates_to: []
+relates_to: [EPIC-018]
 duplicate_of: null
 references: [docs/decisions/README.md, docs/adr/0001-adopt-agentic-starter-process.md, docs/rules/README.md, WELCOME.md, WORKFLOW.md, scripts/source/baseline.txt]
 commits: []
@@ -37,10 +37,10 @@ only shrink.
 - [x] Pailune's existing decisions (D-01 … D-16) are split into `docs/decisions/` files, and the old `docs/decisions.md` points there.
 - [x] The adoption is recorded as ADR 0001 and DEC-017, with the deviations listed below.
 - [x] Existing audit, board and roadmap items are imported into `docs/planning/`: audit findings as bugs, owner requests as stories, phases as milestones and epics, open remainders as gaps.
-- [ ] Every `.rs` file is at most 150 lines (baseline entries for "more than 150 lines" removed).
-- [ ] Every top-level item has a `///` comment (baseline entries removed).
-- [ ] Every top-level item has a page under `docs/src/` (baseline entries removed).
-- [ ] Tests live in per-module `tests/` directories instead of `src/tests/` and `tests.rs` files.
+- [ ] Every `.rs` file is at most 150 lines. Tracked by EPIC-018 (STORY-019).
+- [ ] Every top-level item has a `///` comment. Tracked by EPIC-018 (STORY-020).
+- [ ] Every top-level item has a page under `docs/src/`. Tracked by EPIC-018 (STORY-021).
+- [ ] Tests live in per-module `tests/` directories instead of `src/tests/` and `tests.rs` files. Tracked by EPIC-018 (STORY-022).
 - [ ] Standard crates `cli`, `logging` and `debugging` exist as crates, or DEC-017 is superseded.
 
 ## Resolution

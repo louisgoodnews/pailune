@@ -12,10 +12,16 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 4 | [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) | Archive overlay and data tables | epic | high | - | ready | - |
 | 5 | [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) | Nexus Mods integration | epic | high | - | ready | - |
 | 6 | [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) | Nexus collections | epic | high | - | ready | - |
-| 7 | [BUG-021](issues/bugs/BUG-021-nexus-no-rate-limit-handling-x-rl-headers-429-backoff.md) | Nexus: No rate-limit handling (X-RL-* headers, 429 backoff) | bug | medium | minor | open | - |
-| 8 | [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) | Platform agnosticism (Windows and macOS) | epic | medium | - | backlog | - |
-| 9 | [EPIC-017](issues/epics/EPIC-017-general-public-release.md) | General public release | epic | medium | - | backlog | - |
-| 10 | [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) | Insert records into data tables | gap | medium | - | open | - |
-| 11 | [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) | Nexus collection archive support | gap | medium | - | open | - |
-| 12 | [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) | Platform agnosticism | story | medium | - | backlog | - |
-| 13 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |
+| 7 | [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) | Code restructuring to comply with the coding rules | epic | high | - | backlog | - |
+| 8 | [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) | Split .rs files over 150 lines | story | high | - | backlog | - |
+| 9 | [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) | Document every top-level item and file header | story | high | - | backlog | STORY-019 |
+| 10 | [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) | Move tests into each module's tests/ directory | story | high | - | backlog | STORY-019 |
+| 11 | [BUG-021](issues/bugs/BUG-021-nexus-no-rate-limit-handling-x-rl-headers-429-backoff.md) | Nexus: No rate-limit handling (X-RL-* headers, 429 backoff) | bug | medium | minor | open | - |
+| 12 | [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) | Platform agnosticism (Windows and macOS) | epic | medium | - | backlog | - |
+| 13 | [EPIC-017](issues/epics/EPIC-017-general-public-release.md) | General public release | epic | medium | - | backlog | - |
+| 14 | [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) | Insert records into data tables | gap | medium | - | open | - |
+| 15 | [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) | Nexus collection archive support | gap | medium | - | open | - |
+| 16 | [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) | Platform agnosticism | story | medium | - | backlog | - |
+| 17 | [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) | Write a docs/src page for every top-level item | story | medium | - | backlog | STORY-019 |
+| 18 | [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) | Remove stateful methods and enforce nesting depth | story | medium | - | backlog | STORY-019 |
+| 19 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |

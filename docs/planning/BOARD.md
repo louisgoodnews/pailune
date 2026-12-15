@@ -2,18 +2,24 @@
 
 # Board
 
-71 work items. Closed items stay in the Closed column so their resolution is visible.
+77 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (9)
+## Backlog (15)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
+- [EPIC-018](issues/epics/EPIC-018-code-restructuring-to-comply-with-the-coding-rules.md) Code restructuring to comply with the coding rules · epic · high
+- [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) Split .rs files over 150 lines · story · high
+- [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) Document every top-level item and file header · story · high · blocked by STORY-019
+- [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) Move tests into each module's tests/ directory · story · high · blocked by STORY-019
 - [BUG-021](issues/bugs/BUG-021-nexus-no-rate-limit-handling-x-rl-headers-429-backoff.md) Nexus: No rate-limit handling (X-RL-* headers, 429 backoff) · bug · medium
 - [EPIC-014](issues/epics/EPIC-014-platform-agnosticism-windows-and-macos.md) Platform agnosticism (Windows and macOS) · epic · medium
 - [EPIC-017](issues/epics/EPIC-017-general-public-release.md) General public release · epic · medium
 - [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) Insert records into data tables · gap · medium
 - [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) Nexus collection archive support · gap · medium
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
+- [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) Write a docs/src page for every top-level item · story · medium · blocked by STORY-019
+- [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
 - [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) First public release is not tagged or distributed · gap · low
 
 ## Ready (3)
