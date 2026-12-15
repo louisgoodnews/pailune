@@ -42,13 +42,15 @@ impl PailuneApp {
             .unwrap_or_default()
             .to_string_lossy()
             .to_string();
-        self.notices.push(
+        self.notices = std::mem::take(&mut self.notices).push(
             Level::Success,
             "Mod Packaged",
             &format!(
                 "Created archive: exports/{archive_name} ({} file(s), {size_kb} KB)",
                 res.file_count,
             ),
+            crate::db::now(),
+            std::time::Instant::now(),
         );
         Ok(Some(StatusLine::new(
             Level::Success,

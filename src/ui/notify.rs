@@ -57,13 +57,21 @@ pub enum NoticeAction {
 }
 
 impl Notifications {
-    /// Adds a notification (dropping the oldest beyond the limit).
-    pub fn push(&mut self, level: Level, title: &str, text: &str) {
+    /// Adds a notification (dropping the oldest beyond the limit). The caller
+    /// reads the clocks: `at` is Unix seconds for display, `arrived` starts the toast timeout.
+    pub fn push(
+        mut self,
+        level: Level,
+        title: &str,
+        text: &str,
+        at: i64,
+        arrived: Instant,
+    ) -> Self {
         self.next += 1;
         self.items.push(Notification {
             id: self.next,
-            at: crate::db::now(),
-            arrived: Instant::now(),
+            at,
+            arrived,
             level,
             title: title.to_string(),
             text: text.to_string(),
@@ -72,6 +80,7 @@ impl Notifications {
         });
         let excess = self.items.len().saturating_sub(KEEP);
         self.items.drain(..excess);
+        self
     }
 
     pub fn unread(&self) -> usize {

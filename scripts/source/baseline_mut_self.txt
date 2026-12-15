@@ -87,7 +87,6 @@ src/ui/app/frame.rs: method logic takes &mut self
 src/ui/app/frame.rs: method ui takes &mut self
 src/ui/draft.rs: method reset takes &mut self
 src/ui/fatal.rs: method ui takes &mut self
-src/ui/notify.rs: method push takes &mut self
 src/ui/notify/jobs.rs: method notify_job takes &mut self
 src/visual/graph/graph.rs: method add_node takes &mut self
 src/visual/graph/graph.rs: method connect takes &mut self

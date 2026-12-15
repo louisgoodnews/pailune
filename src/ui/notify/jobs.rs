@@ -41,7 +41,13 @@ impl PailuneApp {
                 false => Level::Error,
             };
             let text = self.status.text.clone();
-            self.notices.push(level, title, &text);
+            self.notices = std::mem::take(&mut self.notices).push(
+                level,
+                title,
+                &text,
+                crate::db::now(),
+                std::time::Instant::now(),
+            );
         }
     }
 }

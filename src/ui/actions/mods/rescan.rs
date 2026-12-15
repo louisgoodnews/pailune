@@ -22,7 +22,13 @@ impl PailuneApp {
             "{} mod(s) in staging — {added} new, {gone} gone",
             mods.len()
         );
-        self.notices.push(Level::Info, "Scan complete", &text);
+        self.notices = std::mem::take(&mut self.notices).push(
+            Level::Info,
+            "Scan complete",
+            &text,
+            crate::db::now(),
+            std::time::Instant::now(),
+        );
         Ok(Some(StatusLine::new(Level::Info, text)))
     }
 }

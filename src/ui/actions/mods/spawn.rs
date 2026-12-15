@@ -46,7 +46,7 @@ impl PailuneApp {
         }
 
         let type_name = draft.mod_type.as_str().to_uppercase();
-        self.notices.push(
+        self.notices = std::mem::take(&mut self.notices).push(
             Level::Success,
             "Project Spawned",
             &format!(
@@ -54,6 +54,8 @@ impl PailuneApp {
                 clean_name,
                 report.project_dir.display()
             ),
+            crate::db::now(),
+            std::time::Instant::now(),
         );
 
         Ok(Some(StatusLine::new(
