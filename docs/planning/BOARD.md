@@ -9,7 +9,6 @@
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
 - [EPIC-019](issues/epics/EPIC-019-phase-20-data-safety-and-usability.md) Phase 20: data safety and usability · epic · high
-- [STORY-024](issues/stories/STORY-024-reopen-and-save-creator-projects.md) Reopen and save creator projects · story · high
 - [STORY-025](issues/stories/STORY-025-dry-run-before-creator-apply.md) Dry run before Creator Apply · story · high
 - [STORY-026](issues/stories/STORY-026-in-place-version-rollback-ui.md) In-place version rollback UI · story · high
 - [STORY-027](issues/stories/STORY-027-health-check-doctor.md) Health check (Doctor) · story · high
@@ -85,6 +84,7 @@ _None._
 - [STORY-017](issues/stories/STORY-017-asi-mod-creation.md) ASI mod creation · story · high
 - [STORY-019](issues/stories/STORY-019-split-rs-files-over-150-lines.md) Split .rs files over 150 lines · story · high
 - [STORY-022](issues/stories/STORY-022-tests-in-module-tests-directories.md) Move tests into each module's tests/ directory · story · high · blocked by STORY-019
+- [STORY-024](issues/stories/STORY-024-reopen-and-save-creator-projects.md) Reopen and save creator projects · story · high
 - [BUG-018](issues/bugs/BUG-018-startup-db-failure-panics-with-no-dialog.md) Startup: DB failure panics with no dialog · bug · medium
 - [BUG-019](issues/bugs/BUG-019-jobs-exclusive-jobs-are-not-fifo-std-sync-mutex-and-can-bloc.md) Jobs: Exclusive jobs are not FIFO (std::sync::Mutex) and can block every worker · bug · medium
 - [BUG-020](issues/bugs/BUG-020-db-sync-walks-all-mods-inside-begin-immediate-so-ui-writes-w.md) DB: sync walks all mods inside BEGIN IMMEDIATE, so UI writes wait up to 10 s · bug · medium
