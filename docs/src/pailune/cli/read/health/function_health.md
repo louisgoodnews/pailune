@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `pailune`
-- **Source:** `src/cli/read/health.rs:14`
+- **Source:** `src/cli/read/health.rs:15`
 - **Visibility:** `pub`
 
 ## Purpose

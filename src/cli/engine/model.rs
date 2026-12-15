@@ -2,6 +2,7 @@
 
 use super::super::ops::{Op, Report};
 use super::actions;
+use super::doctor_repair;
 use super::export;
 use super::import;
 use super::settle;
@@ -58,6 +59,7 @@ impl Engine {
         match op {
             Op::ExportList { path } => return export(app, path),
             Op::ImportList { path } => return import(app, path),
+            Op::DoctorRepair(confirmed) => return doctor_repair(app, *confirmed),
             _ => {}
         }
         app.process = crate::launch::run::game_process();

@@ -2,6 +2,7 @@
 
 mod describe;
 mod repair;
+mod repair_confirm;
 mod repair_papgt;
 mod rules;
 mod rules_papgt;

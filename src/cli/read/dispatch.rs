@@ -2,7 +2,7 @@
 
 use super::super::ops::{Op, Report};
 use super::backups;
-use super::health::health;
+use super::health::{health, repair_plan};
 use super::layouts;
 use super::list;
 use super::log;
@@ -21,6 +21,7 @@ pub fn run(op: &Op, paths: &DataPaths, config: &Config) -> Result<Report> {
         Op::List => list(&conn),
         Op::Profiles => profiles(&conn),
         Op::Doctor => health(&conn, config),
+        Op::DoctorRepair(_) => repair_plan(&conn, config),
         Op::Log { mod_name, limit } => log(&conn, mod_name.as_deref(), *limit),
         Op::Saves => super::super::saves::list(config),
         Op::LayoutReport => Ok(layouts::layout_report(config)),

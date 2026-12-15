@@ -46,8 +46,10 @@ The `doctor` CLI command is read-only and runs while the window is open. Tests l
 
 Left open:
 
-- Repair is not wired to a job, the window or the CLI yet. Adding a `JobKind` and a button or a
-  `--fix` option is the next step; until then `repair` is reachable only from tests.
+- Repair is not wired to the window or to a job yet. The command line reaches it: `pailune doctor
+  --repair` lists the steps, and `pailune doctor --repair --yes` runs them under the instance lock,
+  through the journal and the undeploy rules (`src/cli/engine/doctor.rs`). The `--yes` flag is the
+  confirmation; without it nothing changes.
 - Stale `.bak` files and dangling links are reported, never removed. A `.bak` may be the only copy of
   a vanilla file, so removing it needs a person.
 - The walk covers six levels below the game directory. Working links that no record accounts for

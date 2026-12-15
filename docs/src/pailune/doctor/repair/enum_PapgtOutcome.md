@@ -2,7 +2,7 @@
 
 - **Kind:** enum
 - **Crate:** `pailune`
-- **Source:** `src/doctor/repair.rs:28`
+- **Source:** `src/doctor/repair.rs:41`
 - **Visibility:** `pub`
 
 ## Purpose

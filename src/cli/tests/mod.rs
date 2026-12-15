@@ -16,7 +16,7 @@ fn global_flags_work_before_and_after_the_command() {
     assert!(cli.yes && matches!(cli.command, Some(Command::CleanSlate)));
     let cli = parse(&["pailune", "move", "My Mod", "3"]);
     assert!(matches!(
-        op(cli.command.unwrap()),
+        op(cli.command.unwrap(), false),
         Some(Op::Move { position: 3, .. })
     ));
     assert!(Cli::try_parse_from(["pailune", "nxm://crimsondesert/mods/1"]).is_err());

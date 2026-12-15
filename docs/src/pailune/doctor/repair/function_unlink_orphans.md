@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `pailune`
-- **Source:** `src/doctor/repair.rs:78`
+- **Source:** `src/doctor/repair.rs:91`
 - **Visibility:** private
 
 ## Purpose
