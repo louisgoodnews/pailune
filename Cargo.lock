@@ -3076,6 +3076,7 @@ dependencies = [
  "chacha20",
  "lz4_flex",
  "rusqlite",
+ "serde",
  "serde_json",
  "sevenz-rust2",
  "tempfile",

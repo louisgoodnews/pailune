@@ -4,7 +4,7 @@
 
 103 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (26)
+## Backlog (25)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
@@ -26,7 +26,6 @@
 - [STORY-038](issues/stories/STORY-038-add-the-pailune-core-workspace-skeleton.md) Add the pailune-core workspace skeleton · story · medium
 - [STORY-039](issues/stories/STORY-039-move-error-into-pailune-core.md) Move error into pailune-core · story · medium · blocked by STORY-038
 - [STORY-040](issues/stories/STORY-040-break-the-tables-and-patch-cycle.md) Break the tables and patch cycle · story · medium · blocked by STORY-038
-- [STORY-042](issues/stories/STORY-042-move-tables-patch-and-visual-into-pailune-core.md) Move tables, patch and visual into pailune-core · story · medium · blocked by STORY-040, STORY-041
 - [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) Phase 23: collection archive and more creator tables · epic · low
 - [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) First public release is not tagged or distributed · gap · low
 - [STORY-034](issues/stories/STORY-034-collection-archive-support.md) Collection archive support · story · low · blocked by GAP-002, BUG-021, STORY-029
@@ -52,7 +51,7 @@
 
 _None._
 
-## Closed (68)
+## Closed (69)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -116,6 +115,7 @@ _None._
 - [STORY-029](issues/stories/STORY-029-mod-requirements-and-conflict-metadata.md) Mod requirements and conflict metadata · story · medium
 - [STORY-030](issues/stories/STORY-030-game-update-layout-report.md) Game-update layout report · story · medium
 - [STORY-041](issues/stories/STORY-041-move-paz-into-pailune-core.md) Move paz into pailune-core · story · medium · blocked by STORY-039
+- [STORY-042](issues/stories/STORY-042-move-tables-patch-and-visual-into-pailune-core.md) Move tables, patch and visual into pailune-core · story · medium · blocked by STORY-040, STORY-041
 - [BUG-028](issues/bugs/BUG-028-missing-manager-features-search-filter-drag-and-drop-order-a.md) Missing manager features: search/filter, drag-and-drop (order and import), keyboard… · bug · low
 - [BUG-029](issues/bugs/BUG-029-packaging-no-license-changelog-ci-window-icon-launcher-deskt.md) Packaging: no LICENSE, CHANGELOG, CI, window icon, launcher .desktop, release profile,… · bug · low
 - [BUG-030](issues/bugs/BUG-030-unbounded-growth-daily-log-files-per-mod-logs-survive-deleti.md) Unbounded growth: daily log files, per-mod logs survive deletion, events table. · bug · low

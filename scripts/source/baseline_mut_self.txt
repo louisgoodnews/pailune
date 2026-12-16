@@ -84,5 +84,5 @@ src/ui/actions/settings.rs: method setup_action takes &mut self
 src/ui/actions/shared.rs: method update_registry takes &mut self
 src/ui/app.rs: method sync_appearance takes &mut self
 src/ui/notify/jobs.rs: method notify_job takes &mut self
-src/visual/graph/graph.rs: method add_node takes &mut self
-src/visual/graph/graph.rs: method connect takes &mut self
+crates/core/src/visual/graph/graph.rs: method add_node takes &mut self
+crates/core/src/visual/graph/graph.rs: method connect takes &mut self

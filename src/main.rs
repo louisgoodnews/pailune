@@ -15,7 +15,7 @@ mod config;
 mod db;
 mod doctor;
 mod fomod;
-mod formats;
+pub use pailune_core::formats;
 // Wired into Apply once the JMM/DMM analysis settles the game-side details.
 #[allow(dead_code)]
 mod inplace;
@@ -28,7 +28,7 @@ mod mod_engine;
 mod modlist;
 mod nexus;
 mod overlay;
-mod patch;
+pub use pailune_core::patch;
 pub use pailune_core::paz;
 mod platform;
 mod profiles;
@@ -37,9 +37,9 @@ mod savefile;
 pub mod sdk;
 mod steam;
 mod symlink;
-mod tables;
+pub use pailune_core::tables;
 mod ui;
-pub mod visual;
+pub use pailune_core::visual;
 
 pub use pailune_core::error;
 

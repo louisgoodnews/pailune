@@ -2,8 +2,8 @@
 id: STORY-042
 type: story
 title: "Move tables, patch and visual into pailune-core"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-023
 milestone: MS-001
@@ -26,14 +26,14 @@ After the cycle is broken, move `tables`, `patch` and `visual::graph` (and `visu
 
 ## Acceptance criteria
 
-- [ ] `tables`, `patch` and `visual` live in `pailune-core` with their tests.
-- [ ] Their docs and baseline keys point at `docs/src/pailune_core/`, and no baseline entry is added.
-- [ ] The full test suite and the ignored installed-game tests pass.
-- [ ] `scripts/check.sh` exits 0.
+- [x] `tables`, `patch` and `visual` live in `pailune-core` with their tests.
+- [x] Their docs and baseline keys point at `docs/src/pailune_core/`, and no baseline entry is added.
+- [x] The full test suite and the ignored installed-game tests pass.
+- [x] `scripts/check.sh` exits 0.
 
 ## Resolution
 
-Not started.
+`formats`, `tables`, `patch` (non-test code and pure tests) and `visual` moved to `crates/core/src`; `src/formats` is gone and `main.rs` re-exports them with `pub use pailune_core::X;`. Docs moved to `docs/src/pailune_core/`; `data/table-layouts.json` moved to `crates/core/data/` because `tables::registry` includes it. Two patch tests stayed in the bin under `src/installed_tests/patch/`: `machine` (ignored, reads the game) and `xml_e2e` (not ignored, but uses the bin's `mod_engine`, `jobs`, `db` and `overlay`). Three installed paz tests called test-only helpers; they now call `tables::layouts` and `patch::apply::apply_over` directly. Baseline: `baseline.txt` 905 keys (19 visual keys rewritten), `baseline_mut_self.txt` 86 keys (2 visual keys rewritten); none added or removed. `scripts/check.sh` exits 0; 22 ignored installed-game tests pass.
 
 ## Notes
 

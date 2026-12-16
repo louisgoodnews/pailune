@@ -51,7 +51,7 @@ fn test_mods_apply_to_the_real_tables() {
                 let (p, unresolved) =
                     crate::tables::format3::with_fields(p, &path, Some(&head), &body);
                 let report =
-                    crate::patch::apply::tests::apply(&mut body, &p, Some(&head), true, false);
+                    crate::patch::apply::apply_over(&mut body, &p, Some(&head), true, false, None);
                 println!(
                     "{}: {} applied, failed {:?} {:?}",
                     e.path().display(),

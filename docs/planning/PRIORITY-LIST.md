@@ -35,9 +35,8 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 27 | [STORY-038](issues/stories/STORY-038-add-the-pailune-core-workspace-skeleton.md) | Add the pailune-core workspace skeleton | story | medium | - | backlog | - |
 | 28 | [STORY-039](issues/stories/STORY-039-move-error-into-pailune-core.md) | Move error into pailune-core | story | medium | - | backlog | STORY-038 |
 | 29 | [STORY-040](issues/stories/STORY-040-break-the-tables-and-patch-cycle.md) | Break the tables and patch cycle | story | medium | - | backlog | STORY-038 |
-| 30 | [STORY-042](issues/stories/STORY-042-move-tables-patch-and-visual-into-pailune-core.md) | Move tables, patch and visual into pailune-core | story | medium | - | backlog | STORY-040, STORY-041 |
-| 31 | [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) | Phase 23: collection archive and more creator tables | epic | low | - | backlog | - |
-| 32 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |
-| 33 | [STORY-034](issues/stories/STORY-034-collection-archive-support.md) | Collection archive support | story | low | - | backlog | GAP-002, BUG-021, STORY-029 |
-| 34 | [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) | More creator node types, one verified table at a time | story | low | - | backlog | STORY-030 |
-| 35 | [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) | State the CI matrix and Deck status in the docs | story | low | - | backlog | - |
+| 30 | [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) | Phase 23: collection archive and more creator tables | epic | low | - | backlog | - |
+| 31 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |
+| 32 | [STORY-034](issues/stories/STORY-034-collection-archive-support.md) | Collection archive support | story | low | - | backlog | GAP-002, BUG-021, STORY-029 |
+| 33 | [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) | More creator node types, one verified table at a time | story | low | - | backlog | STORY-030 |
+| 34 | [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) | State the CI matrix and Deck status in the docs | story | low | - | backlog | - |
