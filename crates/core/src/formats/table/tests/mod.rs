@@ -2,6 +2,8 @@
 
 use super::*;
 
+mod insert;
+
 /// Tiles the index and anchors names.
 #[test]
 fn tiles_the_index_and_anchors_names() {

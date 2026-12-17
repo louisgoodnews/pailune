@@ -45,12 +45,20 @@ pub fn apply_all(
         };
         parsed.patches.iter().for_each(|p| {
             let loaded = load_target(game_dir, base, &p.game_file, &files, packed, &mut unmodded);
-            let Ok((vpath, mut data, header)) = loaded else {
+            let Ok((vpath, data, header)) = loaded else {
                 let err = loaded.err().map(|e| e.to_string()).unwrap_or_default();
                 return note(&mut notes, m, false, format!("{file_name}: {err}"));
             };
-            let (patch, unresolved) =
-                crate::tables::format3::with_fields(p, &vpath, header.as_deref(), &data);
+            // New records come first, so that the other intents of the file see them.
+            let inserted = crate::tables::format3::insert_records(&vpath, header, data, &p.fields);
+            let (patch, unresolved) = crate::tables::format3::with_fields(
+                p,
+                &vpath,
+                inserted.header.as_deref(),
+                &inserted.body,
+            );
+            let mut data = inserted.body;
+            let header = inserted.header;
             // Later mods override earlier ones on the same bytes.
             let mut report = apply_over(
                 &mut data,
@@ -61,6 +69,7 @@ pub fn apply_all(
                 unmodded.get(&vpath).map(Vec::as_slice),
             );
             report.failed.extend(unresolved);
+            report.failed.extend(inserted.failed);
             let header = report.rewritten_header.or(header);
             let ok = report.failed.is_empty();
             let mut message = format!(
@@ -75,7 +84,7 @@ pub fn apply_all(
                 .take(5)
                 .for_each(|f| message.push_str(&format!("; {f}")));
             note(&mut notes, m, ok, message);
-            let changed = report.applied > 0 || report.already > 0;
+            let changed = report.applied > 0 || report.already > 0 || inserted.count > 0;
             let true = changed else {
                 return;
             };

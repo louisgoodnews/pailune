@@ -64,6 +64,7 @@ fn installed_with(header: &[u8], body: &[u8], cs: usize, ks: usize) -> Option<Ta
         TableIndex::from_rows(
             IndexForm::Installed,
             ks,
+            cs,
             rows.into_iter().map(|(_, row)| row).collect(),
         )
     })
