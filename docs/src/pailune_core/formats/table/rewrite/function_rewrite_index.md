@@ -2,7 +2,7 @@
 
 - **Kind:** function
 - **Crate:** `pailune-core`
-- **Source:** `crates/core/src/formats/table/mod.rs:120`
+- **Source:** `crates/core/src/formats/table/rewrite.rs:9`
 - **Visibility:** `pub`
 
 ## Purpose

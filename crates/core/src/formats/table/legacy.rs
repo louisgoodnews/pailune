@@ -24,7 +24,7 @@ pub(super) fn parse_legacy(header: &[u8]) -> Option<TableIndex> {
                     })
                 })
                 .collect();
-            let index = TableIndex::from_rows(IndexForm::Legacy, ks, rows);
+            let index = TableIndex::from_rows(IndexForm::Legacy, ks, cs, rows);
             (index.offsets.first() == Some(&0)).then_some(index)
         })
 }

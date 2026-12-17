@@ -38,6 +38,8 @@ pub(crate) struct Row {
 pub struct TableIndex {
     pub form: IndexForm,
     pub key_size: usize,
+    /// Bytes of the leading record count in the header (1, 2 or 4).
+    pub count_width: usize,
     /// Record start offsets in the body, sorted.
     pub offsets: Vec<u32>,
     /// One row per record, in `offsets` order.
@@ -61,12 +63,13 @@ fn count_at(header: &[u8], width: usize) -> Option<usize> {
 }
 
 impl TableIndex {
-    fn from_rows(form: IndexForm, key_size: usize, mut rows: Vec<Row>) -> Self {
+    fn from_rows(form: IndexForm, key_size: usize, count_width: usize, mut rows: Vec<Row>) -> Self {
         rows.sort_by_key(|r| r.offset);
         let offsets = rows.iter().map(|r| r.offset).collect();
         Self {
             form,
             key_size,
+            count_width,
             offsets,
             rows,
         }
@@ -113,37 +116,13 @@ pub fn parse_index(header: &[u8], body: &[u8]) -> Option<TableIndex> {
     installed::parse_installed(header, body).or_else(|| legacy::parse_legacy(header))
 }
 
-/// Rewrites a table header index by shifting record offsets (and, for the
-/// installed form, sizes). `shifts` contains `(splice_offset, delta)` where
-/// each delta applies to any record offset originally located strictly after
-/// `splice_offset`. `body` is the body before the shifts apply.
-pub fn rewrite_index(header: &[u8], body: &[u8], shifts: &[(usize, i64)]) -> Option<Vec<u8>> {
-    let index = parse_index(header, body)?;
-    let moved = |at: u64| -> i64 {
-        let delta: i64 = shifts
-            .iter()
-            .filter(|(splice, _)| at > *splice as u64)
-            .map(|(_, d)| *d)
-            .sum();
-        at as i64 + delta
-    };
-    let mut out = header.to_vec();
-    let put = |out: &mut Vec<u8>, at: usize, value: i64| {
-        out[at..at + 4].copy_from_slice(&(value.max(0) as u32).to_le_bytes());
-    };
-    index.rows.iter().for_each(|row| {
-        let start = u64::from(row.offset);
-        put(&mut out, row.offset_at, moved(start));
-        if let Some(size_at) = row.size_at {
-            let end = start + u64::from(row.size);
-            put(&mut out, size_at, moved(end) - moved(start));
-        }
-    });
-    Some(out)
-}
-
+mod insert;
 mod installed;
 mod legacy;
+mod rewrite;
+
+pub use insert::{NewRecord, insert_record};
+pub use rewrite::rewrite_index;
 
 #[cfg(test)]
 pub(crate) mod tests;

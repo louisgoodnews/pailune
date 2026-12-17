@@ -1012,7 +1012,7 @@ Intent shapes:
 | raw replace | `{entry, old:"hex", new:"hex"}` |
 | match | `{match:{field:value}, field, new}` |
 | clone_record | `{op:"clone_record", source_key, new_key, new_name, patches:[{field,new}]}` |
-| new_record | `{op:"new_record", template_key\|source_key, new_key, new_name, patches}` |
+| new_record | `{op:"new_record", template_key\|source_key, new_key, new_name, patches:[{field,new}]}`. Pailune (GAP-001): appends a copy of the template record, with its `patches` applied as `set` intents would, to an installed-form table; the index count, row and offsets are rewritten and later ordinals renumbered. Refused for the legacy index form, for a duplicate key or name, and for a key wider than 8 bytes. Patches need a verified layout; a plain copy does not. The new record is visible to the file's later intents. |
 | delete_record | `{op:"delete_record", key}` |
 | array_append | `{op:"array_append", entry, key, field, new:{…}}` |
 | scale | DMM's `op:"scale"` with a `factor` |

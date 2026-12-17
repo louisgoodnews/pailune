@@ -16,6 +16,12 @@ pub fn is_format3(root: &Value) -> bool {
 /// (default `set`), the new value, the raw bytes to find, and a `match` clause if any.
 fn intent(v: &Value) -> Intent {
     let text = |k: &str| v.get(k).and_then(Value::as_str).map(str::to_string);
+    let op = text("op").unwrap_or_else(|| "set".into());
+    let new = match op.as_str() {
+        // A new record's spec is the whole object: its keys name the template and its fields.
+        "new_record" => v.clone(),
+        _ => v.get("new").cloned().unwrap_or(Value::Null),
+    };
     Intent {
         entry: text("entry"),
         key: v.get("key").and_then(|k| {
@@ -23,8 +29,8 @@ fn intent(v: &Value) -> Intent {
                 .or_else(|| k.as_str().and_then(|s| s.parse().ok()))
         }),
         field: text("field"),
-        op: text("op").unwrap_or_else(|| "set".into()),
-        new: v.get("new").cloned().unwrap_or(Value::Null),
+        op,
+        new,
         old: text("old"),
         matches: v.get("match").cloned(),
     }

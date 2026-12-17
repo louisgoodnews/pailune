@@ -72,21 +72,31 @@ fn resolve_one(
     (changes, reasons)
 }
 
-/// Resolves intents for a table into changes; failures are explained.
-pub fn resolve(
+/// The verified layout of a table, or why there is none for this build.
+pub(super) fn layout_of(
     table_file: &str,
     header: &[u8],
     body: &[u8],
-    intents: &[Intent],
-) -> (Vec<Change>, Vec<String>) {
-    let layout = match crate::tables::table(table_file) {
+) -> std::result::Result<&'static crate::tables::Table, String> {
+    match crate::tables::table(table_file) {
         None => Err(format!(
             "{table_file}: no verified layout for this table yet (raw old/new changes work)"
         )),
         Some(table) => verify(table, header, body)
             .map(|()| table)
             .map_err(|e| e.to_string()),
-    };
+    }
+}
+
+/// Resolves intents for a table into changes; failures are explained. `new_record` intents are
+/// skipped here: [`insert_records`](super::insert_records) adds those records first.
+pub fn resolve(
+    table_file: &str,
+    header: &[u8],
+    body: &[u8],
+    intents: &[Intent],
+) -> (Vec<Change>, Vec<String>) {
+    let layout = layout_of(table_file, header, body);
     let all = match records(header, body) {
         Ok(all) => all,
         Err(err) => return (Vec::new(), vec![err.to_string()]),
@@ -99,14 +109,15 @@ pub fn resolve(
         by_key.entry(r.key).or_default().push(r);
         by_name.entry(r.name.as_str()).or_default().push(r);
     });
-    intents
-        .iter()
-        .fold((Vec::new(), Vec::new()), |(mut ok, mut failed), i| {
+    intents.iter().filter(|i| i.op != "new_record").fold(
+        (Vec::new(), Vec::new()),
+        |(mut ok, mut failed), i| {
             let (changes, reasons) = resolve_one(&layout, body, &all, &by_key, &by_name, i);
             ok.extend(changes);
             failed.extend(reasons);
             (ok, failed)
-        })
+        },
+    )
 }
 
 /// Resolves format-3 intents into byte changes against the current table.
