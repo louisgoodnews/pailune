@@ -2,7 +2,7 @@
 id: STORY-040
 type: story
 title: "Break the tables and patch cycle"
-status: backlog
+status: in-progress
 resolution: null
 priority: medium
 epic: EPIC-023
@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-023]
 references: [docs/rules/rust.md]
 duplicate_of: null
-commits: []
+commits: [e6e943b, b05e943, 3867a96]
 pull_requests: []
 labels: [architecture, crates]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 # STORY-040: Break the tables and patch cycle
 

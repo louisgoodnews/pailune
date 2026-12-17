@@ -32,11 +32,9 @@ Open work ordered by priority, then bug severity, then ID. Rank 1 is next.
 | 24 | [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) | Pre-Apply change preview for all mods | story | medium | - | backlog | STORY-025 |
 | 25 | [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) | Non-Nexus update sources (URL feed) | story | medium | - | backlog | STORY-029 |
 | 26 | [STORY-033](issues/stories/STORY-033-nexus-endorse-and-track-write-actions.md) | Nexus endorse and track (write actions) | story | medium | - | backlog | BUG-021 |
-| 27 | [STORY-038](issues/stories/STORY-038-add-the-pailune-core-workspace-skeleton.md) | Add the pailune-core workspace skeleton | story | medium | - | backlog | - |
-| 28 | [STORY-039](issues/stories/STORY-039-move-error-into-pailune-core.md) | Move error into pailune-core | story | medium | - | backlog | STORY-038 |
-| 29 | [STORY-040](issues/stories/STORY-040-break-the-tables-and-patch-cycle.md) | Break the tables and patch cycle | story | medium | - | backlog | STORY-038 |
-| 30 | [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) | Phase 23: collection archive and more creator tables | epic | low | - | backlog | - |
-| 31 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |
-| 32 | [STORY-034](issues/stories/STORY-034-collection-archive-support.md) | Collection archive support | story | low | - | backlog | GAP-002, BUG-021, STORY-029 |
-| 33 | [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) | More creator node types, one verified table at a time | story | low | - | backlog | STORY-030 |
-| 34 | [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) | State the CI matrix and Deck status in the docs | story | low | - | backlog | - |
+| 27 | [STORY-040](issues/stories/STORY-040-break-the-tables-and-patch-cycle.md) | Break the tables and patch cycle | story | medium | - | in-progress | STORY-038 |
+| 28 | [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) | Phase 23: collection archive and more creator tables | epic | low | - | backlog | - |
+| 29 | [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) | First public release is not tagged or distributed | gap | low | - | open | - |
+| 30 | [STORY-034](issues/stories/STORY-034-collection-archive-support.md) | Collection archive support | story | low | - | backlog | GAP-002, BUG-021, STORY-029 |
+| 31 | [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) | More creator node types, one verified table at a time | story | low | - | backlog | STORY-030 |
+| 32 | [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) | State the CI matrix and Deck status in the docs | story | low | - | backlog | - |

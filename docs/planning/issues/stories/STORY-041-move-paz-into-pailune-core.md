@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-023]
 references: [docs/rules/rust.md]
 duplicate_of: null
-commits: []
+commits: [329bc08]
 pull_requests: []
 labels: [architecture, crates]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 # STORY-041: Move paz into pailune-core
 
