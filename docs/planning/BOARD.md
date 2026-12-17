@@ -2,7 +2,7 @@
 
 # Board
 
-103 work items. Closed items stay in the Closed column so their resolution is visible.
+106 work items. Closed items stay in the Closed column so their resolution is visible.
 
 ## Backlog (25)
 
@@ -18,27 +18,26 @@
 - [EPIC-023](issues/epics/EPIC-023-crate-architecture-pailune-core-workspace.md) Crate architecture: pailune-core workspace · epic · medium
 - [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) Insert records into data tables · gap · medium
 - [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) Nexus collection archive support · gap · medium
+- [GAP-005](issues/gaps/GAP-005-nexus-downloads-no-tests-for-timeouts-and-long-downloads.md) Nexus downloads: no tests for timeouts and long downloads · gap · medium
+- [GAP-006](issues/gaps/GAP-006-nexus-links-no-tests-for-forwarding-and-for-resume-after-a-mirror-switch.md) Nexus links: no tests for forwarding and for resume after a mirror switch · gap · medium
+- [GAP-007](issues/gaps/GAP-007-nexus-downloads-unverified-integrity-is-not-shown-in-the-ui.md) Nexus downloads: unverified integrity is not shown in the UI · gap · medium
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
 - [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) MCP and CLI parity · story · medium · blocked by STORY-024, STORY-026
 - [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) Pre-Apply change preview for all mods · story · medium · blocked by STORY-025
 - [STORY-032](issues/stories/STORY-032-non-nexus-update-sources-url-feed.md) Non-Nexus update sources (URL feed) · story · medium · blocked by STORY-029
 - [STORY-033](issues/stories/STORY-033-nexus-endorse-and-track-write-actions.md) Nexus endorse and track (write actions) · story · medium · blocked by BUG-021
-- [STORY-038](issues/stories/STORY-038-add-the-pailune-core-workspace-skeleton.md) Add the pailune-core workspace skeleton · story · medium
-- [STORY-039](issues/stories/STORY-039-move-error-into-pailune-core.md) Move error into pailune-core · story · medium · blocked by STORY-038
-- [STORY-040](issues/stories/STORY-040-break-the-tables-and-patch-cycle.md) Break the tables and patch cycle · story · medium · blocked by STORY-038
 - [EPIC-022](issues/epics/EPIC-022-phase-23-collection-archive-and-more-creator-tables.md) Phase 23: collection archive and more creator tables · epic · low
 - [GAP-003](issues/gaps/GAP-003-first-public-release-is-not-tagged-or-distributed.md) First public release is not tagged or distributed · gap · low
 - [STORY-034](issues/stories/STORY-034-collection-archive-support.md) Collection archive support · story · low · blocked by GAP-002, BUG-021, STORY-029
 - [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) More creator node types, one verified table at a time · story · low · blocked by STORY-030
 - [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) State the CI matrix and Deck status in the docs · story · low
 
-## Ready (3)
+## Ready (2)
 
 - [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) Archive overlay and data tables · epic · high
-- [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · epic · high
 - [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) Nexus collections · epic · high
 
-## In Progress (6)
+## In Progress (7)
 
 - [BUG-034](issues/bugs/BUG-034-game-index-format-changed-papgt-and-name-tries-do-not-parse.md) Game index format changed: PAPGT and name tries do not parse · bug · high
 - [EPIC-001](issues/epics/EPIC-001-align-with-agentic-starter-template.md) Align Pailune with the agentic-starter-for-rust template · epic · high
@@ -46,12 +45,13 @@
 - [STORY-020](issues/stories/STORY-020-document-items-and-file-headers.md) Document every top-level item and file header · story · high · blocked by STORY-019
 - [STORY-021](issues/stories/STORY-021-docs-src-page-for-every-item.md) Write a docs/src page for every top-level item · story · medium · blocked by STORY-019
 - [STORY-023](issues/stories/STORY-023-remove-stateful-methods-and-enforce-nesting.md) Remove stateful methods and enforce nesting depth · story · medium · blocked by STORY-019
+- [STORY-040](issues/stories/STORY-040-break-the-tables-and-patch-cycle.md) Break the tables and patch cycle · story · medium · blocked by STORY-038
 
 ## Blocked (0)
 
 _None._
 
-## Closed (69)
+## Closed (72)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -69,6 +69,7 @@ _None._
 - [BUG-015](issues/bugs/BUG-015-updates-game-updates-only-show-a-badge.md) Updates: Game updates only show a badge · bug · high
 - [BUG-016](issues/bugs/BUG-016-nexus-update-check-compares-mod-page-versions-instead-of-the.md) Nexus: Update check compares mod-page versions instead of the file file_updates chain · bug · high
 - [EPIC-002](issues/epics/EPIC-002-safe-deployment-and-game-state-integrity.md) Safe deployment and game-state integrity · epic · high
+- [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · epic · high
 - [EPIC-005](issues/epics/EPIC-005-game-setup-and-launch.md) Game setup and launch · epic · high
 - [EPIC-007](issues/epics/EPIC-007-quality-packaging-and-feature-gaps.md) Quality, packaging and feature gaps · epic · high
 - [EPIC-008](issues/epics/EPIC-008-backups-settings-and-onboarding.md) Backups, settings and onboarding · epic · high
@@ -114,6 +115,8 @@ _None._
 - [STORY-018](issues/stories/STORY-018-pailune-modding-sdk.md) Pailune Modding SDK · story · medium
 - [STORY-029](issues/stories/STORY-029-mod-requirements-and-conflict-metadata.md) Mod requirements and conflict metadata · story · medium
 - [STORY-030](issues/stories/STORY-030-game-update-layout-report.md) Game-update layout report · story · medium
+- [STORY-038](issues/stories/STORY-038-add-the-pailune-core-workspace-skeleton.md) Add the pailune-core workspace skeleton · story · medium
+- [STORY-039](issues/stories/STORY-039-move-error-into-pailune-core.md) Move error into pailune-core · story · medium · blocked by STORY-038
 - [STORY-041](issues/stories/STORY-041-move-paz-into-pailune-core.md) Move paz into pailune-core · story · medium · blocked by STORY-039
 - [STORY-042](issues/stories/STORY-042-move-tables-patch-and-visual-into-pailune-core.md) Move tables, patch and visual into pailune-core · story · medium · blocked by STORY-040, STORY-041
 - [BUG-028](issues/bugs/BUG-028-missing-manager-features-search-filter-drag-and-drop-order-a.md) Missing manager features: search/filter, drag-and-drop (order and import), keyboard… · bug · low

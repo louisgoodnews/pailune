@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-023]
 references: [docs/rules/rust.md]
 duplicate_of: null
-commits: []
+commits: [1e400f0]
 pull_requests: []
 labels: [architecture, crates]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 # STORY-042: Move tables, patch and visual into pailune-core
 

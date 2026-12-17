@@ -2,8 +2,8 @@
 id: STORY-039
 type: story
 title: "Move error into pailune-core"
-status: backlog
-resolution: null
+status: done
+resolution: completed
 priority: medium
 epic: EPIC-023
 milestone: MS-001
@@ -12,11 +12,11 @@ blocks: []
 relates_to: [EPIC-023]
 references: [docs/rules/rust.md]
 duplicate_of: null
-commits: []
+commits: [9c4485f]
 pull_requests: []
 labels: [architecture, crates]
 created: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 ---
 # STORY-039: Move error into pailune-core
 
