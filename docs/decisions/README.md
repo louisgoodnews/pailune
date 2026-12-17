@@ -49,6 +49,8 @@ must say which research, if any, led to it, so the reasoning can be found later.
 | [DEC-021](DEC-021-additive-requires-in-modinfo.md) | Add an optional requires list to modinfo.json, warn only | accepted |
 | [DEC-022](DEC-022-next-table-families.md) | Order the next creator table families | accepted |
 | [DEC-023](DEC-023-keep-windows-macos-and-deck-deferred.md) | Keep Windows, macOS and Steam Deck deferred | accepted |
+| [DEC-024](DEC-024-shared-build-target-for-epic-deployment.md) | Shared build target for the EPIC-003 and EPIC-004 deployment | accepted |
+| [DEC-025](DEC-025-close-epic-004-nexus-integration.md) | Close EPIC-004, Nexus Mods integration | accepted |
 
 The rules are in [documentation.md](../rules/documentation.md#decisions). The process is in
 [docs/agents/CONTRACT.md](../agents/CONTRACT.md).

@@ -2,9 +2,9 @@
 
 # Board
 
-103 work items. Closed items stay in the Closed column so their resolution is visible.
+106 work items. Closed items stay in the Closed column so their resolution is visible.
 
-## Backlog (22)
+## Backlog (25)
 
 - [BUG-001](issues/bugs/BUG-001-json-raw-and-overlay-mods-do-nothing-in-game.md) JSON, RAW and overlay mods do nothing in-game · bug · critical
 - [BUG-017](issues/bugs/BUG-017-collections-nexus-collections-are-not-supported.md) Collections: Nexus collections are not supported. · bug · high
@@ -18,6 +18,9 @@
 - [EPIC-023](issues/epics/EPIC-023-crate-architecture-pailune-core-workspace.md) Crate architecture: pailune-core workspace · epic · medium
 - [GAP-001](issues/gaps/GAP-001-insert-records-into-data-tables.md) Insert records into data tables · gap · medium
 - [GAP-002](issues/gaps/GAP-002-nexus-collection-archive-support.md) Nexus collection archive support · gap · medium
+- [GAP-005](issues/gaps/GAP-005-nexus-downloads-no-tests-for-timeouts-and-long-downloads.md) Nexus downloads: no tests for timeouts and long downloads · gap · medium
+- [GAP-006](issues/gaps/GAP-006-nexus-links-no-tests-for-forwarding-and-for-resume-after-a-mirror-switch.md) Nexus links: no tests for forwarding and for resume after a mirror switch · gap · medium
+- [GAP-007](issues/gaps/GAP-007-nexus-downloads-unverified-integrity-is-not-shown-in-the-ui.md) Nexus downloads: unverified integrity is not shown in the UI · gap · medium
 - [STORY-008](issues/stories/STORY-008-platform-agnosticism.md) Platform agnosticism · story · medium
 - [STORY-028](issues/stories/STORY-028-mcp-and-cli-parity.md) MCP and CLI parity · story · medium · blocked by STORY-024, STORY-026
 - [STORY-031](issues/stories/STORY-031-pre-apply-change-preview-for-all-mods.md) Pre-Apply change preview for all mods · story · medium · blocked by STORY-025
@@ -29,10 +32,9 @@
 - [STORY-035](issues/stories/STORY-035-more-creator-node-types-one-verified-table-at-a-time.md) More creator node types, one verified table at a time · story · low · blocked by STORY-030
 - [STORY-036](issues/stories/STORY-036-state-ci-and-deck-status-in-docs.md) State the CI matrix and Deck status in the docs · story · low
 
-## Ready (3)
+## Ready (2)
 
 - [EPIC-003](issues/epics/EPIC-003-archive-overlay-and-data-tables.md) Archive overlay and data tables · epic · high
-- [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · epic · high
 - [EPIC-006](issues/epics/EPIC-006-nexus-collections.md) Nexus collections · epic · high
 
 ## In Progress (7)
@@ -49,7 +51,7 @@
 
 _None._
 
-## Closed (71)
+## Closed (72)
 
 - [BUG-002](issues/bugs/BUG-002-deploy-is-not-crash-safe-the-manifest-is-written-only-at-the.md) Deploy is not crash-safe; the manifest is written only at the end · bug · critical
 - [BUG-003](issues/bugs/BUG-003-two-instances-can-deploy-concurrently.md) Two instances can deploy concurrently · bug · critical
@@ -67,6 +69,7 @@ _None._
 - [BUG-015](issues/bugs/BUG-015-updates-game-updates-only-show-a-badge.md) Updates: Game updates only show a badge · bug · high
 - [BUG-016](issues/bugs/BUG-016-nexus-update-check-compares-mod-page-versions-instead-of-the.md) Nexus: Update check compares mod-page versions instead of the file file_updates chain · bug · high
 - [EPIC-002](issues/epics/EPIC-002-safe-deployment-and-game-state-integrity.md) Safe deployment and game-state integrity · epic · high
+- [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · epic · high
 - [EPIC-005](issues/epics/EPIC-005-game-setup-and-launch.md) Game setup and launch · epic · high
 - [EPIC-007](issues/epics/EPIC-007-quality-packaging-and-feature-gaps.md) Quality, packaging and feature gaps · epic · high
 - [EPIC-008](issues/epics/EPIC-008-backups-settings-and-onboarding.md) Backups, settings and onboarding · epic · high

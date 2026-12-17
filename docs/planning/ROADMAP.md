@@ -10,7 +10,7 @@ Milestones in target-date order, with their epics. Story progress counts closed 
 - Target: not set
 
 - [EPIC-002](issues/epics/EPIC-002-safe-deployment-and-game-state-integrity.md) Safe deployment and game-state integrity · done · 0/0 stories closed
-- [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · ready · 0/0 stories closed
+- [EPIC-004](issues/epics/EPIC-004-nexus-mods-integration.md) Nexus Mods integration · done · 0/0 stories closed
 - [EPIC-005](issues/epics/EPIC-005-game-setup-and-launch.md) Game setup and launch · done · 0/0 stories closed
 - [EPIC-007](issues/epics/EPIC-007-quality-packaging-and-feature-gaps.md) Quality, packaging and feature gaps · done · 0/0 stories closed
 - [EPIC-023](issues/epics/EPIC-023-crate-architecture-pailune-core-workspace.md) Crate architecture: pailune-core workspace · backlog · 4/5 stories closed
