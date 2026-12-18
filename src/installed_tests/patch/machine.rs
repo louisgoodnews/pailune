@@ -27,8 +27,9 @@ fn reads_the_item_table() {
         anchors.len(),
         anchors.keys().take(3).collect::<Vec<_>>()
     );
-    // The installed build has 7,068 iteminfo records (6,816 was the 2.3.2 count).
-    assert_eq!((table.key_size, table.offsets.len()), (4, 7068));
+    // The installed build has 7,073 iteminfo records (7,068 was the count before the
+    // game files changed on 2026-12-17; 6,816 was the 2.3.2 count).
+    assert_eq!((table.key_size, table.offsets.len()), (4, 7073));
     assert!(
         anchors.len() > 6000,
         "nearly every record has a readable name"
