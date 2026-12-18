@@ -4,6 +4,7 @@
 
 mod export;
 mod format3_change;
+mod insert_copy;
 mod layouts;
 mod test_mods;
 
